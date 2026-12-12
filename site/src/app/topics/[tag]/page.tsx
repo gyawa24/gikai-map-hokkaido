@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { aliasesForTag, canonicalizeTag, isCitizenTopic, slugForTag, tagFromSlug } from "@/lib/topicAliases";
-import AIDisclaimer from "@/components/AIDisclaimer";
+import { getMunicipalities } from "@/lib/municipalities";
+import { hasCityCapability } from "@/lib/cityCapabilities";
 import TopicRecordsClient from "@/components/TopicRecordsClient";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
@@ -47,34 +48,25 @@ export default async function TopicTagPage({ params }: Props) {
     { name: canonical, path: `/topics/${slugForTag(canonical)}` },
   ]);
 
+  const availableCities = getMunicipalities()
+    .filter((entry) => entry.active && entry.minutes_access !== "restricted" && hasCityCapability(entry.slug, "minutes"))
+    .map((entry) => entry.slug);
+
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
+    <div className="mx-auto max-w-4xl">
       <JsonLd data={breadcrumb} />
-      {/* パンくずナビ */}
-      <nav className="text-sm text-[#718096] mb-5 flex items-center gap-1.5">
-        <Link href="/topics" className="hover:text-[#1B3A6B] transition-colors">
-          テーマ別議事録
-        </Link>
-        <span aria-hidden="true">›</span>
-        <span className="text-[#1A202C]">{canonical}</span>
+      <nav aria-label="パンくず" className="mb-2 text-sm text-[#2A5298]">
+        <Link className="inline-flex min-h-11 items-center hover:underline" href="/topics">← テーマ一覧</Link>
       </nav>
-
-      <section className="mb-6">
-        <div className="flex items-center gap-3 mb-1">
-          <h1 className="text-xl font-bold text-[#1B3A6B]">{canonical}</h1>
-        </div>
-        <p className="text-base text-[#4A5568] leading-relaxed">
-          「{canonical}」に関連する議事録の一覧です。表記ゆれも含めて、複数の市町村議会から横断的に表示しています。
-        </p>
-        {aliases.length > 0 && (
-          <p className="mt-2 text-sm leading-relaxed text-[#4A5568]">
-            含めている表記: {aliases.join("、")}
-          </p>
-        )}
-      </section>
-
-      <AIDisclaimer sourceLabel="議事録原文" />
-      <TopicRecordsClient canonical={canonical} />
+      <h1 className="break-words text-2xl font-bold text-[#1B3A6B]">{canonical}</h1>
+      {aliases.length > 0 && (
+        <p className="mt-2 text-sm text-[#4A5568]">{aliases.join("、")} などを含むテーマです。</p>
+      )}
+      <p className="mt-2 text-sm text-[#4A5568]">
+        テーマと要約はAIによる整理です。発言や数字は議事録の原文でご確認ください。
+        <Link href="/terms#correction-request" className="text-[#2A5298] underline underline-offset-2">訂正の依頼</Link>
+      </p>
+      <TopicRecordsClient key={canonical} canonical={canonical} availableCities={availableCities} />
     </div>
   );
 }

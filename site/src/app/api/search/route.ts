@@ -188,6 +188,7 @@ type AgendaEntry = {
   cityName: string;
   council_id: number;
   council_name: string;
+  schedule_id?: number;
   schedule_index: number;
   agenda_index?: number;
   schedule_name: string;
@@ -863,7 +864,9 @@ export async function GET(request: NextRequest) {
         sourceType: "minutes",
         title: agenda.council_name,
         committee: agenda.agenda_title || "議題",
-        href: appendSearchQueryToHref(`/${agenda.city}/minutes/${agenda.council_id}`, q),
+        href: appendSearchQueryToHref(`/${agenda.city}/minutes/${agenda.council_id}`, q, {
+          op: searchMode, scheduleId: agenda.schedule_id,
+        }),
         segIndex: agenda.schedule_index,
         label: agenda.schedule_name,
         startTime: "",
@@ -901,7 +904,9 @@ export async function GET(request: NextRequest) {
           sourceType,
           title: activity.council_name,
           committee: `${activity.member_name}議員の${memberActivityQuestionLabel(activity.question_kind)}`,
-          href: activity.href || fallbackHref,
+          href: sourceType === "minutes" && (activity.href || fallbackHref).includes("/minutes/")
+            ? appendSearchQueryToHref(activity.href || fallbackHref, q, { op: searchMode })
+            : activity.href || fallbackHref,
           segIndex: 0,
           label: memberActivityDisplayLabel(activity),
           startTime: activity.start_time ?? "",

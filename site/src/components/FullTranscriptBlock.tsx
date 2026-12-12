@@ -1,21 +1,10 @@
-type Props = {
-  transcript: string;
-};
-
-export default function FullTranscriptBlock({ transcript }: Props) {
+export default function FullTranscriptBlock({ transcript }: { transcript: string }) {
   return (
-    <details className="bg-white rounded-lg border border-[#CBD5E0] overflow-hidden">
-      <summary className="cursor-pointer list-none px-5 py-3 flex items-center justify-between text-sm font-medium text-[#1B3A6B] hover:bg-[#F4F6F9]">
-        <span>全文文字起こし（Scribe原文）</span>
-        <span className="text-xs text-[#718096]">クリックして開く</span>
-      </summary>
-      <div className="px-5 py-4 border-t border-[#E2E8F0]">
-        <p className="text-xs text-[#718096] mb-3">
-          自動文字起こしの生テキストです。誤変換や話者混在を含む場合があります。
-        </p>
-        <pre className="text-sm text-[#4A5568] whitespace-pre-wrap leading-relaxed font-sans">
-          {transcript}
-        </pre>
+    <details className="rounded-xl border border-[#CBD5E0] bg-white">
+      <summary className="min-h-11 cursor-pointer px-4 py-3 font-semibold text-[#1B3A6B] hover:bg-[#F4F6F9]">自動文字起こしの全文</summary>
+      <div className="border-t border-[#E2E8F0] px-4 py-4">
+        <p className="mb-3 text-sm text-[#4A5568]">文字や話者に誤りが含まれる場合があります。引用の際は配信元をご確認ください。</p>
+        <pre className="whitespace-pre-wrap font-sans leading-relaxed [overflow-wrap:anywhere]">{transcript}</pre>
       </div>
     </details>
   );

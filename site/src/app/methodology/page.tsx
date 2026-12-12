@@ -17,9 +17,9 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="mb-8 rounded-lg border border-[#CBD5E0] bg-white p-5 shadow-sm">
-      <h2 className="text-xl font-black text-[#1B3A6B]">{title}</h2>
-      <div className="mt-4 space-y-3 text-base leading-relaxed text-[#1A202C]">
+    <section className="mb-8">
+      <h2 className="mb-3 border-b border-[#E2E8F0] pb-2 text-lg font-bold text-[#1B3A6B]">{title}</h2>
+      <div className="mt-4 space-y-3 text-base leading-[1.85] text-[#1A202C]">
         {children}
       </div>
     </section>
@@ -40,8 +40,8 @@ function BulletList({ items }: { items: ReactNode[] }) {
 
 export default function MethodologyPage() {
   return (
-    <article className="page-shell max-w-4xl">
-      <nav className="mb-5 text-sm font-bold text-[#718096]" aria-label="パンくず">
+    <article className="mx-auto max-w-3xl rounded-xl border border-[#CBD5E0] bg-white p-4 [overflow-wrap:anywhere] sm:p-8">
+      <nav className="mb-5 text-sm font-bold text-[#4A5568]" aria-label="パンくず">
         <Link href="/" className="text-[#2A5298] hover:underline">
           トップ
         </Link>
@@ -50,11 +50,10 @@ export default function MethodologyPage() {
       </nav>
 
       <header className="mb-8 border-l-4 border-[#F7C948] pl-4">
-        <p className="portal-subhead mb-3">METHODOLOGY & NEUTRALITY</p>
-        <h1 className="text-2xl font-black leading-tight text-[#1B3A6B] sm:text-3xl">
+        <h1 className="text-2xl font-bold text-[#1B3A6B]">
           算出方法と中立性ポリシー
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#1A202C] sm:text-lg">
+        <p className="mt-4 text-base leading-[1.85] text-[#1A202C]">
           地方議会ドットコムで表示している質問・質疑記録の件数やテーマ分類は、公式資料をもとに機械的に整理した参考情報です。
           ここでは、何をどう数えているか、どのように中立性を保つかを公開します。
         </p>
@@ -62,7 +61,7 @@ export default function MethodologyPage() {
 
       <section className="mb-8 rounded-lg border border-[#E2E8F0] bg-[#FFF7E6] p-5 text-[#78451F]">
         <h2 className="text-lg font-bold">非公式の補助情報です</h2>
-        <p className="mt-2 text-base leading-relaxed">
+        <p className="mt-2 text-base leading-[1.85]">
           掲載情報は、議会や自治体の公式資料を探しやすくするための入口です。
           引用、共有、判断に使う場合は、必ず公式会議録や公式サイトで原文を確認してください。
         </p>
@@ -181,16 +180,16 @@ export default function MethodologyPage() {
           対応結果は、ご連絡をいただいた方にメールで報告します。
         </p>
         <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
-          <Link href="/terms" className="theme-pill-soft text-[#2A5298]">
+          <Link href="/terms#correction-request" className="inline-flex min-h-11 items-center text-[#2A5298] underline underline-offset-4">
             利用規約第4条を見る
           </Link>
-          <a href="mailto:ogawayohei.hkd@gmail.com" className="theme-pill-soft text-[#2A5298]">
+          <a href="mailto:ogawayohei.hkd@gmail.com" className="inline-flex min-h-11 items-center text-[#2A5298] underline underline-offset-4">
             メールで連絡する
           </a>
         </div>
       </Section>
 
-      <nav className="mt-10 border-t border-[#E2E8F0] pt-4 text-sm text-[#718096]">
+      <nav className="mt-10 border-t border-[#E2E8F0] pt-4 text-sm text-[#4A5568]">
         <Link href="/about" className="font-bold text-[#2A5298] hover:underline">
           地方議会ドットコムとは
         </Link>

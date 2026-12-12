@@ -11,6 +11,7 @@ import { hasCityCapability } from "@/lib/cityCapabilities";
 import { getMunicipality } from "@/lib/municipalities";
 import { absoluteUrl, buildPageMetadata } from "@/lib/metadata";
 import { claimsMinutesBodyIsMissing } from "@/lib/minutesPresentation";
+import { latestKnownMeetingDate } from "@/lib/minutesIndexPresentation";
 import { getMinutesCatalogSource } from "@/lib/minutesSource";
 import { getCapabilityCityStaticParams } from "@/lib/staticCityParams";
 import { buildBreadcrumbList } from "@/lib/structuredData";
@@ -46,7 +47,7 @@ export async function generateMetadata({
   const municipality = getMunicipality(city);
   const cityName = municipality?.name ?? city;
   const title = `議事録 - ${cityName}`;
-  const description = `${cityName}議会の公式議事録一覧です。本会議や委員会の会議録を年度別・テーマ別に探せます。`;
+  const description = `${cityName}議会の公式議事録一覧です。本会議や委員会の会議録を開催年や会議名から探せます。`;
   return buildPageMetadata({
     title,
     description,
@@ -138,32 +139,36 @@ export default async function CityMinutesPage({
   const councilName = municipality.council_name;
   const officialSource = getMinutesCatalogSource(municipality);
 
-  const { items: allItems, source: indexSource } = await getMinutesIndex(city);
   const hasMinutes = hasCityCapability(city, "minutes");
-  if (!hasMinutes && allItems.length === 0 && indexSource !== "error") {
-    notFound();
-  }
+  const { items: allItems, source: indexSource } = hasMinutes
+    ? await getMinutesIndex(city)
+    : { items: [], source: "empty" as const };
   const indexFailed = indexSource === "error" || (indexSource === "empty" && hasMinutes);
   const restricted = municipality.minutes_access === "restricted";
 
   const items = await Promise.all(
     allItems.map(async (item) => {
-      const hasStructured =
-        !restricted && indexSource === "local"
-          ? await hasStructuredMinutes(city, String(item.council_id))
-          : false;
+      // 一覧の表示だけで全会議の構造化データを外部取得しない。
+      const structuredPath = path.join(/*turbopackIgnore: true*/ process.cwd(), "data", "structured-minutes", city, `${item.council_id}.json`);
+      const hasStructured = !restricted && indexSource === "local"
+        && fs.existsSync(/*turbopackIgnore: true*/ structuredPath)
+        && await hasStructuredMinutes(city, String(item.council_id));
       const enriched = restricted ? null : getEnriched(city, item.council_id);
       return {
         ...item,
-        enriched:
-          hasStructured && claimsMinutesBodyIsMissing(enriched) ? null : enriched,
+        tags: claimsMinutesBodyIsMissing(enriched) ? [] : enriched?.tags ?? [],
         category: categoryLabel(item.type_label),
         hasStructuredMinutes: hasStructured,
       };
     })
   );
 
-  const enrichedCount = items.filter((i) => i.enriched).length;
+  items.sort((a, b) => String(b.year ?? "").localeCompare(String(a.year ?? ""))
+    || (b.sort_date ?? "").localeCompare(a.sort_date ?? ""));
+  const firstYear = items.at(-1)?.year;
+  const lastYear = items[0]?.year;
+  const lastMeeting = latestKnownMeetingDate(items);
+  const period = firstYear && lastYear ? firstYear === lastYear ? `${firstYear}年` : `${firstYear}〜${lastYear}年` : "";
   const restrictedNote = municipality.minutes_access_note;
   const breadcrumb = buildBreadcrumbList([
     { name: "地方議会ドットコム", path: "/" },
@@ -188,29 +193,24 @@ export default async function CityMinutesPage({
   };
 
   return (
-    <div className="page-shell max-w-6xl">
+    <div className="mx-auto w-full max-w-3xl">
       <JsonLd data={[breadcrumb, collectionPage]} />
-      <nav aria-label="パンくず" className="mb-5 flex flex-wrap items-center gap-2 text-sm text-[#4A5568]">
+      <nav aria-label="パンくず" className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[#4A5568]">
         <Link href="/" prefetch={false} className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-[#1B3A6B]">トップ</Link>
         <span aria-hidden="true">›</span>
         <Link href={`/${city}`} prefetch={false} className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-[#1B3A6B]">{councilName}</Link>
         <span aria-hidden="true">›</span>
         <span aria-current="page">議事録</span>
       </nav>
-      <section className="mb-5">
-        <h1 className="theme-section-title mb-2 text-2xl">{councilName}の議事録</h1>
-        <p className="text-base text-[#4A5568] leading-relaxed">
-          {restricted
-            ? "公式会議録の一覧です。全文は公式ページで確認してください。"
-            : "本サイトに収録した公式会議録を、開催日や会議名から探せます。"}
-          {enrichedCount > 0 && !restricted && (
-            <span className="text-sm text-[#4A5568]">
-              {" "}（{enrichedCount}件にAI要約・タグあり）
-            </span>
-          )}
-        </p>
-        {!indexFailed && <p className="mt-2 text-sm text-[#4A5568]">収録 {items.length}件。未収録の会議もあります。開催日は確認できた精度で表示しています。</p>}
-        <div className="mt-2"><MinutesSourceLink source={officialSource} /></div>
+      <section className="mb-4">
+        <h1 className="mb-2 text-2xl font-bold text-[#1B3A6B]">{councilName}の議事録</h1>
+        {!indexFailed && items.length > 0 && (
+          <p className="text-base tabular-nums text-[#4A5568]">
+            {period && `${period} · `}{items.length}会議を{restricted ? "一覧に掲載" : "収録"}。未収録の会議もあります。
+          </p>
+        )}
+        {lastMeeting && <p className="my-1 text-sm text-[#4A5568]">一覧で確認できる直近の開催日　{lastMeeting}</p>}
+        <MinutesSourceLink source={officialSource} />
       </section>
 
       {restricted && (
@@ -229,8 +229,9 @@ export default async function CityMinutesPage({
           <a href={`/${city}/minutes`} className="mt-3 inline-flex min-h-11 items-center font-medium underline underline-offset-2">一覧を再読み込みする</a>
         </div>
       ) : items.length === 0 ? (
-        <div className="theme-card px-6 py-8 text-center text-[#718096]">
+        <div className="rounded-lg border border-[#CBD5E0] bg-white px-6 py-8 text-[#4A5568]">
           現在、掲載されている議事録はありません。
+          {municipality.minutes_status_note && <p className="mt-2 text-sm">{municipality.minutes_status_note}</p>}
         </div>
       ) : (
         <MinutesIndexClient

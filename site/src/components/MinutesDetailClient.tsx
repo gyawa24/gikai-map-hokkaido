@@ -1,15 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import type { MinutesSession, MinutesEnriched, MinutesSpeaker } from "@/types/minutes";
-import MinutesReader from "./MinutesReader";
-import AIDisclaimer from "./AIDisclaimer";
+import type { MinutesSession, MinutesEnriched } from "@/types/minutes";
 import type { MinutesSource } from "@/lib/minutesSource";
-
-const ROLE_ORDER: Record<string, number> = {
-  "議長": 0, "市長": 1, "副市長": 2, "議員": 3, "理事者": 4, "その他": 5,
-};
+import { MAX_SEARCH_QUERY_INPUT_LENGTH } from "@/lib/searchQueryLimits.mjs";
+import AIDisclaimer from "./AIDisclaimer";
+import MinutesReader from "./MinutesReader";
 
 type Props = {
   session: MinutesSession;
@@ -19,165 +15,52 @@ type Props = {
 };
 
 export default function MinutesDetailClient({ session, enriched, cityName, officialSource }: Props) {
-  const searchParams = useSearchParams();
-  const initialQuery = searchParams.get("q") ?? "";
-  const [activeTopic, setActiveTopic] = useState<string | null>(null);
-  const [query, setQuery] = useState(initialQuery);
-
-  const officialSpeakers: MinutesSpeaker[] = enriched?.speakers
-    .filter((s) => s.role !== "議員" && s.role !== "その他")
-    .sort((a, b) => (ROLE_ORDER[a.role] ?? 5) - (ROLE_ORDER[b.role] ?? 5)) ?? [];
-
-  // 短いキーワードタグ（enriched.tags）→ activeTopic でグループフィルタ
-  const handleTagClick = (tag: string) => {
-    setQuery("");
-    setActiveTopic((prev) => (prev === tag ? null : tag));
-  };
-
-  // 質問議員のトピック（長い文字列）→ テキスト検索クエリとして処理
-  const handleTopicSearch = (topic: string) => {
-    setActiveTopic(null);
-    setQuery((prev) => (prev === topic ? "" : topic));
-  };
-
-  const clearAll = () => {
-    setActiveTopic(null);
-    setQuery("");
-  };
+  const params = useSearchParams();
+  const query = (params.get("q") ?? "").trim().slice(0, MAX_SEARCH_QUERY_INPUT_LENGTH);
 
   return (
     <>
-      {/* AI要約セクション */}
-      {enriched ? (
-        <section className="mb-6 space-y-4">
-          <AIDisclaimer sourceLabel="公式会議録" />
-          {/* 要約 */}
-          <div className="rounded-lg border border-[#CBD5E0] bg-white p-5">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-bold text-[#2A5298]">✦ AI要約</span>
-            </div>
-            <p className="text-base text-[#1A202C] leading-relaxed mb-3">
-              {enriched.summary}
-            </p>
+      {enriched && (
+        <details className="mb-4 rounded-lg border border-[#CBD5E0] bg-white">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#1B3A6B] hover:bg-[#F4F6F9]">
+            AI要約と主な話題を見る
+          </summary>
+          <div className="space-y-4 border-t border-[#E2E8F0] p-4">
+            <AIDisclaimer sourceLabel="公式会議録" />
+            <p>{enriched.summary}</p>
             {enriched.highlights.length > 0 && (
-              <ul className="space-y-1">
-                {enriched.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[#4A5568]">
-                    <span className="text-[#2A5298] shrink-0 mt-0.5">·</span>
-                    {h}
-                  </li>
-                ))}
+              <ul className="list-disc space-y-1 pl-5 text-[#4A5568]">
+                {enriched.highlights.map((text, index) => <li key={index}>{text}</li>)}
               </ul>
             )}
+            {enriched.tags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-x-4 text-sm">
+                <span className="font-semibold text-[#1B3A6B]">本文で探す</span>
+                {enriched.tags.map(tag => <a key={tag} href={`?q=${encodeURIComponent(tag)}`}
+                  className="inline-flex min-h-11 items-center text-[#2A5298] underline underline-offset-4">{tag}</a>)}
+              </div>
+            )}
+            {enriched.questioners.length > 0 && (
+              <section>
+                <h2 className="font-bold text-[#1B3A6B]">質問者と話題の候補</h2>
+                <p className="my-2 text-sm text-[#4A5568]">名前から本文を探すと、ほかの人が名前に触れた箇所も含まれます。</p>
+                <dl className="divide-y divide-[#E2E8F0] text-sm">
+                  {enriched.questioners.map((person, i) => (
+                    <div key={i} className="flex flex-wrap items-baseline gap-x-4 py-1">
+                      <dt><a className="inline-flex min-h-11 items-center font-semibold text-[#2A5298] underline"
+                        href={`?q=${encodeURIComponent(person.name)}`}>{person.name}</a></dt>
+                      <dd className="min-w-40 flex-1">{person.topics.join("、")}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+            <p className="text-sm text-[#4A5568]">要約の作成日　{enriched.generated_at}</p>
           </div>
-
-          {/* タグ（クリックで絞り込み） */}
-          {enriched.tags.length > 0 && (
-            <div>
-              <p className="text-sm text-[#4A5568] mb-2">
-                タグをクリックすると、関連する質疑の箇所を表示します
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {enriched.tags.map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => handleTagClick(tag)}
-                    className={`text-xs px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] ${
-                      activeTopic === tag
-                        ? "bg-[#FFF3BF] text-[#6B4C11] border-[#E6C566] shadow-sm"
-                        : "bg-white text-[#4A5568] border-[#CBD5E0] hover:border-[#9FB1D2] hover:text-[#1B3A6B]"
-                    }`}
-                  >
-                    {tag}
-                  </button>
-                ))}
-                {(activeTopic || query) && (
-                  <button
-                    onClick={clearAll}
-                    className="flex items-center gap-1 rounded-full border border-dashed border-[#CBD5E0] px-2.5 py-1 text-xs text-[#718096] transition-colors hover:text-[#1A202C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF]"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    解除
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* activeTopic 時のガイド */}
-          {activeTopic && (
-            <div className="theme-alert flex items-start gap-2 px-4 py-3">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-yellow-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-              <p className="text-sm text-yellow-800">
-                <span className="font-semibold">「{activeTopic}」</span>
-                に関連する日程を下の議事録から表示しています。日程名のバッジで確認できます。
-              </p>
-            </div>
-          )}
-
-          {/* 質問議員 */}
-          {enriched.questioners.length > 0 && (
-            <div className="theme-card p-4">
-              <h3 className="text-sm font-bold text-[#1B3A6B] mb-1">質問に立った議員</h3>
-              <p className="text-sm text-[#4A5568] mb-3">名前をクリックすると発言箇所を検索します</p>
-              <div className="space-y-2">
-                {enriched.questioners.map((q) => (
-                  <div key={q.name} className="flex items-start gap-2">
-                    <button
-                      onClick={() => handleTopicSearch(q.name)}
-                      className={`text-sm font-medium shrink-0 w-28 text-left transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] rounded ${
-                        query === q.name
-                          ? "text-[#1B3A6B] font-bold"
-                          : "text-[#2A5298] hover:text-[#1B3A6B]"
-                      }`}
-                    >
-                      {q.name}
-                    </button>
-                    <p className="text-sm text-[#4A5568] leading-relaxed">
-                      {q.topics.join("、")}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 執行部 */}
-          {officialSpeakers.length > 0 && (
-            <div className="theme-card p-4">
-              <h3 className="text-sm font-bold text-[#1B3A6B] mb-3">答弁した執行部</h3>
-              <div className="flex flex-wrap gap-x-4 gap-y-1">
-                {officialSpeakers.map((s) => (
-                  <div key={s.name} className="flex items-center gap-1.5">
-                    <span className="text-xs text-[#718096]">{s.role}</span>
-                    <span className="text-sm text-[#1A202C]">{s.name.replace(/[◎○]/g, "")}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <p className="text-sm text-[#4A5568] text-right">AI要約生成日: {enriched.generated_at}</p>
-        </section>
-      ) : (
-        <div className="mb-6 rounded-lg bg-[#E8EEF7] p-4">
-          <p className="text-sm text-[#4A5568]">
-          この会議のAI要約は未掲載です。収録本文は下の日程・資料から確認できます。
-          </p>
-        </div>
+        </details>
       )}
-
-      {/* 議事録リーダー */}
-      <MinutesReader
-        session={session}
-        cityName={cityName}
-        activeTopic={activeTopic}
-        query={query}
-        onQueryChange={setQuery}
-        officialSource={officialSource}
-      />
+      <MinutesReader session={session} cityName={cityName} query={query} officialSource={officialSource}
+        op={params.get("op") === "or" ? "or" : "and"} scheduleId={params.get("schedule")} />
     </>
   );
 }

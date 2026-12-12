@@ -1,22 +1,20 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
+import type { CityCapability } from "@/lib/cityCapabilities";
+import type { MinutesIndexItem } from "@/types/minutes";
 
-type MinutesIndexItem = {
-  japanese_year: string;
-};
-
-export type MinutesSummary = {
-  count: number | null;
-  latestYear: string | null;
-};
-
-export function getMinutesSummary(city: string): MinutesSummary {
+export function getMinutesSummary({ slug, capabilities, paths }: CityCapability) {
+  if (!capabilities.minutes || !paths.minutes) return null;
   try {
-    const fp = path.join(process.cwd(), "data", city, "minutes", "index.json");
-    const items = JSON.parse(fs.readFileSync(fp, "utf-8")) as MinutesIndexItem[];
-    if (items.length === 0) return { count: null, latestYear: null };
-    return { count: items.length, latestYear: items[0].japanese_year };
+    const file = path.join(/*turbopackIgnore: true*/ process.cwd(), "data", slug, paths.minutes);
+    const items: MinutesIndexItem[] = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ file, "utf8"));
+    if (!Array.isArray(items) || !items.length) return null;
+    const years = [...new Set(items.map(item => item.year).filter(year => /^\d{4}$/u.test(year)))].sort();
+    return {
+      count: items.length,
+      years: years.length > 1 ? `${years[0]}〜${years.at(-1)}年` : years.length ? `${years[0]}年` : null,
+    };
   } catch {
-    return { count: null, latestYear: null };
+    return null;
   }
 }

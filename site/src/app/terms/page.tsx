@@ -9,17 +9,21 @@ export const metadata = buildPageMetadata({
 
 export default function TermsPage() {
   return (
-    <article className="max-w-3xl mx-auto">
-      <header className="mb-8">
+    <article className="mx-auto max-w-3xl rounded-xl border border-[#CBD5E0] bg-white p-4 [overflow-wrap:anywhere] sm:p-8">
+      <header className="mb-6 border-l-4 border-[#F7C948] pl-4">
         <h1 className="text-2xl font-bold text-[#1B3A6B] mb-2">利用規約</h1>
-        <p className="text-sm text-[#718096]">最終改定日: 2026-04-21</p>
+        <p className="text-sm text-[#4A5568]">最終改定日: 2026-04-21</p>
       </header>
+      <nav aria-label="このページの案内" className="mb-6 flex flex-wrap gap-x-5 border-y border-[#E2E8F0] py-1 text-sm font-semibold text-[#2A5298] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline [&_a]:underline-offset-4">
+        <a href="#correction-request">削除・訂正の依頼</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
 
       <section className="mb-8">
         <h2 className="text-lg font-bold text-[#1B3A6B] mb-3 pb-1 border-b border-[#E2E8F0]">
           第1条（目的）
         </h2>
-        <p className="text-base text-[#1A202C] leading-relaxed">
+        <p className="text-base text-[#1A202C] leading-[1.85]">
           本サイト「地方議会ドットコム」（以下「当サイト」）は、小川陽平（以下「運営者」）が、北海道内の市町村議会に関する公開情報を市民が横断的に閲覧しやすくするために運営する、非公式の情報サイトです。
         </p>
       </section>
@@ -28,7 +32,7 @@ export default function TermsPage() {
         <h2 className="text-lg font-bold text-[#1B3A6B] mb-3 pb-1 border-b border-[#E2E8F0]">
           第2条（掲載情報の性質）
         </h2>
-        <ol className="text-base text-[#1A202C] leading-relaxed space-y-2 list-decimal pl-6">
+        <ol className="text-base text-[#1A202C] leading-[1.85] space-y-2 list-decimal pl-6">
           <li>
             当サイトに掲載する議員情報・議事録・議決結果等は、各市町村議会の公式サイトで公開されている情報を基にしています。
           </li>
@@ -45,7 +49,7 @@ export default function TermsPage() {
         <h2 className="text-lg font-bold text-[#1B3A6B] mb-3 pb-1 border-b border-[#E2E8F0]">
           第3条（免責事項）
         </h2>
-        <p className="text-base text-[#1A202C] leading-relaxed">
+        <p className="text-base text-[#1A202C] leading-[1.85]">
           当サイトの利用によって利用者に生じたいかなる損害についても、運営者は一切の責任を負いません。
         </p>
       </section>
@@ -54,7 +58,7 @@ export default function TermsPage() {
         <h2 className="text-lg font-bold text-[#1B3A6B] mb-3 pb-1 border-b border-[#E2E8F0]">
           第4条（削除・訂正依頼）
         </h2>
-        <ol className="text-base text-[#1A202C] leading-relaxed space-y-2 list-decimal pl-6">
+        <ol className="text-base text-[#1A202C] leading-[1.85] space-y-2 list-decimal pl-6">
           <li>
             議員氏名・発言内容・所属会派・議決結果等の記載に誤りがある場合、またはプライバシー上の懸念がある場合は、第7条のお問い合わせ窓口までご連絡ください。
           </li>
@@ -77,7 +81,7 @@ export default function TermsPage() {
         <h2 className="text-lg font-bold text-[#1B3A6B] mb-3 pb-1 border-b border-[#E2E8F0]">
           第5条（著作権）
         </h2>
-        <ol className="text-base text-[#1A202C] leading-relaxed space-y-2 list-decimal pl-6">
+        <ol className="text-base text-[#1A202C] leading-[1.85] space-y-2 list-decimal pl-6">
           <li>
             議事録・議決結果等の原資料の著作権は、各議会に帰属します。
           </li>
@@ -91,8 +95,8 @@ export default function TermsPage() {
         <h2 className="text-lg font-bold text-[#1B3A6B] mb-3 pb-1 border-b border-[#E2E8F0]">
           第6条（禁止事項）
         </h2>
-        <p className="text-base text-[#1A202C] leading-relaxed mb-3">次の行為を禁止します。</p>
-        <ol className="text-base text-[#1A202C] leading-relaxed space-y-2 list-decimal pl-6">
+        <p className="text-base text-[#1A202C] leading-[1.85] mb-3">次の行為を禁止します。</p>
+        <ol className="text-base text-[#1A202C] leading-[1.85] space-y-2 list-decimal pl-6">
           <li>当サイトへの過度な自動アクセス等、サーバーに負荷をかける行為</li>
           <li>
             掲載情報を改変して再配布し、元の発言者の意図と異なる文脈で利用する行為
@@ -101,11 +105,11 @@ export default function TermsPage() {
         </ol>
       </section>
 
-      <section className="mb-8">
+      <section id="contact" className="mb-8 scroll-mt-24">
         <h2 className="text-lg font-bold text-[#1B3A6B] mb-3 pb-1 border-b border-[#E2E8F0]">
           第7条（お問い合わせ）
         </h2>
-        <ul className="text-base text-[#1A202C] leading-relaxed space-y-1 list-disc pl-6">
+        <ul className="text-base text-[#1A202C] leading-[1.85] space-y-1 list-disc pl-6">
           <li>
             メール:{" "}
             <a
@@ -129,7 +133,7 @@ export default function TermsPage() {
         </ul>
       </section>
 
-      <nav className="mt-10 pt-4 border-t border-[#E2E8F0] text-sm text-[#718096]">
+      <nav className="mt-8 flex flex-wrap items-center gap-1 border-t border-[#E2E8F0] pt-4 text-sm text-[#4A5568] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
         <Link href="/privacy" className="text-[#2A5298] hover:underline">
           プライバシーポリシー
         </Link>

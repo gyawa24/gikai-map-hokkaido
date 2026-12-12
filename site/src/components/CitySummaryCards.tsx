@@ -1,138 +1,59 @@
 import Link from "next/link";
+import { getCityCapability, type CityCapabilityKey } from "@/lib/cityCapabilities";
+import { getMinutesSummary } from "@/lib/cityStats";
+import type { Municipality } from "@/lib/municipalities";
 
-type CitySummaryCardsProps = {
-  memberCount: number | null;
-  minutesCount: number | null;
-  latestYear: string | null;
-  city?: string;
-};
+const resources: Array<[CityCapabilityKey, string]> = [
+  ["sessions", "動画速報"], ["themes", "テーマ"], ["decisions", "議決結果"],
+  ["budgets", "予算書"], ["newsletter", "議会だより"], ["schedule", "行事予定"],
+  ["election", "選挙結果"], ["plan", "総合計画"],
+];
 
 export default function CitySummaryCards({
-  memberCount,
-  minutesCount,
-  latestYear,
-  city,
-}: CitySummaryCardsProps) {
-  const minutesHref = city ? `/${city}/minutes` : null;
-  const stats: Array<{ label: string; value: string; href?: string | null; icon: React.ReactNode }> = [
-    {
-      label: "議員数",
-      value: memberCount !== null ? `${memberCount}名` : "―",
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-5 h-5 text-[#2A5298]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-      ),
-    },
-    {
-      label: "議事録件数",
-      value: minutesCount !== null ? `${minutesCount}件` : "―",
-      href: minutesCount !== null && minutesCount > 0 ? minutesHref : null,
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-5 h-5 text-[#2A5298]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-          <polyline points="10 9 9 9 8 9" />
-        </svg>
-      ),
-    },
-    {
-      label: "最新議事録",
-      value: latestYear ?? "―",
-      href: latestYear ? minutesHref : null,
-      icon: (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-5 h-5 text-[#2A5298]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-      ),
-    },
-  ];
-
+  municipality, memberCount,
+}: {
+  municipality: Municipality;
+  memberCount: number;
+}) {
+  const city = municipality.slug;
+  const capability = getCityCapability(city);
+  const { capabilities } = capability;
+  const minutes = getMinutesSummary(capability);
+  const restricted = municipality.minutes_access === "restricted";
+  const available = resources.filter(([key]) => capabilities[key] && !(key === "themes" && restricted));
+  const primary = "flex min-h-11 flex-wrap items-baseline gap-x-2 rounded-lg bg-[#F4F6F9] px-3 py-2 text-[#1B3A6B] transition-colors hover:bg-[#E8EEF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]";
   return (
-    <div className="page-shell mb-4 max-w-5xl sm:mb-5">
-      <div className="rounded-lg border border-[#CBD5E0] bg-white px-3 py-2 sm:hidden">
-        <dl className="grid grid-cols-3 divide-x divide-[#E2E8F0] text-center">
-          {stats.map((stat) => (
-            <div key={stat.label} className="px-2">
-              <dt className="text-[11px] font-medium text-[#718096]">{stat.label}</dt>
-              <dd className="mt-0.5 text-sm font-black leading-tight text-[#1B3A6B]">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
+    <nav aria-label="この議会で調べられること">
+      <div className="grid gap-2 sm:grid-cols-2">
+        {memberCount > 0 && (
+          <a className={primary} href="#members">
+            <span className="font-bold">議員一覧</span>
+            <span className="text-sm tabular-nums text-[#4A5568]">{memberCount}名</span>
+            <span aria-hidden="true" className="ml-auto">↓</span>
+          </a>
+        )}
+        {capabilities.minutes && (
+          <Link prefetch={false} href={`/${city}/minutes`} className={primary}>
+            <span className="font-bold">{restricted ? "会議一覧" : "議事録"}</span>
+            {minutes && (
+              <span className="text-sm tabular-nums text-[#4A5568]">
+                {minutes.count}件{minutes.years && `（${minutes.years}）`}
+              </span>
+            )}
+            <span aria-hidden="true" className="ml-auto">→</span>
+          </Link>
+        )}
       </div>
-
-      <div className="hidden grid-cols-2 gap-2 sm:grid sm:grid-cols-3 sm:gap-3">
-      {stats.map((stat, index) => {
-        const inner = (
-          <>
-            <div className="mb-1 flex justify-center sm:mb-1.5">{stat.icon}</div>
-            <div className="text-base font-black text-[#1B3A6B] sm:text-2xl">{stat.value}</div>
-            <div className="mt-0.5 text-[11px] text-[#718096] sm:text-sm">{stat.label}</div>
-          </>
-        );
-        if (stat.href) {
-          return (
-            <Link
-              key={stat.label}
-              href={stat.href}
-              className={`theme-card px-2.5 py-3 text-center transition-all duration-150 hover:border-[#9FB1D2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] sm:px-4 sm:py-5 ${
-                index === stats.length - 1 ? "col-span-2 sm:col-span-1" : ""
-              }`}
-            >
-              {inner}
+      {available.length > 0 && (
+        <div className="mt-2 flex flex-wrap items-center gap-x-5">
+          {available.map(([key, label]) => (
+            <Link key={key} prefetch={false} href={`/${city}/${key}`}
+              className="inline-flex min-h-11 items-center rounded text-sm font-semibold text-[#2A5298] underline decoration-[#CBD5E0] underline-offset-4 transition-colors hover:text-[#1B3A6B] hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]">
+              {label}
             </Link>
-          );
-        }
-        return (
-          <div
-            key={stat.label}
-            className={`theme-card px-2.5 py-3 text-center sm:px-4 sm:py-5 ${
-              index === stats.length - 1 ? "col-span-2 sm:col-span-1" : ""
-            }`}
-          >
-            {inner}
-          </div>
-        );
-      })}
-      </div>
-    </div>
+          ))}
+        </div>
+      )}
+    </nav>
   );
 }

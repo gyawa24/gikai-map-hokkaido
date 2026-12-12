@@ -11,7 +11,6 @@ import {
 } from "@/lib/metadata";
 import { buildBreadcrumbList } from "@/lib/structuredData";
 import {
-  articleCategoryClass,
   formatArticleDate,
   getArticle,
   getArticles,
@@ -82,9 +81,9 @@ function ArticleBlock({ block }: { block: string }) {
 
   if (table) {
     return (
-      <div className="overflow-x-auto rounded-xl border border-[#E2E8F0]">
-        <table className="min-w-full divide-y divide-[#E2E8F0] text-sm">
-          <thead className="bg-[#F4F6F9]">
+      <div className="overflow-x-auto rounded-lg border border-[#CBD5E0]">
+        <table className="block w-full text-sm sm:table">
+          <thead className="sr-only bg-[#F4F6F9] sm:not-sr-only sm:table-header-group">
             <tr>
               {table.head.map((cell) => (
                 <th
@@ -97,14 +96,15 @@ function ArticleBlock({ block }: { block: string }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2E8F0] bg-white">
+          <tbody className="block divide-y divide-[#CBD5E0] bg-white sm:table-row-group">
             {table.body.map((row, rowIndex) => (
-              <tr key={`${row.join("-")}-${rowIndex}`}>
+              <tr key={`${row.join("-")}-${rowIndex}`} className="block py-2 sm:table-row sm:py-0">
                 {row.map((cell, cellIndex) => (
                   <td
                     key={`${cell}-${cellIndex}`}
-                    className="min-w-32 px-3 py-2 align-top leading-relaxed text-[#1A202C]"
+                    className="block px-3 py-2 align-top leading-relaxed text-[#1A202C] sm:table-cell sm:min-w-28"
                   >
+                    <span className="block font-bold text-[#4A5568] sm:hidden" aria-hidden="true">{table.head[cellIndex]}</span>
                     {renderInlineMarkdown(cell)}
                   </td>
                 ))}
@@ -199,68 +199,52 @@ export default async function ArticleDetailPage({ params }: Props) {
   };
 
   return (
-    <article className="mx-auto max-w-3xl">
+    <article className="mx-auto max-w-3xl [overflow-wrap:anywhere]">
       <JsonLd data={[breadcrumb, articleJsonLd]} />
-      <nav className="mb-5 flex items-center gap-1.5 text-sm text-[#718096]">
-        <Link href="/articles" className="transition-colors hover:text-[#1B3A6B]">
-          読みもの
-        </Link>
-        <span aria-hidden="true">›</span>
-        <span className="text-[#1A202C]">記事</span>
-      </nav>
-
-      <header className="mb-8 rounded-[24px] border border-[#CBD5E0] bg-white px-5 py-6 shadow-sm sm:px-7">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          <span
-            className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${articleCategoryClass(
-              article.category
-            )}`}
-          >
-            {article.category}
-          </span>
-          <time dateTime={article.date} className="text-xs text-[#718096]">
-            {formatArticleDate(article.date)}
-          </time>
-          <span className="text-xs text-[#718096]">{article.readingMinutes}分で読めます</span>
-        </div>
-        <h1 className="text-2xl font-black leading-tight text-[#1B3A6B] sm:text-3xl">
-          {article.title}
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#4A5568]">
-          {article.summary}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {article.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-[#E2E8F0] bg-[#F4F6F9] px-2 py-0.5 text-xs text-[#4A5568]"
-            >
-              {tag}
-            </span>
+      <Link href="/articles" className="mb-3 inline-flex min-h-11 items-center text-sm text-[#2A5298] hover:underline">← 読みもの一覧</Link>
+      <div className="rounded-xl border border-[#CBD5E0] bg-white px-4 py-6 sm:p-8">
+        <header className="border-b border-[#E2E8F0] pb-5">
+          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums text-[#4A5568]">
+            <span className="font-bold text-[#2A5298]">{article.category}</span>
+            <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
+            <span>約{article.readingMinutes}分</span>
+          </div>
+          <h1 className="text-2xl font-bold leading-snug text-[#1B3A6B] sm:text-3xl">{article.title}</h1>
+          <p className="mt-3 text-base text-[#4A5568]">{article.summary}</p>
+          <p className="mt-3 text-sm text-[#4A5568]">{article.author}</p>
+        </header>
+        {article.sections.length > 1 && (
+          <details className="mb-6 border-b border-[#E2E8F0] text-[#1B3A6B]">
+            <summary className="cursor-pointer py-4 font-bold">目次</summary>
+            <ol className="list-decimal pl-6 pb-4 text-[#2A5298]">
+              {article.sections.map((section, index) => (
+                <li key={index}><a className="inline-flex min-h-11 items-center hover:underline" href={`#section-${index + 1}`}>{section.heading}</a></li>
+              ))}
+            </ol>
+          </details>
+        )}
+        <div className="mt-6 space-y-9">
+          {article.sections.map((section, index) => (
+            <section className="scroll-mt-24" id={`section-${index + 1}`} key={index}>
+              <h2 className="border-l-4 border-[#F7C948] pl-3 text-xl font-bold text-[#1B3A6B]">{section.heading}</h2>
+              <div className="mt-4 space-y-4 [&_p]:leading-loose">
+                {section.paragraphs.map((paragraph, i) => <ArticleBlock key={i} block={paragraph} />)}
+              </div>
+            </section>
           ))}
         </div>
-      </header>
-
-      <div className="space-y-8 rounded-[24px] border border-[#CBD5E0] bg-white px-5 py-6 shadow-sm sm:px-7">
-        {article.sections.map((section) => (
-          <section key={section.heading}>
-            <h2 className="border-b border-[#E2E8F0] pb-2 text-xl font-bold text-[#1B3A6B]">
-              {section.heading}
-            </h2>
-            <div className="mt-4 space-y-4">
-              {section.paragraphs.map((paragraph) => (
-                <ArticleBlock key={paragraph} block={paragraph} />
+        {article.tags.length > 0 && (
+          <nav className="mt-8 border-t border-[#CBD5E0] pt-4 text-sm" aria-label="記事のキーワードで検索">
+            <h2 className="font-bold text-[#1B3A6B]">関連するキーワードで探す</h2>
+            <div className="flex flex-wrap gap-x-5">
+              {article.tags.map((tag) => (
+                <Link key={tag} prefetch={false} className="inline-flex min-h-11 items-center text-[#2A5298] underline underline-offset-4" href={`/search?q=${encodeURIComponent(tag)}`}>{tag}</Link>
               ))}
             </div>
-          </section>
-        ))}
+          </nav>
+        )}
       </div>
-
-      <footer className="mt-8 border-t border-[#E2E8F0] pt-4">
-        <Link href="/articles" className="text-sm font-medium text-[#2A5298] hover:text-[#1B3A6B]">
-          読みもの一覧へ戻る
-        </Link>
-      </footer>
+      <Link href="/articles" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-[#2A5298] hover:underline">← 読みもの一覧</Link>
     </article>
   );
 }

@@ -45,6 +45,7 @@ function normalizeForSearch(text: string, mode: MatchMode): string {
 }
 
 function tokenize(query: string, mode: MatchMode): string[] {
+  if (mode === "exact") return query.trim() ? [query] : [];
   return query
     .trim()
     .split(/\s+/)
@@ -68,14 +69,20 @@ function buildSnippet(page: BudgetPage, tokens: string[], mode: MatchMode): stri
 }
 
 function Highlight({ text, tokens, mode }: { text: string; tokens: string[]; mode: MatchMode }) {
-  if (tokens.length === 0 || mode !== "exact") return <>{text}</>;
-  const pattern = tokens.map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  const parts = text.split(new RegExp(`(${pattern})`, "g"));
-  const regex = new RegExp(`^(?:${pattern})$`);
+  if (tokens.length === 0) return <>{text}</>;
+  const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // OCRの字間や桁区切りは、原文を保ったまま一致範囲に含める。
+  const pattern = tokens.map((token) => {
+    if (mode === "exact") return escape(token);
+    return Array.from(token, (char) =>
+      /[ぁ-ゖ]/.test(char) ? `[${char}${String.fromCharCode(char.charCodeAt(0) + 0x60)}]` : escape(char)
+    ).join("[\\s,，]*");
+  }).join("|");
+  const parts = text.split(new RegExp(`(${pattern})`, mode === "exact" ? "g" : "gi"));
   return (
     <>
       {parts.map((part, index) =>
-        regex.test(part) ? (
+        index % 2 ? (
           <mark key={`${part}-${index}`} className="rounded bg-[#FFF3BF] px-0.5 text-[#1A202C]">
             {part}
           </mark>
@@ -128,9 +135,7 @@ function getBudgetSectionLabel(page: BudgetPage): string | null {
 }
 
 export default function BudgetDocumentClient({
-  pages,
-  pageCount,
-  sourceHref,
+  pages, pageCount, sourceHref,
 }: {
   pages: BudgetPage[];
   pageCount: number;
@@ -138,263 +143,164 @@ export default function BudgetDocumentClient({
 }) {
   const [query, setQuery] = useState("");
   const [matchMode, setMatchMode] = useState<MatchMode>("normal");
-  const [selectedPageNumber, setSelectedPageNumber] = useState(pages[0]?.page ?? 1);
+  const [manualPage, setManualPage] = useState<number | null>(null);
   const [zoom, setZoom] = useState(100);
-  const [showOcrText, setShowOcrText] = useState(false);
+  const [imageError, setImageError] = useState<string>();
   const tokens = useMemo(() => tokenize(query, matchMode), [query, matchMode]);
-  const selectedMatchMode = MATCH_MODE_OPTIONS.find((mode) => mode.value === matchMode) ?? MATCH_MODE_OPTIONS[0];
+  const sections = useMemo(() => pages.filter((page, i) =>
+    page.toc_label && page.toc_label !== pages[i - 1]?.toc_label
+  ), [pages]);
+
+  const searchText = useMemo(() => pages.map((page) =>
+    normalizeForSearch(`${page.title}\n${page.preview}\n${page.text}`, matchMode)
+  ), [pages, matchMode]);
+
+  const examples = useMemo(() =>
+    ["給食", "除雪", "家庭ごみ", "保育", "公園", "道路", "消防"]
+      .filter((term) => searchText.some((text) => text.includes(term))).slice(0, 5),
+  [searchText]);
 
   const results = useMemo(() => {
-    if (tokens.length === 0) {
-      return pages.slice(0, 12).map((page) => ({
-        ...page,
-        snippet: page.preview,
-      }));
-    }
+    if (!tokens.length) return [];
+    return pages.filter((_, i) => tokens.every((token) => searchText[i].includes(token)));
+  }, [pages, tokens, searchText]);
 
-    return pages
-      .filter((page) => {
-        const haystack = normalizeForSearch(`${page.title}\n${page.preview}\n${page.text}`, matchMode);
-        return tokens.every((token) => haystack.includes(token));
-      })
-      .map((page) => ({
-        ...page,
-        snippet: buildSnippet(page, tokens, matchMode),
-      }));
-  }, [pages, tokens, matchMode]);
+  const selected = pages.find((page) => page.page === manualPage) ?? results[0] ?? pages[0];
+  if (!selected) return <p className="text-[#4A5568]">ページを読み込めませんでした。</p>;
+  const resultIndex = results.findIndex((page) => page.page === selected.page);
+  const sectionLabel = getBudgetSectionLabel(selected);
+  const matchModeDescription = MATCH_MODE_OPTIONS.find((option) => option.value === matchMode)?.description;
 
-  const effectiveSelectedPageNumber =
-    tokens.length > 0 && results.length > 0 && !results.some((page) => page.page === selectedPageNumber)
-      ? results[0].page
-      : selectedPageNumber;
-  const selectedPage = pages.find((page) => page.page === effectiveSelectedPageNumber) ?? pages[0];
-  const selectedSectionLabel = selectedPage ? getBudgetSectionLabel(selectedPage) : null;
-  const canGoPrev = Boolean(selectedPage && selectedPage.page > 1);
-  const canGoNext = Boolean(selectedPage && selectedPage.page < pageCount);
-  const popularExamples = ["給食", "除雪", "家庭ごみ", "ラピダス", "保育"];
-
-  function goToPage(page: number) {
-    setSelectedPageNumber(Math.min(Math.max(page, 1), pageCount));
+  function updateQuery(value: string) {
+    setQuery(value);
+    setManualPage(null);
   }
 
+  function goToPage(value: number) {
+    if (Number.isInteger(value) && value >= 1 && value <= pageCount) setManualPage(value);
+  }
+
+  const control = "min-h-11 min-w-0 rounded-lg border border-[#CBD5E0] bg-white px-3 text-base text-[#1B3A6B] focus-visible:ring-2 focus-visible:ring-[#2A5298]";
+  const action = "min-h-11 rounded-lg border border-[#CBD5E0] bg-white px-3 text-sm font-semibold text-[#1B3A6B] hover:bg-[#E8EEF7] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-[#2A5298]";
+
   return (
-    <div className="space-y-4">
-      <section className="theme-card px-4 py-4 sm:px-5">
-        <div className="flex flex-col gap-3 xl:flex-row xl:items-end">
-          <div className="min-w-0 flex-1">
-            <label htmlFor="budget-search" className="block text-sm font-black text-[#1B3A6B]">
-              予算書内を検索
-            </label>
+    <div className="min-w-0 space-y-4">
+      <section className="rounded-xl border border-[#CBD5E0] bg-white p-4" aria-label="予算書の検索と目次">
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1 text-sm font-semibold text-[#1B3A6B]">
+            予算書内を検索
             <input
               id="budget-search"
+              type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="例: 給食、除雪、家庭ごみ"
-              className="theme-input mt-2 px-4 py-3 text-base"
+              onChange={(event) => updateQuery(event.target.value)}
+              placeholder="探したい言葉を入力"
+              maxLength={128}
+              className={`${control} w-full font-normal`}
             />
-          </div>
-          <div className="flex flex-wrap gap-2 xl:max-w-[28rem] xl:justify-end">
-            {popularExamples.map((example) => (
-              <button
-                key={example}
-                type="button"
-                onClick={() => setQuery(example)}
-                className="theme-button px-3 py-1.5 text-sm"
+          </label>
+          <label className="flex min-w-0 flex-col gap-1 text-sm font-semibold text-[#1B3A6B]">
+            検索方法
+            <select
+              className={`${control} font-normal`}
+              aria-describedby="mode-hint"
+              value={matchMode}
+              onChange={(event) => { setMatchMode(event.target.value as MatchMode); setManualPage(null); }}
+            >
+              {MATCH_MODE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+            </select>
+          </label>
+          {sections.length > 0 && (
+            <label className="flex min-w-0 flex-[1_1_10rem] flex-col gap-1 text-sm font-semibold text-[#1B3A6B]">
+              目次
+              <select value="" className={`${control} w-full font-normal`} onChange={(event) => goToPage(Number(event.target.value))}>
+                <option value="" disabled>項目へ移動</option>
+                {sections.map((page) => <option key={page.page} value={page.page}>{page.page}　{page.toc_label}</option>)}
+              </select>
+            </label>
+          )}
+        </div>
+        <p className="mt-2 text-sm text-[#4A5568]" id="mode-hint">{matchModeDescription}</p>
+        {tokens.length ? (
+          <div className="mt-3 border-t border-[#E2E8F0] pt-3">
+            <p role="status" className="mb-1 text-sm font-semibold text-[#1B3A6B] tabular-nums">
+              {results.length
+                ? `${results.length}ページに一致${resultIndex < 0 ? "（表示中のページは対象外）" : ""}`
+                : "一致するページがありません。別の語句や「表記ゆれ」をお試しください。"}
+            </p>
+            {results.length > 0 && (
+              <select
+                className={`${control} w-full`}
+                aria-label="一致したページに移動"
+                value={resultIndex < 0 ? "" : selected.page}
+                onChange={(event) => goToPage(Number(event.target.value))}
               >
+                <option value="" disabled>一致したページに移動</option>
+                {results.map((page) => (
+                  <option key={page.page} value={page.page}>
+                    {page.page}ページ　{getBudgetSectionLabel(page) ?? page.title.slice(0, 30)}
+                  </option>
+                ))}
+              </select>
+            )}
+            {resultIndex >= 0 && (
+              <p className="mt-2 text-sm text-[#4A5568] [overflow-wrap:anywhere]">
+                <Highlight text={buildSnippet(selected, tokens, matchMode)} tokens={tokens} mode={matchMode} />
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-x-4">
+            {examples.map((example) => (
+              <button type="button" className="min-h-11 min-w-11 text-sm text-[#2A5298] underline underline-offset-4" key={example} onClick={() => updateQuery(example)}>
                 {example}
               </button>
             ))}
           </div>
-        </div>
-        <div className="mt-3 flex flex-col gap-2 border-t border-[#E2E8F0] pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex rounded-full border border-[#D7DEE8] bg-white p-1">
-            {MATCH_MODE_OPTIONS.map((mode) => (
-              <button
-                key={mode.value}
-                type="button"
-                onClick={() => setMatchMode(mode.value)}
-                className={`rounded-full px-3 py-1.5 text-xs font-black transition-colors sm:text-sm ${
-                  matchMode === mode.value
-                    ? "bg-[#1B3A6B] text-white"
-                    : "text-[#4A5568] hover:bg-[#E8EEF7]"
-                }`}
-                title={mode.description}
-              >
-                {mode.label}
-              </button>
-            ))}
-          </div>
-          <p className="text-xs leading-relaxed text-[#718096]">{selectedMatchMode.description}</p>
-        </div>
-        <p className="mt-2 text-sm leading-relaxed text-[#4A5568]">
-          検索結果はOCR結果です。数字・金額・費目名・表の行位置は、必ず下の原本画像または公式資料で確認してください。
-        </p>
-
-        <div className="mt-3 flex items-center justify-between border-t border-[#E2E8F0] pt-2">
-          <span className="text-sm font-bold text-[#4A5568]">
-            {tokens.length > 0 ? `${results.length}件` : `先頭${Math.min(12, pageCount)}ページ`}
-          </span>
-          <span className="text-xs text-[#718096]">全{pageCount}ページ</span>
-        </div>
-
-        <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
-          {results.length === 0 ? (
-            <div className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-4 text-sm text-[#718096]">
-              該当するページが見つかりませんでした。
-            </div>
-          ) : (
-            results.map((page) => {
-              const active = page.page === selectedPage?.page;
-              const sectionLabel = getBudgetSectionLabel(page);
-              return (
-                <button
-                  key={page.page}
-                  type="button"
-                  onClick={() => setSelectedPageNumber(page.page)}
-                  className={`min-h-[3.6rem] w-[10.5rem] shrink-0 rounded-xl border px-3 py-2 text-left transition-colors sm:w-[13rem] ${
-                    active
-                      ? "border-[#1B3A6B] bg-[#E8EEF7]"
-                      : "border-[#E2E8F0] bg-white hover:border-[#9FB1D2]"
-                  }`}
-                >
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-black text-[#1B3A6B]">p.{page.page}</span>
-                    {sectionLabel ? (
-                      <span className="truncate rounded-full bg-white px-2 py-0.5 text-xs font-black leading-none text-[#2A5298] ring-1 ring-[#C5D0E6]">
-                        {sectionLabel}
-                      </span>
-                    ) : (
-                      <span className="text-xs text-[#718096]">{page.text_length.toLocaleString()}字</span>
-                    )}
-                  </span>
-                  <span className="mt-0.5 block truncate text-sm leading-relaxed text-[#4A5568]">
-                    <Highlight text={page.snippet} tokens={tokens} mode={matchMode} />
-                  </span>
-                </button>
-              );
-            })
-          )}
-        </div>
+        )}
       </section>
 
-      <section className="theme-card overflow-hidden">
-        {selectedPage ? (
-          <>
-            <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-4 sm:px-5">
-              <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-                <div>
-                  <p className="text-xs font-bold text-[#718096]">予算書 p.{selectedPage.page}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2">
-                    {selectedSectionLabel && (
-                      <span className="inline-flex rounded-full bg-[#E8EEF7] px-2.5 py-1 text-xs font-black leading-none text-[#2A5298] ring-1 ring-[#C5D0E6]">
-                        {selectedSectionLabel}
-                      </span>
-                    )}
-                    <h2 className="text-lg font-black leading-snug text-[#1B3A6B]">
-                      {selectedPage.title}
-                    </h2>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => goToPage(selectedPage.page - 1)}
-                    disabled={!canGoPrev}
-                    className="theme-button px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    前へ
-                  </button>
-                  <label className="flex items-center gap-2 text-sm font-bold text-[#4A5568]">
-                    <span>ページ</span>
-                    <input
-                      type="number"
-                      min={1}
-                      max={pageCount}
-                      value={selectedPage.page}
-                      onChange={(event) => goToPage(Number(event.target.value))}
-                      className="theme-input w-24 px-3 py-2 text-center"
-                    />
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => goToPage(selectedPage.page + 1)}
-                    disabled={!canGoNext}
-                    className="theme-button px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    次へ
-                  </button>
-                  <div className="flex rounded-full border border-[#D7DEE8] bg-white p-1">
-                    {[100].map((value) => (
-                      <button
-                        key={`reset-${value}`}
-                        type="button"
-                        onClick={() => setZoom(value)}
-                        className={`rounded-full px-3 py-1 text-xs font-black transition-colors ${
-                          zoom === value ? "bg-[#1B3A6B] text-white" : "text-[#4A5568] hover:bg-[#E8EEF7]"
-                        }`}
-                      >
-                        100%
-                      </button>
-                    ))}
-                    {[90, 110, 130].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        onClick={() => setZoom(value)}
-                        className={`rounded-full px-3 py-1 text-xs font-black transition-colors ${
-                          zoom === value ? "bg-[#1B3A6B] text-white" : "text-[#4A5568] hover:bg-[#E8EEF7]"
-                        }`}
-                      >
-                        {value}%
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
+      <section className="overflow-hidden rounded-xl border border-[#CBD5E0] bg-white" aria-label="予算書の原本">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:px-4">
+          <h2 className="text-base font-semibold text-[#1B3A6B] tabular-nums" aria-live="polite">
+            {selected.page} / {pageCount} ページ{sectionLabel && ` ・ ${sectionLabel}`}
+          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <button className={action} type="button" disabled={selected.page <= 1} onClick={() => goToPage(selected.page - 1)}>前へ</button>
+            <form className="flex items-center gap-2" onSubmit={(event) => {
+              event.preventDefault();
+              goToPage(Number(new FormData(event.currentTarget).get("page")));
+            }}>
+              <input key={selected.page} name="page" aria-label="移動先のページ番号" type="number" min={1} max={pageCount} required defaultValue={selected.page} className="min-h-11 w-16 rounded-lg border border-[#CBD5E0] bg-white px-1 text-center text-base tabular-nums text-[#1B3A6B] focus-visible:ring-2 focus-visible:ring-[#2A5298]" />
+              <button className={action} type="submit">移動</button>
+            </form>
+            <button className={action} type="button" disabled={selected.page >= pageCount} onClick={() => goToPage(selected.page + 1)}>次へ</button>
+            <label className="inline-flex items-center gap-2 text-sm text-[#4A5568]">
+              倍率
+              <select value={zoom} className={control} onChange={(event) => setZoom(Number(event.target.value))}>
+                {[90, 100, 110, 130, 150, 200, 300].map((value) => <option key={value} value={value}>{value}%</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
+        <div key={selected.page} className="max-h-[56rem] overflow-auto bg-[#E8EEF7] p-2 sm:p-4">
+          {selected.image && imageError !== selected.image ? (
+            // eslint-disable-next-line @next/next/no-img-element -- 原本の事前生成画像をそのまま表示する。
+            <img src={selected.image} alt={`${selected.page}ページの原本画像`} className="mx-auto h-auto max-w-none bg-white" style={{ width: `${zoom}%` }} onError={() => setImageError(selected.image)} />
+          ) : (
+            <div className="rounded-lg bg-white p-5 text-[#4A5568]">
+              {selected.image ? "原本画像を読み込めませんでした。" : "原本画像は準備中です。"}
+              {selected.image && <button type="button" className="ml-2 min-h-11 text-[#2A5298] underline" onClick={() => setImageError(undefined)}>再読み込み</button>}
+              {sourceHref && <a className="ml-2 inline-flex min-h-11 items-center text-[#2A5298] underline" href={sourceHref} target="_blank" rel="noopener noreferrer">公式資料を開く ↗</a>}
             </div>
-            <div className="max-h-[56rem] overflow-auto bg-[#E9EDF3] p-3 sm:p-5">
-              {selectedPage.image ? (
-                // eslint-disable-next-line @next/next/no-img-element -- WebP pages are pre-rendered, so runtime image optimization would add avoidable cost.
-                <img
-                  src={selectedPage.image}
-                  alt={`${selectedPage.page}ページの原本画像`}
-                  className="mx-auto h-auto max-w-none rounded bg-white shadow-[0_8px_24px_rgba(15,37,72,0.18)]"
-                  style={{ width: `${zoom}%` }}
-                />
-              ) : (
-                <div className="rounded-2xl border border-[#E2E8F0] bg-white px-6 py-10 text-center text-[#718096]">
-                  原本画像を準備中です。
-                </div>
-              )}
-            </div>
-            <div className="border-t border-[#E2E8F0] bg-white px-4 py-3 sm:px-5">
-              <button
-                type="button"
-                onClick={() => setShowOcrText((value) => !value)}
-                className="text-sm font-black text-[#2A5298] hover:underline"
-              >
-                {showOcrText ? "OCRテキストを閉じる" : "OCRテキストを見る"}
-              </button>
-              {sourceHref && (
-                <a
-                  href={sourceHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ml-4 text-sm font-black text-[#2A5298] hover:underline"
-                >
-                  公式資料で確認する
-                </a>
-              )}
-              {showOcrText && (
-                <pre className="mt-3 max-h-[22rem] overflow-auto whitespace-pre rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#1A202C]">
-                  {selectedPage.text}
-                </pre>
-              )}
-            </div>
-          </>
-        ) : (
-          <div className="px-6 py-10 text-center text-[#718096]">ページを読み込めませんでした。</div>
-        )}
+          )}
+        </div>
+        <details className="px-4 py-2">
+          <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-[#2A5298]">OCRテキストを見る</summary>
+          <pre className="mb-2 max-h-[26rem] overflow-auto whitespace-pre rounded-lg bg-[#F4F6F9] p-4 text-sm leading-relaxed text-[#1A202C]">
+            <Highlight text={selected.text || "このページには読み取りテキストがありません。"} tokens={tokens} mode={matchMode} />
+          </pre>
+        </details>
       </section>
     </div>
   );

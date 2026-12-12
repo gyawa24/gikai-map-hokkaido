@@ -1,15 +1,10 @@
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/metadata";
-import {
-  articleCategoryClass,
-  formatArticleDate,
-  getArticles,
-} from "@/lib/articles";
+import { formatArticleDate, getArticles } from "@/lib/articles";
 
 export const metadata = buildPageMetadata({
   title: "読みもの",
-  description:
-    "地方議会ドットコムの読みもの。議会質問の背景、議員インタビュー、議事録の読みどころを市民向けに紹介します。",
+  description: "地方議会ドットコムの読みもの。議会質問の背景、議員インタビュー、議事録の読みどころを市民向けに紹介します。",
   path: "/articles",
 });
 
@@ -19,64 +14,33 @@ export default async function ArticlesPage() {
   const articles = await getArticles();
 
   return (
-    <div className="page-shell max-w-5xl">
-      <header className="mb-7">
-        <p className="portal-subhead mb-3">読みもの</p>
-        <h1 className="text-2xl font-black leading-tight text-[#1B3A6B] sm:text-3xl">
-          議会質問の背景を読む
-        </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#4A5568]">
-          いい質問をした議員へのインタビュー、質問の意図、議事録の読みどころを紹介します。
-          記事から原典に戻れる、地方議会ドットコムらしい読みものを育てていきます。
-        </p>
+    <div className="mx-auto max-w-4xl">
+      <header className="mb-5">
+        <h1 className="text-2xl font-bold text-[#1B3A6B]">読みもの</h1>
+        <p className="mt-2 text-base text-[#4A5568]">議会での質問と答弁から、地域の課題や政策の背景を読み解きます。</p>
       </header>
-
       {articles.length === 0 ? (
-        <div className="rounded-lg border border-[#CBD5E0] bg-white p-8 text-center text-[#718096]">
-          まだ記事はありません。
-        </div>
+        <p className="rounded-lg border border-[#CBD5E0] bg-white p-6">まだ記事はありません。</p>
       ) : (
-        <div className="grid gap-4">
+        <ul className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#CBD5E0] bg-white">
           {articles.map((article) => (
-            <Link
-              key={article.slug}
-              href={`/articles/${article.slug}`}
-              className="rounded-lg border border-[#CBD5E0] bg-white p-5 shadow-sm transition-all duration-150 hover:border-[#1B3A6B] hover:shadow-md"
-            >
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <span
-                  className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${articleCategoryClass(
-                    article.category
-                  )}`}
-                >
-                  {article.category}
-                </span>
-                <time dateTime={article.date} className="text-xs text-[#718096]">
-                  {formatArticleDate(article.date)}
-                </time>
-                <span className="text-xs text-[#718096]">{article.readingMinutes}分で読めます</span>
-              </div>
-
-              <h2 className="text-lg font-bold leading-snug text-[#1A202C] transition-colors hover:text-[#1B3A6B]">
-                {article.title}
-              </h2>
-              <p className="mt-2 text-base leading-relaxed text-[#4A5568]">
-                {article.summary}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {article.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[#E2E8F0] bg-[#F4F6F9] px-2 py-0.5 text-xs text-[#4A5568]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </Link>
+            <li key={article.slug}>
+              <Link href={`/articles/${article.slug}`}
+                className="group grid gap-3 p-5 transition-colors hover:bg-[#F4F6F9] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2A5298] sm:grid-cols-[9rem_1fr] sm:p-6">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm tabular-nums text-[#4A5568] sm:flex-col sm:items-start">
+                  <span className="font-bold text-[#2A5298]">{article.category}</span>
+                  <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
+                  <span>約{article.readingMinutes}分</span>
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold leading-snug text-[#1B3A6B] group-hover:underline">{article.title}</h2>
+                  <p className="mt-2 text-base text-[#4A5568]">{article.summary}</p>
+                  {article.tags.length > 0 && <p className="mt-3 text-sm text-[#4A5568]">{article.tags.join("　")}</p>}
+                </div>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

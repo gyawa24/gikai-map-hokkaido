@@ -1,0 +1,119 @@
+.front-hero {background:#193964 url(/council-town.svg) no-repeat calc(50% + min(350px, 50vw - 284px)) bottom;background-size:auto 100%;margin:-2rem -1rem 0;color:white}
+.front-content,.front-directory {max-width:72rem;margin:auto;padding-inline:1rem}
+.front-content {padding-block:48px 28px}
+.front-kicker {font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;letter-spacing:.06em;color:#e4effa}
+.front-kicker::before {content:"";width:24px;height:3px;background:#f7c948}
+.front-content h1 {font-size:clamp(32px,4.2vw,48px);font-weight:800;letter-spacing:.035em;line-height:1.35;margin-top:12px}
+.front-lead {font-size:17px;margin-top:8px;color:#eef4fc}
+.front-form {width:min(640px,63%);margin-top:24px}
+.front-form form {display:grid;grid-template-columns:minmax(132px,auto) 1fr auto;align-items:center;padding:6px;background:white;color:#1a202c;border-radius:10px;box-shadow:0 4px 14px #06142c30}
+.front-scope {position:relative;max-width:172px;color:#1b3a6b}
+.front-scope svg {position:absolute;right:12px;top:calc(50% - 8px);pointer-events:none}
+.front-scope select {appearance:none;display:block;max-width:100%;width:100%;min-height:48px;border:0;padding:0 34px 0 14px;white-space:nowrap;text-overflow:ellipsis;font-size:16px;font-weight:600}
+.front-scope::after {content:"";position:absolute;right:0;top:10px;bottom:10px;width:1px;background:#cbd5e0}
+.front-form input[type=search] {min-width:0;width:100%;padding:8px 14px;height:48px;background:white;font-size:17px}
+.front-form input::placeholder,.directory-filter input::placeholder {color:#58677a}
+.front-form button {min-height:48px;background:#f7c948;color:#10294f;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;padding:0 22px;font-weight:700}
+.front-form button:hover {background:#ffdb73}
+.front-examples {display:flex;gap:0 18px;align-items:center;flex-wrap:wrap;color:#dce8f7;font-size:14px;margin-top:4px}
+.front-examples a {display:inline-flex;align-items:center;min-height:44px;color:white;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#92aac7}
+.front-examples a:hover {color:#ffdb73}
+.front-examples a:focus-visible {outline-color:#fff}
+.front-directory {padding-inline:0;max-width:70rem}
+.directory-intro,.front-news-title {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#municipalities {padding-block:32px}
+.front-directory h2 {font-size:21px;font-weight:700;color:var(--color-primary)}
+.directory-filter {display:flex;align-items:center;gap:8px;min-height:46px;width:22rem;max-width:100%;padding:0 12px;color:#4a5568;border-radius:8px;border:1px solid #b9c7d8;background:white}
+.directory-filter input {flex:1;min-width:0;font-size:16px;height:44px}
+.directory-filter input::-webkit-search-cancel-button {display:none}
+.directory-filter button {font-size:14px;color:#2a5298;font-weight:600;min-height:44px}
+.region-grid,.council-grid {display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.region-entry,.prefecture-link {background:white;border:1px solid #d6e0eb;border-radius:9px;min-width:0}
+.region-entry[open] {grid-column:1 / -1;border-color:#8ba8cc}
+.region-entry summary,.prefecture-link {min-height:58px;padding:8px 16px;list-style:none;display:flex;align-items:center;gap:9px;color:#1b3a6b;font-size:17px;font-weight:700}
+.region-entry summary::-webkit-details-marker {display:none}
+.region-entry summary small {color:#55657a;font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+.region-entry summary svg,.prefecture-link svg {margin-left:auto;flex-shrink:0}
+.region-entry[open] summary .plus-vertical {display:none}
+.prefecture-link {background:#e8eef7;border-color:#cedbed}
+.region-entry[open] .council-grid {margin:0 16px 16px}
+.council-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.directory-link {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #dce4ed;border-radius:8px;background:white;color:var(--color-primary)}
+.directory-link small {display:block;font-size:14px;color:#4a5568}
+.directory-link svg {flex-shrink:0}
+.region-entry:hover,.prefecture-link:hover,.directory-link:hover {border-color:#7294c0}
+.front-secondary {display:grid;grid-template-columns:4fr 5fr;gap:6%;padding:24px 0;border-block:1px solid #d8e0ea}
+.front-secondary h2 {font-size:18px}
+.front-secondary nav {display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:12px}
+.front-secondary a {display:flex;align-items:center;gap:14px;min-height:44px;color:#244c83;font-size:15px}
+.front-secondary nav a {justify-content:space-between;font-weight:600}
+.front-secondary a:hover,.front-coverage a {text-decoration:underline;text-underline-offset:4px}
+.front-news-title {margin-bottom:4px;min-height:24px}
+.front-news-title a {min-height:32px;font-size:14px}
+.front-news time {font-size:14px;color:#4a5568;font-variant-numeric:tabular-nums;white-space:nowrap}
+.front-coverage {margin-top:20px;font-size:14px;color:#4a5568}
+.front-coverage a {color:#2a5298;font-weight:600;display:inline-block}
+@media (min-width:1340px) {
+  .front-hero {
+    background-image:linear-gradient(90deg,transparent calc(50% + 540px),#193964 calc(50% + 660px)),url(/council-town.svg);
+    background-size:100% 100%,auto 100%;
+    background-position:center,calc(50% + 350px) bottom;
+  }
+}
+@media (max-width:1080px) {
+  .region-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:890px) {
+  .front-hero {background-size:66% auto;background-position:right bottom}
+  .front-form {width:67%}
+  .front-scope {max-width:148px}
+  .front-form button {padding:0 14px}
+  .region-grid,.council-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .front-secondary {grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:720px) {
+  .front-content {padding-block:24px 8px}
+  .front-hero {background-position:right top;background-size:360px 180px}
+  .front-kicker {font-size:14px;gap:7px}
+  .front-content h1 {font-size:clamp(23px,5.8vw,32px);margin-top:6px}
+  .front-lead {font-size:15px;max-width:65%;margin-top:6px}
+  .front-form {width:100%;margin-top:18px}
+  .directory-intro {align-items:start;flex-direction:column}
+  .directory-filter {width:100%}
+  #municipalities {padding-block:24px}
+  .region-entry summary,.prefecture-link {font-size:16px;padding-inline:12px;gap:5px;min-height:52px}
+  .region-grid,.council-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media (max-width:639px) {
+  .front-hero {margin-top:-1.25rem}
+}
+@media (max-width:520px) {
+  .front-hero {background-size:308px 154px;background-position:right -31px top}
+  .front-content {padding-block:20px 5px}
+  .front-kicker {font-size:13px}
+  .front-lead {font-size:14px;width:13em;line-height:1.55}
+  .front-form {margin-top:16px}
+  .front-form form {grid-template-columns:1fr auto;padding:5px}
+  .front-scope {max-width:none;grid-column:1/-1;border-bottom:1px solid #e2e8f0;margin-bottom:4px}
+  .front-scope::after {display:none}
+  .front-scope select {min-height:44px;padding-left:10px}
+  .front-form button {padding:0 12px;font-size:16px;gap:4px}
+  .front-form input[type=search] {font-size:16px;padding-inline:10px}
+  .front-examples {font-size:14px;gap:0 13px}
+  .front-directory h2 {font-size:19px}
+  .council-grid {grid-template-columns:1fr}
+  .front-secondary {padding-block:18px}
+  .front-news {align-items:start!important;flex-direction:column;gap:1px!important;padding-block:7px}
+  .region-entry summary small {font-size:12px}
+}
+@media (min-width:371px) and (max-width:450px) {
+  .region-entry:not([open]) summary {display:grid;grid-template-columns:1fr auto;gap:0 4px;line-height:1.4}
+  .region-entry:not([open]) summary small {grid-column:1}
+  .region-entry:not([open]) summary svg {grid-area:1/2/3/3}
+}
+@media (max-width:370px) {
+  .front-hero {background-position:right -50px top}
+  .front-examples {gap:0 9px;font-size:13px}
+  .region-entry summary,.prefecture-link {padding:7px 9px;font-size:15px}
+  .region-entry summary small {display:none}
+}

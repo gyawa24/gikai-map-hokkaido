@@ -18,61 +18,40 @@ function formatDateJa(iso: string): string {
 export default function NewsPage() {
   const items = getNews();
 
+  const months = new Map<string, typeof items>();
+  for (const item of items) {
+    const month = item.date.slice(0, 7);
+    if (!months.has(month)) months.set(month, []);
+    months.get(month)?.push(item);
+  }
+
   return (
-    <article className="max-w-3xl mx-auto">
-      <header className="mb-8">
-        <h1 className="text-2xl font-bold text-[#1B3A6B] mb-2">お知らせ・更新情報</h1>
-        <p className="text-sm text-[#718096]">
-          新機能の追加、改善、自治体の追加などを時系列でお伝えします。
-        </p>
-      </header>
-
-      {items.length === 0 ? (
-        <div className="bg-white rounded-lg border border-[#CBD5E0] p-8 text-center text-[#718096]">
-          まだお知らせはありません。
-        </div>
-      ) : (
-        <ol className="relative border-l-2 border-[#CBD5E0] pl-6 space-y-6">
-          {items.map((item, i) => (
-            <li key={i} className="relative">
-              {/* タイムラインドット */}
-              <span
-                aria-hidden="true"
-                className="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-[#1B3A6B]"
-              />
-              <div className="bg-white rounded-lg border border-[#CBD5E0] shadow-sm px-5 py-4">
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span
-                    className={`text-xs font-semibold px-2 py-0.5 rounded-full ${categoryClass(
-                      item.category
-                    )}`}
-                  >
-                    {item.category}
-                  </span>
-                  <time
-                    dateTime={item.date}
-                    className="text-xs text-[#718096]"
-                  >
-                    {formatDateJa(item.date)}
-                  </time>
-                </div>
-                <h2 className="text-base font-bold text-[#1A202C] leading-snug mb-1.5">
-                  {item.title}
-                </h2>
-                <p className="text-sm text-[#4A5568] leading-relaxed whitespace-pre-wrap">
-                  {item.body}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      <nav className="mt-10 pt-4 border-t border-[#E2E8F0] text-sm text-[#718096]">
-        <Link href="/" className="text-[#2A5298] hover:underline">
-          トップへ戻る
-        </Link>
-      </nav>
+    <article className="mx-auto max-w-3xl">
+      <h1 className="mb-5 text-2xl font-bold text-[#1B3A6B]">お知らせ・更新情報</h1>
+      {items.length === 0 && <p>まだお知らせはありません。</p>}
+      <div className="space-y-3">
+        {[...months].map(([month, entries], index) => (
+          <details key={month} open={index === 0} className="rounded-lg border border-[#CBD5E0] bg-white">
+            <summary className="cursor-pointer px-4 py-4 font-bold text-[#1B3A6B] sm:px-6">
+              {month.replace(/^(\d{4})-0?(\d+)$/, "$1年$2月")}
+              <span className="ml-3 text-sm font-normal tabular-nums text-[#4A5568]">{entries.length}件</span>
+            </summary>
+            <ol className="divide-y divide-[#E2E8F0] border-t border-[#E2E8F0]">
+              {entries.map((item, i) => (
+                <li key={i} className="p-4 sm:p-6">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#4A5568]">
+                    <time dateTime={item.date} className="tabular-nums">{formatDateJa(item.date)}</time>
+                    <span className={`rounded px-2 py-0.5 text-xs font-semibold ${categoryClass(item.category)}`}>{item.category}</span>
+                  </div>
+                  <h2 className="mt-2 text-lg font-bold text-[#1B3A6B]">{item.title}</h2>
+                  <p className="mt-2 whitespace-pre-wrap text-[#4A5568] [overflow-wrap:anywhere]">{item.body}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
+        ))}
+      </div>
+      <Link href="/" className="mt-4 inline-flex min-h-11 items-center text-sm text-[#2A5298] hover:underline">トップへ戻る</Link>
     </article>
   );
 }

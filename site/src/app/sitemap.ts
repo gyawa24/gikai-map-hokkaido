@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
 import { getMunicipalities } from "@/lib/municipalities";
+import { getRecordCatalog } from "@/lib/recordCatalog";
 import { getCityCapability } from "@/lib/cityCapabilities";
 import { getCitizenTopics } from "@/lib/topics";
 import { slugForTag } from "@/lib/topicAliases";
@@ -17,11 +18,11 @@ function toEntry(
   route: string,
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
   priority: number,
-  lastModified: Date | string = new Date()
+  lastModified?: Date | string
 ): MetadataRoute.Sitemap[number] {
   return {
     url: `${BASE_URL}${route}`,
-    lastModified,
+    ...(lastModified ? { lastModified } : {}),
     changeFrequency,
     priority,
   };
@@ -48,6 +49,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     toEntry("/search", "weekly", 0.9),
     toEntry("/about", "monthly", 0.8),
     toEntry("/topics", "weekly", 0.8),
+    toEntry("/decisions", "weekly", 0.7),
+    toEntry("/newsletter", "weekly", 0.7),
+    toEntry("/schedule", "weekly", 0.7),
     toEntry("/articles", "weekly", 0.7),
     toEntry("/news", "weekly", 0.6),
     toEntry("/sources", "weekly", 0.6),
@@ -64,6 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push(toEntry(`/articles/${article.slug}`, "monthly", 0.6, article.date));
   }
 
+  const recordUrls: MetadataRoute.Sitemap = [];
   for (const municipality of getMunicipalities().filter((item) => item.active)) {
     const city = municipality.slug;
     const capabilities = getCityCapability(city).capabilities;
@@ -80,7 +85,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push(toEntry(`/${city}/minutes`, "weekly", 0.8));
       if (municipality.minutes_access !== "restricted") {
         for (const minutes of readMinutesIndex(city)) {
-          entries.push(toEntry(`/${city}/minutes/${minutes.council_id}`, "monthly", 0.6));
+          const base = `/${city}/minutes/${minutes.council_id}`;
+          entries.push(toEntry(base, "monthly", 0.6));
+          const info = getRecordCatalog(city, String(minutes.council_id));
+          if (info) {
+            for (let part = 1; part <= info.count; part++) {
+              recordUrls.push({ url: BASE_URL + base + "/records/" + part });
+            }
+          }
         }
       }
     }
@@ -107,5 +119,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (capabilities.themes) entries.push(toEntry(`/${city}/themes`, "weekly", 0.6));
   }
 
-  return entries;
+  // 件数が増えたときも、会議本体と日程別リンクから全ページにたどれるようにする。
+  return entries.concat(recordUrls.slice(0, Math.max(0, 50000 - entries.length)));
 }

@@ -9,10 +9,10 @@ type SourceNoticeProps = {
 
 export default function SourceNotice({ sourceDocument, quality, sourceLabel = "公式掲載ページを確認" }: SourceNoticeProps) {
   return (
-    <section className="mb-5 rounded-2xl border border-[#E6C566] bg-[#FFF7D6] px-4 py-4 text-sm leading-relaxed text-[#6B4C11]">
+    <section className="mb-4 rounded-lg border border-[#F7C948] bg-[#FFF7E6] px-4 py-3 text-sm leading-relaxed text-[#78451F]">
       <p className="font-bold">公式資料から自動整理した非公式の試験版です</p>
       <p className="mt-1">
-        抽出結果の誤認識・発言区切りや、公式資料の最新版との一致は未確認です。正式な内容は公式資料をご確認ください。
+        発言の区切りや質問と答弁の対応に誤りがある場合があります。引用する際は、最新の公式資料をご確認ください。
       </p>
       {quality && (
         <p className="mt-2">

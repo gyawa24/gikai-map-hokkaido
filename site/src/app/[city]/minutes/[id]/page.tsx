@@ -12,6 +12,7 @@ import { isMinutesSession } from "@/lib/minutesSessionValidation";
 import RemoteMinutesDetailClient from "@/components/RemoteMinutesDetailClient";
 import StructuredMinutesCallout from "@/components/StructuredMinutesCallout";
 import { getMunicipality } from "@/lib/municipalities";
+import { getRecordCatalog } from "@/lib/recordCatalog";
 import { buildPageMetadata } from "@/lib/metadata";
 import {
   countMinutesContent,
@@ -128,7 +129,7 @@ async function getEnriched(city: string, id: string): Promise<MinutesEnriched | 
       fs.readFileSync(/*turbopackIgnore: true*/ fp, "utf-8")
     ) as MinutesEnriched;
   } catch {
-    // GitHub Raw fallback（enriched は欠損許容なので失敗で null）
+    if (process.env.NODE_ENV === "development") return null;
     return await fetchRawJson<MinutesEnriched>(
       `site/data/${city}/minutes/enriched/${id}.json`
     );
@@ -169,7 +170,7 @@ export async function generateMetadata({
 function MinutesPageShell({ city, cityName, children }: { city: string; cityName: string; children: ReactNode }) {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <nav aria-label="パンくず" className="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-[#4A5568]">
+      <nav aria-label="パンくず" className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[#4A5568]">
         <a href={`/${city}`} className="underline hover:text-[#1B3A6B]">{cityName}議会</a>
         <span aria-hidden="true">›</span>
         <a href={`/${city}/minutes`} className="underline hover:text-[#1B3A6B]">議事録</a>
@@ -195,6 +196,20 @@ function shouldRenderClientLoadedSession(session: MinutesSession): boolean {
     countMinutesContent(session) > REMOTE_RENDER_SPEECH_THRESHOLD ||
     sessionTextLength(session) > REMOTE_RENDER_TEXT_LENGTH_THRESHOLD
   );
+}
+
+function RecordLinks({ city, id }: { city: string; id: string }) {
+  const catalog = getRecordCatalog(city, id);
+  if (!catalog) return null;
+  return <details className="my-3 rounded-lg border border-[#CBD5E0] bg-white px-4">
+    <summary className="cursor-pointer py-3 font-semibold text-[#1B3A6B]">日程ごとに発言者と原文を一覧で読む</summary>
+    <div className="mb-2 flex flex-wrap gap-x-5">
+      {catalog.dates.map(([part, label]) =>
+        <a key={part} className="inline-flex min-h-11 items-center text-[#2A5298] underline underline-offset-4"
+          href={`/${city}/minutes/${id}/records/${part}`}>{label || "日程 " + part}</a>
+      )}
+    </div>
+  </details>;
 }
 
 export default async function CityMinutesDetailPage({
@@ -276,14 +291,18 @@ export default async function CityMinutesDetailPage({
     );
   }
   const indexItem = publication.item;
-  const structuredMinutesHref = await hasStructuredMinutes(city, id)
+  const development = process.env.NODE_ENV === "development";
+  const structuredFile = path.join(/*turbopackIgnore: true*/ process.cwd(), "data", "structured-minutes", city, `${id}.json`);
+  const structuredMinutesHref = (!development || fs.existsSync(/*turbopackIgnore: true*/ structuredFile)) && await hasStructuredMinutes(city, id)
     ? `/${city}/minutes/${id}/turns`
     : undefined;
   const localCandidate = getLocalSessionCandidate(city, id);
-  const session = localCandidate && !isLargeLocalSession(localCandidate) ? getLocalSession(city, id) : null;
-  if (!session || shouldRenderClientLoadedSession(session)) {
+  // 開発中は未公開の差分を含むローカル本文で確認し、本番では大きな会議の配信を分離する。
+  const session = localCandidate && (development || !isLargeLocalSession(localCandidate)) ? getLocalSession(city, id) : null;
+  if (!session || (!development && shouldRenderClientLoadedSession(session))) {
     return (
       <MinutesPageShell city={city} cityName={cityName}>
+        <RecordLinks city={city} id={id} />
         <Suspense>
           <RemoteMinutesDetailClient
             cityName={cityName}
@@ -304,6 +323,7 @@ export default async function CityMinutesDetailPage({
       <MinutesHeading name={session.name} cityName={cityName} japaneseYear={session.japanese_year}
         scheduleCount={session.schedules.length} scheduleUnit={minutesScheduleUnit(session)} contentLabel={minutesContentLabel(session)}
         indexItem={indexItem} officialSource={officialSource} />
+      <RecordLinks city={city} id={id} />
       {structuredMinutesHref && <StructuredMinutesCallout href={structuredMinutesHref} />}
       <Suspense>
         <MinutesDetailClient session={session} enriched={enriched} cityName={cityName} officialSource={officialSource} />

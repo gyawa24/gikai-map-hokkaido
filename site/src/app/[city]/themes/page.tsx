@@ -64,7 +64,7 @@ export async function generateMetadata({
   const title = `テーマ別議員 - ${name}`;
   return buildPageMetadata({
     title,
-    description: `${name}の公式会議録で確認できる質問記録を、政策テーマ別に整理して表示します。`,
+    description: `${name}の質問記録を、政策テーマ別に整理して表示します。`,
     path: `/${city}/themes`,
   });
 }
@@ -87,20 +87,9 @@ export default async function CityThemesPage({
   const members = getMembers(city);
   const activity = getMemberActivity(city) ?? {};
 
-  // Build member lookup by stripped name
-  const activityMap = new Map(Object.entries(activity));
-
-  // Collect all themes with member counts
-  const themeCount = new Map<string, number>();
-  for (const act of Object.values(activity)) {
-    for (const t of act.themes ?? []) {
-      themeCount.set(t, (themeCount.get(t) ?? 0) + 1);
-    }
-  }
-
   const rows: CityThemeMemberRow[] = members.map((member) => {
     const key = member.name.replace(/\s/g, "");
-    const act = activityMap.get(key);
+    const act = activity[key];
 
     return {
       name: member.name,
@@ -108,74 +97,30 @@ export default async function CityThemesPage({
       faction: member.faction ?? "",
       photo_url: member.photo_url,
       generated_topics: act?.generated_topics ?? [],
-      themes: act?.themes ?? [],
+      themes: [...new Set(act?.themes ?? [])],
     };
   });
 
-  // テーマ数で順位付けせず、表記順を安定させる。
-  const allThemes = Array.from(themeCount.entries())
-    .sort((a, b) => a[0].localeCompare(b[0], "ja"))
-    .map(([t]) => t);
-  const themeCounts = Object.fromEntries(themeCount);
-
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      {/* パンくず */}
-      <nav className="text-sm text-[#718096] mb-5 flex items-center gap-1.5">
-        <Link href={`/${city}`} className="hover:text-[#1B3A6B] transition-colors">
-          議員一覧
-        </Link>
-        <span aria-hidden="true">›</span>
-        <span className="text-[#1A202C]">テーマ別議員</span>
+    <div className="mx-auto max-w-4xl">
+      <nav aria-label="パンくず" className="mb-2 text-sm text-[#2A5298]">
+        <Link href={`/${city}`} className="inline-flex min-h-11 items-center hover:underline">← {municipality.council_name}</Link>
       </nav>
-
-      {/* ページ見出し */}
-      <section className="mb-6">
-        <h2 className="text-xl font-bold text-[#1B3A6B] mb-1">テーマ別の質問記録</h2>
-        <p className="text-base text-[#4A5568] leading-relaxed">
-          テーマを選ぶと、公式会議録で関連する質問記録を確認できる議員を議席番号順に表示します。テーマ分類は検索を補助する自動整理で、原文確認を前提とします。
-        </p>
-      </section>
-
-      <Suspense
-        fallback={
-          <div className="rounded-lg border border-[#CBD5E0] bg-white p-8 text-center text-[#718096]">
-            テーマ別の一覧を読み込んでいます。
-          </div>
-        }
-      >
-        <CityThemesClient city={city} rows={rows} allThemes={allThemes} themeCounts={themeCounts} />
+      <h1 className="text-2xl font-bold text-[#1B3A6B]">テーマ別の質問記録</h1>
+      <p className="mt-2 mb-5 text-base text-[#4A5568]">
+        テーマを選び、議員名から質問履歴と原文を確認できます。AIによる分類を含みます。
+      </p>
+      <Suspense fallback={<p role="status">議員一覧を読み込んでいます。</p>}>
+        <CityThemesClient city={city} rows={rows} />
       </Suspense>
-
-      {/* 利用案内 */}
-      <section className="mt-10 bg-[#E8EEF7] rounded-lg border border-[#C5D0E6] p-6">
-        <h3 className="text-base font-bold text-[#1B3A6B] mb-2">テーマ別表示について</h3>
-        <p className="text-base text-[#4A5568] leading-relaxed mb-3">
-          公式会議録から質問記録を探すための補助表示です。質問・質疑記録の件数は議会内の役職や質問機会にも左右され、議員の優劣や活動全体を示すものではありません。
-        </p>
-        <ul className="space-y-1.5 text-sm text-[#4A5568]">
-          <li className="flex items-start gap-2">
-            <span className="text-[#2A5298] shrink-0 mt-0.5" aria-hidden="true">·</span>
-            <span>公式会議録から確認できた定例会・委員会での質問記録をもとに、AIを含む自動処理でテーマを整理しています。</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-[#2A5298] shrink-0 mt-0.5" aria-hidden="true">·</span>
-            <span>「議員詳細」から過去の質問内容や議事録全文を確認できます。</span>
-          </li>
-          <li className="flex items-start gap-2">
-            <span className="text-[#2A5298] shrink-0 mt-0.5" aria-hidden="true">·</span>
-            <span>
-              <Link
-                href="/search"
-                className="text-[#2A5298] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298] rounded"
-              >
-                議事録検索
-              </Link>
-              を使うと、テーマに関する議会での議論を横断的に調べることもできます。
-            </span>
-          </li>
-        </ul>
-      </section>
+      <aside className="mt-6 border-t border-[#CBD5E0] pt-4 text-sm text-[#4A5568]">
+        <p>役職や質問機会、収録範囲によって記録には差があります。テーマの有無は議員の活動全体を示すものではありません。正式な会議録と速報の区別は各議員の質問履歴に表示しています。</p>
+        <div className="flex flex-wrap gap-x-5 font-semibold text-[#2A5298] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline">
+          <Link href="/methodology">算出方法と中立性</Link>
+          <Link href="/terms#correction-request">訂正の依頼</Link>
+          <Link href={`/search?city=${city}&cityName=${encodeURIComponent(municipality.name)}`}>この議会で検索</Link>
+        </div>
+      </aside>
     </div>
   );
 }

@@ -1,5 +1,5 @@
-import fs from "fs";
-import path from "path";
+import { MaterialHeading, SourceLink } from "@/components/CouncilMaterials";
+import { readCityJson } from "@/lib/cityData";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ScheduleEvent, ScheduleLinkIndex } from "@/types/schedule";
@@ -29,39 +29,12 @@ export async function generateMetadata({
   });
 }
 
-function getSchedule(city: string): ScheduleEvent[] | ScheduleLinkIndex {
-  const fp = path.join(process.cwd(), "data", city, "schedule.json");
-  try {
-    const data = JSON.parse(fs.readFileSync(fp, "utf-8")) as ScheduleEvent[] | ScheduleLinkIndex;
-    if (Array.isArray(data)) return data;
-    if (data && typeof data === "object" && "source_url" in data) return data;
-    return [];
-  } catch {
-    return [];
-  }
-}
-
-function isScheduleLinkIndex(schedule: ScheduleEvent[] | ScheduleLinkIndex): schedule is ScheduleLinkIndex {
-  return !Array.isArray(schedule);
-}
-
 function formatContent(content: string): string[] {
   if (content === "予定なし") return [];
   return content
     .split("...")
     .map((s) => s.trim())
     .filter(Boolean);
-}
-
-function extractDayOfWeek(date: string): string {
-  const m = date.match(/[（(](.+?)[）)]/);
-  return m ? m[1] : "";
-}
-
-function dayColor(dow: string): string {
-  if (dow.startsWith("日")) return "text-red-500";
-  if (dow.startsWith("土")) return "text-blue-500";
-  return "text-gray-700";
 }
 
 export default async function CitySchedulePage({
@@ -73,113 +46,51 @@ export default async function CitySchedulePage({
   const municipality = getMunicipality(city);
   if (!municipality || !hasCityCapability(city, "schedule")) notFound();
 
-  const cityName = municipality.name;
-  const schedule = getSchedule(city);
-  const events = isScheduleLinkIndex(schedule) ? [] : schedule;
-
-  const groups = events.reduce<Record<string, ScheduleEvent[]>>((acc, ev) => {
-    (acc[ev.period_label] ??= []).push(ev);
-    return acc;
-  }, {});
+  const schedule = readCityJson<ScheduleEvent[] | ScheduleLinkIndex>(city, "schedule.json");
+  const groups = new Map<string, ScheduleEvent[]>();
+  if (Array.isArray(schedule)) {
+    for (const event of schedule) {
+      const group = groups.get(event.period_label) ?? [];
+      group.push(event);
+      groups.set(event.period_label, group);
+    }
+  }
 
   return (
-    <div className="page-shell max-w-6xl">
-      <div className="mb-5">
-        <h2 className="theme-section-title text-2xl">行事予定</h2>
-        <p className="text-sm text-[#4A5568] mt-1">
-          {cityName}議会の直近の行事予定です。
-        </p>
-      </div>
-
-      {isScheduleLinkIndex(schedule) ? (
-        <div className="theme-card p-6">
-          <p className="mb-5 text-sm leading-relaxed text-[#4A5568]">
-            {schedule.note || `${cityName}議会の会議日程は公式サイトでご確認ください。`}
-          </p>
-
-          <div className="flex flex-wrap gap-3">
-            {schedule.pdf_schedules.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="theme-button theme-button-accent px-4 py-2 text-sm font-medium"
-              >
-                {link.label}
-              </a>
-            ))}
-
-            <a
-              href={schedule.source_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="theme-button px-4 py-2 text-sm text-[#718096] hover:text-[#1B3A6B]"
-            >
-              公式ページ
-            </a>
-          </div>
-        </div>
-      ) : events.length === 0 ? (
-        <div className="theme-card px-6 py-8 text-center text-[#718096]">
-          現在、掲載されている行事予定はありません。
-        </div>
-      ) : (
-        Object.entries(groups).map(([label, groupEvents]) => (
-          <div key={label} className="mb-6">
-            <div className="theme-pill-soft mb-3 inline-flex text-blue-700">
-              {label}
-            </div>
-
-            <div className="theme-card overflow-hidden">
-              {groupEvents.map((ev, i) => {
-                const dow = extractDayOfWeek(ev.date);
-                const lines = formatContent(ev.content);
-                const hasEvent = lines.length > 0;
-                const isLast = i === groupEvents.length - 1;
-
+    <div className="mx-auto max-w-3xl">
+      <MaterialHeading municipality={municipality} title="行事予定" directory="schedule">
+        {schedule && !Array.isArray(schedule) ? schedule.note : "収録時点の予定です。最新の日程は議会の公式サイトでご確認ください。"}
+      </MaterialHeading>
+      {schedule && !Array.isArray(schedule) ? (
+        <section className="rounded-xl border border-[#CBD5E0] bg-white px-5 py-4">
+          <SourceLink href={schedule.source_url} primary>公式の会議日程を見る</SourceLink>
+          {schedule.pdf_schedules?.length > 0 && (
+            <ul className="mt-4 divide-y divide-[#E2E8F0] border-t border-[#E2E8F0]">
+              {schedule.pdf_schedules.map((link) => (
+                <li key={link.url} className="py-1"><SourceLink href={link.url}>{link.label}</SourceLink></li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : groups.size > 0 ? (
+        [...groups].map(([label, events]) => (
+          <section key={label} className="mb-5">
+            <h2 className="mb-3 text-lg font-bold text-[#1B3A6B]">{label}</h2>
+            <dl className="divide-y divide-[#E2E8F0] rounded-xl border border-[#CBD5E0] bg-white">
+              {events.map((event) => {
+                const lines = formatContent(event.content);
                 return (
-                  <div
-                    key={ev.date}
-                    className={`flex gap-4 px-5 py-4 ${
-                      !isLast ? "border-b border-gray-100" : ""
-                    } ${hasEvent ? "bg-white" : "bg-gray-50/60"}`}
-                  >
-                    <div className="w-32 shrink-0">
-                      <span
-                        className={`text-sm font-semibold ${dayColor(dow)}`}
-                      >
-                        {ev.date.replace(/[（(].+?[）)]/, "").trim()}
-                      </span>
-                      {dow && (
-                        <span className={`ml-1 text-xs ${dayColor(dow)}`}>
-                          ({dow})
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      {hasEvent ? (
-                        <div className="flex flex-col gap-1">
-                          {lines.map((line, j) => (
-                            <p
-                              key={j}
-                              className="text-sm text-gray-700 leading-relaxed"
-                            >
-                              {line}
-                            </p>
-                          ))}
-                        </div>
-                      ) : (
-                        <span className="text-sm text-gray-300">予定なし</span>
-                      )}
-                    </div>
+                  <div key={event.date} className="grid gap-1 px-4 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4 sm:px-5">
+                    <dt className="font-semibold text-[#1B3A6B] tabular-nums">{event.date}</dt>
+                    <dd>{lines.length ? lines.map((line, index) => <p key={index}>{line}</p>) : <span className="text-sm text-[#4A5568]">予定なし</span>}</dd>
                   </div>
                 );
               })}
-            </div>
-          </div>
+            </dl>
+          </section>
         ))
+      ) : (
+        <p className="text-[#4A5568]">現在、掲載されている行事予定はありません。</p>
       )}
     </div>
   );

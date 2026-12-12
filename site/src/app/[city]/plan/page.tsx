@@ -1,5 +1,6 @@
-import fs from "fs";
-import path from "path";
+import { MaterialHeading } from "@/components/CouncilMaterials";
+import { readCityJson } from "@/lib/cityData";
+import AIDisclaimer from "@/components/AIDisclaimer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -42,24 +43,6 @@ type PlanActivity = {
   goals: Record<string, GoalActivity>;
 };
 
-function getPlan(city: string): ComprehensivePlan | null {
-  const fp = path.join(process.cwd(), "data", city, "comprehensive_plan.json");
-  try {
-    return JSON.parse(fs.readFileSync(fp, "utf-8")) as ComprehensivePlan;
-  } catch {
-    return null;
-  }
-}
-
-function getPlanActivity(city: string): PlanActivity | null {
-  const fp = path.join(process.cwd(), "data", city, "plan_activity.json");
-  try {
-    return JSON.parse(fs.readFileSync(fp, "utf-8")) as PlanActivity;
-  } catch {
-    return null;
-  }
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -84,169 +67,101 @@ export default async function CityPlanPage({
   const municipality = getMunicipality(city);
   if (!municipality || !hasCityCapability(city, "plan")) notFound();
 
-  const plan = getPlan(city);
-  if (!plan) notFound();
-
-  const activity = getPlanActivity(city);
-  const cityName = municipality.name;
+  const plan = readCityJson<ComprehensivePlan>(city, "comprehensive_plan.json");
+  const activity = readCityJson<PlanActivity>(city, "plan_activity.json");
+  const vision = plan?.population_vision;
+  const searchUrl = (q: string) => `/search?${new URLSearchParams({ q, city, cityName: municipality.name })}`;
 
   return (
-    <div className="max-w-2xl mx-auto">
-      {/* ヘッダー */}
-      <section className="mb-6">
-        <h2 className="text-xl font-bold text-[#1B3A6B] mb-1">総合計画</h2>
-        <p className="text-base text-[#4A5568] leading-relaxed">
-          {cityName}の将来像と基本目標・施策の一覧です。
-        </p>
-      </section>
-
-      {/* 計画カード */}
-      <div className="bg-white rounded-lg border border-[#CBD5E0] shadow-sm p-6 mb-5">
-        <p className="text-xs font-medium text-[#718096] mb-1">{plan.period.start}年〜{plan.period.end}年</p>
-        <h3 className="text-lg font-bold text-[#1A202C] mb-3">{plan.name}</h3>
-        <div className="bg-[#E8EEF7] rounded-lg px-5 py-4">
-          <p className="text-xs font-medium text-[#718096] mb-1">将来像</p>
-          <p className="text-base font-bold text-[#1B3A6B] leading-snug">{plan.future_vision}</p>
-        </div>
-      </div>
-
-      {/* 基本目標 */}
-      <section className="mb-6">
-        <h3 className="text-sm font-semibold text-[#718096] uppercase tracking-wider mb-3">
-          基本目標と施策
-        </h3>
-        <div className="flex flex-col gap-3">
-          {plan.basic_goals.map((goal) => {
-            const searchQ = encodeURIComponent(goal.title);
-            return (
-              <details
-                key={goal.id}
-                className="group bg-white rounded-lg border border-[#CBD5E0] shadow-sm overflow-hidden"
-              >
-                <summary className="flex items-center gap-3 px-5 py-4 cursor-pointer select-none hover:bg-[#F4F6F9] transition-colors list-none">
-                  <span className="shrink-0 w-6 h-6 rounded-full bg-[#E8EEF7] text-[#2A5298] text-xs font-bold flex items-center justify-center">
-                    {goal.id}
-                  </span>
-                  <span className="flex-1 text-sm font-semibold text-[#1A202C] leading-snug">
-                    {goal.title}
-                  </span>
-                  <span className="text-xs text-[#718096] shrink-0">{goal.policies.length}施策</span>
-                  {activity?.goals[String(goal.id)] && activity.goals[String(goal.id)].topic_count > 0 && (
-                    <span className="text-[10px] font-medium bg-[#1B3A6B] text-white rounded-full px-2 py-0.5 shrink-0">
-                      質問{activity.goals[String(goal.id)].topic_count}件
-                    </span>
-                  )}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-4 h-4 text-[#A0AEC0] shrink-0 transition-transform group-open:rotate-90"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </summary>
-                <div className="px-5 pb-4">
-                  <ul className="space-y-1.5 mb-3">
-                    {goal.policies.map((p) => (
-                      <li key={p.id} className="flex items-start gap-2 text-sm">
-                        <span className="text-[#A0AEC0] shrink-0 mt-0.5 text-xs">
-                          {p.id}.
-                        </span>
-                        <span className="text-[#4A5568]">{p.title}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {(() => {
-                    const ga = activity?.goals[String(goal.id)];
-                    if (!ga || ga.topics.length === 0) return null;
-                    return (
-                      <div className="mb-3">
-                        <p className="text-xs font-medium text-[#718096] mb-1.5">
-                          議会での関連質問（{ga.member_count}人の議員が言及）
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {ga.topics.slice(0, 10).map((t) => (
-                            <span
-                              key={t.topic}
-                              className="text-[11px] px-2 py-0.5 bg-[#E8EEF7] text-[#2A5298] rounded"
-                              title={`${t.member} 議員`}
-                            >
-                              {t.topic}
-                            </span>
-                          ))}
-                          {ga.topics.length > 10 && (
-                            <span className="text-[11px] px-2 py-0.5 text-[#718096]">
-                              ほか{ga.topics.length - 10}件
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })()}
-                  <Link
-                    href={`/search?q=${searchQ}`}
-                    className="inline-flex items-center gap-1.5 text-xs text-[#2A5298] hover:text-[#1B3A6B] transition-colors"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                    この目標に関連する議論を検索
-                  </Link>
-                </div>
-              </details>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 人口ビジョン */}
-      {plan.population_vision && (
-        <section className="mb-6">
-          <h3 className="text-sm font-semibold text-[#718096] uppercase tracking-wider mb-3">
-            人口ビジョン・総合戦略
-          </h3>
-          <div className="bg-white rounded-lg border border-[#CBD5E0] shadow-sm p-5">
-            <p className="text-sm font-bold text-[#1A202C] mb-1">{plan.population_vision.name}</p>
-            <p className="text-xs text-[#718096] mb-3">
-              {plan.population_vision.period.start.replace("-", "年")}月〜{plan.population_vision.period.end.replace("-", "年")}月
-            </p>
-            {plan.population_vision.note && (
-              <p className="text-xs text-[#4A5568] bg-[#F4F6F9] rounded px-3 py-2 mb-3">
-                {plan.population_vision.note}
-              </p>
-            )}
-            <div className="mb-3">
-              <p className="text-xs font-medium text-[#718096] mb-2">基本戦略</p>
-              <div className="flex flex-wrap gap-2">
-                {plan.population_vision.basic_strategies.map((s) => (
-                  <span
-                    key={s.id}
-                    className="text-xs px-2 py-0.5 bg-[#E8EEF7] text-[#2A5298] rounded-full"
-                  >
-                    {s.title}
-                  </span>
-                ))}
-              </div>
+    <div className="mx-auto max-w-3xl">
+      <MaterialHeading municipality={municipality} title={plan?.name ?? "総合計画"}>
+        {plan ? `${plan.period.start}年〜${plan.period.end}年` : "総合計画を準備しています。"}
+      </MaterialHeading>
+      {plan && (
+        <>
+          <div className="mb-6 border-l-4 border-[#F7C948] bg-white px-5 py-4">
+            <h2 className="text-sm text-[#4A5568]">将来像</h2>
+            <p className="text-lg font-bold text-[#1B3A6B]">{plan.future_vision}</p>
+          </div>
+          {activity && (
+            <div className="mb-4">
+              <AIDisclaimer sourceLabel="議事録原文" />
+              {hasCityCapability(city, "minutes") && (
+                <Link href={`/${city}/minutes`} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#2A5298] hover:underline">
+                  議事録原文を探す →
+                </Link>
+              )}
             </div>
-            {plan.population_vision.projects.length > 0 && (
-              <div>
-                <p className="text-xs font-medium text-[#718096] mb-2">プロジェクト</p>
-                <div className="flex flex-wrap gap-2">
-                  {plan.population_vision.projects.map((p) => (
-                    <span
-                      key={p.id}
-                      className="text-xs px-2 py-0.5 bg-[#F4F6F9] text-[#4A5568] border border-[#E2E8F0] rounded-full"
-                    >
-                      {p.title}
-                    </span>
-                  ))}
-                </div>
-              </div>
+          )}
+          <section className="mb-6">
+            <h2 className="mb-3 text-lg font-bold text-[#1B3A6B]">基本目標と施策</h2>
+            <div className="divide-y divide-[#E2E8F0] rounded-xl border border-[#CBD5E0] bg-white">
+              {plan.basic_goals.map((goal) => {
+                const related = activity?.goals[String(goal.id)];
+                return (
+                  <details key={goal.id} className="group">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 text-[#1B3A6B] hover:bg-[#F4F6F9]">
+                      <span className="font-bold tabular-nums">{goal.id}</span>
+                      <span className="flex-1">
+                        <span className="block font-semibold">{goal.title}</span>
+                        <span className="text-sm text-[#4A5568]">{goal.policies.length}施策{related && ` ・ 関連テーマ候補 ${related.topic_count}件`}</span>
+                      </span>
+                      <span className="text-xl group-open:rotate-45" aria-hidden="true">＋</span>
+                    </summary>
+                    <div className="px-4 pb-4 sm:px-6">
+                      <ul className="border-t border-[#E2E8F0] pt-2">
+                        {goal.policies.map((policy) => (
+                          <li key={policy.id} className="flex gap-3 py-1">
+                            <span className="w-6 shrink-0 text-right tabular-nums text-[#4A5568]">{policy.id}</span>
+                            <span>{policy.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {related && related.topics.length > 0 && (
+                        <details className="mt-3 rounded-lg bg-[#F4F6F9] px-3 text-sm">
+                          <summary className="min-h-11 cursor-pointer py-3 font-semibold text-[#1B3A6B]">
+                            関連テーマの例（自動分類・議員{related.member_count}名分）
+                          </summary>
+                          <ul className="divide-y divide-[#E2E8F0]">
+                            {related.topics.map(({ topic, member }, index) => (
+                              <li key={index}>
+                                <Link prefetch={false} href={searchUrl(topic)} className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 py-2 text-[#2A5298] hover:underline">
+                                  <span>{topic}</span><span className="text-[#4A5568]">{member}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                      <Link href={searchUrl(goal.title)} prefetch={false} className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-[#2A5298] hover:underline">
+                        この目標名で議会を検索 →
+                      </Link>
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          </section>
+        </>
+      )}
+      {vision && (
+        <section>
+          <h2 className="mb-3 text-lg font-bold text-[#1B3A6B]">人口ビジョン・総合戦略</h2>
+          <div className="rounded-xl border border-[#CBD5E0] bg-white p-5">
+            <h3 className="font-semibold">{vision.name}</h3>
+            <p className="mt-1 text-sm text-[#4A5568]">
+              {vision.period.start.replace("-", "年")}月〜{vision.period.end.replace("-", "年")}月
+            </p>
+            {vision.note && <p className="mt-1 text-sm text-[#4A5568]">{vision.note}</p>}
+            <h4 className="mt-5 mb-2 font-bold text-[#1B3A6B]">基本戦略</h4>
+            <ul className="list-disc pl-5">
+              {vision.basic_strategies.map((strategy) => <li key={strategy.id}>{strategy.title}</li>)}
+            </ul>
+            {vision.projects.length > 0 && (
+              <details className="mt-3 border-t border-[#E2E8F0]">
+                <summary className="min-h-11 cursor-pointer pt-3 font-semibold text-[#1B3A6B]">プロジェクト（{vision.projects.length}件）</summary>
+                <ul className="list-disc pl-5">{vision.projects.map((project) => <li key={project.id}>{project.title}</li>)}</ul>
+              </details>
             )}
           </div>
         </section>

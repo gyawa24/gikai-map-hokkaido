@@ -84,10 +84,48 @@ const smokeCases = [
     bodyIncludes: "raw.githubusercontent.com",
   },
   {
-    label: "dynamic member detail with GitHub Raw fallback",
+    label: "dynamic member detail with published roster",
     path: "/asahikawa/members/1",
     status: 200,
     bodyIncludes: "横山",
+  },
+  {
+    label: "member party and council group remain distinct",
+    path: "/asahikawa/members/6",
+    status: 200,
+    bodyIncludes: ["江川 あや（無所属）", "民主・市民連合"],
+    bodyExcludes: ["江川 あや（立憲民主党）"],
+    bodyCheck(body) {
+      const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+      assert(/政党<\/dt>\s*<dd[^>]*>無所属<\/dd>/u.test(html), "Incorrect member party");
+    },
+  },
+  {
+    label: "corrected party in roster CSV",
+    path: "/generated/open-data/members/asahikawa.csv",
+    status: 200,
+    bodyIncludes: "6,江川 あや,えがわ あや,無所属,民主・市民連合,",
+  },
+  {
+    label: "speaker and source in rendered HTML",
+    path: "/chitose/minutes/578/records/5",
+    status: 200,
+    bodyCheck(body) {
+      const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+      for (const part of ["１６番山口議員", "多文化共生", 'id="minute-4-8"', "ssp.kaigiroku.net"]) {
+        assert(html.includes(part), "Missing record text or link: " + part);
+      }
+    },
+  },
+  {
+    label: "speaker search links to the right page and record",
+    path: "/api/records?city=chitose&id=578&schedule=4&q=" + encodeURIComponent("多文化共生"),
+    status: 200,
+    bodyCheck(body) {
+      const result = JSON.parse(body);
+      assert(result.total === 3 && result.rows[0]?.href === "/chitose/minutes/578/records/5#minute-4-8",
+        "Search did not return the published speech");
+    },
   },
   {
     label: "budget page with remote images",

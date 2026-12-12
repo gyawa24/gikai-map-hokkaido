@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type {
@@ -10,7 +10,8 @@ import type {
   SearchIndexScope,
   SearchResponse,
 } from "@/app/api/search/route";
-import { Accordion } from "@/components/Accordion";
+import SearchControls, { type SearchCity, type SearchOptions } from "./SearchControls";
+import MatchedRecords from "./MatchedRecords";
 import {
   payloadSliceForRange,
   resolveBigramCandidates,
@@ -21,9 +22,11 @@ import {
 } from "@/lib/searchBigramCandidates.mjs";
 import {
   appendSearchQueryToHref,
+  joinedQuerySuggestion,
   MAX_SEARCH_ASSET_REQUESTS_PER_QUERY,
-  MAX_SEARCH_QUERY_INPUT_LENGTH,
   SEARCH_QUERY_LIMIT_MESSAGE,
+  splitKanjiSuggestion,
+  suggestCityScope,
   validateSearchPostingPlan,
   validateSearchQueryLimits,
 } from "@/lib/searchQueryLimits.mjs";
@@ -52,7 +55,7 @@ function Highlight({ text, tokens }: { text: string; tokens: string[] }) {
     <>
       {parts.map((part, i) =>
         regex.test(part) ? (
-          <mark key={i} className="bg-yellow-200 text-[#1A202C] rounded">{part}</mark>
+          <mark key={i} className="rounded-sm bg-[#FFEC9E] text-[#1A202C]">{part}</mark>
         ) : (
           <span key={i}>{part}</span>
         )
@@ -64,7 +67,7 @@ function Highlight({ text, tokens }: { text: string; tokens: string[] }) {
 function SearchResultExcerpt({ result, tokens }: { result: SessionHit; tokens: string[] }) {
   if (!result.snippetSegments?.length) {
     return (
-      <p className="text-[15px] leading-relaxed text-[#4A5568]">
+      <p className="text-base leading-relaxed text-[#35455B]">
         <Highlight text={result.context} tokens={tokens} />
       </p>
     );
@@ -72,7 +75,7 @@ function SearchResultExcerpt({ result, tokens }: { result: SessionHit; tokens: s
   return (
     <div className="space-y-2">
       {result.snippetSegments.map((segment) => (
-        <p key={`${segment.start}:${segment.end}`} className="text-[15px] leading-relaxed text-[#4A5568] [overflow-wrap:anywhere]">
+        <p key={`${segment.start}:${segment.end}`} className="text-base leading-relaxed text-[#35455B] [overflow-wrap:anywhere]">
           {segment.start > 0 && "…"}
           <Highlight text={segment.text} tokens={tokens} />
           {segment.end < (result.snippetSourceLength ?? segment.end) && "…"}
@@ -100,42 +103,11 @@ function compactForSearch(text: string): string {
   return normalizeForSearch(text).replace(/\s+/g, "");
 }
 
-function looksLikeMemberNameSearch(query: string, members: MemberHit[]): boolean {
-  const compactQuery = compactForSearch(query);
-  if (compactQuery.length < 2) return false;
-  return members.some((member) => {
-    const compactName = compactForSearch(member.name);
-    const compactFurigana = compactForSearch(member.furigana);
-    return (
-      compactName.includes(compactQuery) ||
-      compactQuery.includes(compactName) ||
-      Boolean(compactFurigana && compactFurigana.includes(compactQuery))
-    );
-  });
-}
-
-function groupByCity<T extends { city: string; cityName: string }>(items: T[]) {
-  const groups = new Map<string, { city: string; cityName: string; items: T[] }>();
-  for (const item of items) {
-    const existing = groups.get(item.city) ?? { city: item.city, cityName: item.cityName, items: [] };
-    existing.items.push(item);
-    groups.set(item.city, existing);
-  }
-  return Array.from(groups.values());
-}
-
 type SourceFilter = "all" | "minutes" | "session" | "decision";
 type SearchTab = "sessions" | "members";
 type SessionSort = "relevance" | "newest";
 type MemberSort = "relevance" | "name" | "city";
 type SearchMode = "and" | "or";
-
-const SOURCE_FILTER_LABELS: Record<SourceFilter, string> = {
-  all: "すべて",
-  minutes: "議事録",
-  session: "会議録速報",
-  decision: "議決結果",
-};
 
 const SEARCH_SUGGESTIONS = [
   "除雪",
@@ -146,27 +118,7 @@ const SEARCH_SUGGESTIONS = [
   "ヒグマ",
 ];
 
-const SEARCH_SHORTCUTS = [
-  { label: "議員を探す", tab: "members" as const, source: "all" as SourceFilter },
-  { label: "議事録を探す", tab: "sessions" as const, source: "minutes" as SourceFilter },
-  { label: "議決を探す", tab: "sessions" as const, source: "decision" as SourceFilter },
-  { label: "速報を探す", tab: "sessions" as const, source: "session" as SourceFilter },
-];
-
 const RESULT_PAGE_SIZE = 30;
-
-type SearchParamUpdates = Partial<{
-  q: string;
-  tab: SearchTab;
-  city: string;
-  cityName: string;
-  source: SourceFilter;
-  year: string;
-  faction: string;
-  op: SearchMode;
-  sessionSort: SessionSort;
-  memberSort: MemberSort;
-}>;
 
 function normalizeSearchTab(value: string | null | undefined): SearchTab {
   return value === "members" ? "members" : "sessions";
@@ -250,6 +202,7 @@ type ClientBigramSearchDocument = {
   context?: string;
   metaText?: string;
   council_id?: number | null;
+  schedule_id?: number;
   member_name?: string;
   record_id?: string;
   session_id?: string;
@@ -522,11 +475,11 @@ function ResultPager({
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
       {remaining > 0 && (
-        <button type="button" onClick={onMore} className="theme-button px-4 py-2 text-sm">
+        <button type="button" onClick={onMore} className="min-h-11 rounded-lg border border-[#CBD5E0] bg-white px-4 py-2 text-sm font-bold text-[#1B3A6B] hover:bg-[#E8EEF7]">
           もっと見る（残り{remaining.toLocaleString()}{unit}）
         </button>
       )}
-      <button type="button" onClick={onBack} className="theme-button px-4 py-2 text-sm">
+      <button type="button" onClick={onBack} className="min-h-11 rounded-lg border border-[#CBD5E0] bg-white px-4 py-2 text-sm font-bold text-[#1B3A6B] hover:bg-[#E8EEF7]">
         検索条件に戻る
       </button>
     </div>
@@ -1277,7 +1230,8 @@ async function loadClientBigramCandidateDocuments(
   searchMode: SearchMode,
   signal: AbortSignal,
   caches: ClientTransientSearchCaches,
-  assetCatalog: ClientSearchAssetCatalog
+  assetCatalog: ClientSearchAssetCatalog,
+  includeQuestionExcerpts = false
 ): Promise<{
   strict: ClientBigramSearchDocument[];
   fallback: ClientBigramSearchDocument[];
@@ -1450,14 +1404,26 @@ async function loadClientBigramCandidateDocuments(
       return leftRaw - rightRaw || left - right;
     })
     .slice(0, 12);
-  await loadExactTexts(snippetDocumentIds, false);
+  // 自治体内の検索では残りの取得枠で質問本文も補う。表示用に加えた本文は検索順位に使わない。
+  const evaluateExcerpt = createSearchTextEvaluator(searchQuery, searchMode, "strict");
+  const displayOnly = new Set(includeQuestionExcerpts ? acceptedDocumentIds
+    .flatMap((id) => {
+      const doc = documentsById.get(id);
+      if (doc?.source !== "member_activity" || !doc.fullTextIndexed || exactTextById.has(id)
+        || snippetDocumentIds.includes(id)) return [];
+      return [{ id, score: evaluateExcerpt(documentSearchText(doc)).score, date: doc.date ?? "" }];
+    })
+    .sort((a, b) => b.score - a.score || b.date.localeCompare(a.date))
+    .slice(0, 3)
+    .map(({ id }) => id) : []);
+  await loadExactTexts([...snippetDocumentIds, ...displayOnly], false);
 
   const hydrate = (resolution: BigramCandidateResolution, documentIds: number[]) => {
     const verificationSet = new Set(resolution.verificationIds);
     return documentIds.map((documentId) => {
       const document = documentsById.get(documentId);
       if (!document) throw new Error(`${cityMeta.slug}の検索文書が欠落しています`);
-      const exactText = exactTextById.has(documentId)
+      const exactText = exactTextById.has(documentId) && !displayOnly.has(documentId)
         ? exactEvaluationText(documentId)
         : undefined;
       const excerptsText = exactTextById.get(documentId);
@@ -1610,7 +1576,8 @@ async function loadClientBigramCitySearch(
     searchMode,
     signal,
     caches,
-    assetCatalog
+    assetCatalog,
+    true
   );
   return { manifest, candidateDocs };
 }
@@ -1881,9 +1848,16 @@ function runClientBigramDocumentSearch(
 
       const sourceType = doc.sourceType ?? (doc.source === "decision" ? "decision" : doc.source === "session" ? "session" : "minutes");
       const resultHref = doc.href || `/${doc.city}`;
-      const exactContext = doc._exactText
-        ? excerptSearchText(doc._exactText, tokens, 100)
-        : "";
+      // _exactText には検索用の内部区分や日付も連結される。読者には本文か表示用の説明だけを渡す。
+      const excerptText = doc._excerptsText || doc.context || doc.body || "";
+      const excerpt = excerptText ? excerptSearchText(excerptText, tokens, 100) : "";
+      const sourceHint = sourceType === "session" ? "会議録速報"
+        : sourceType === "decision" ? "議決結果" : "議事録";
+      const visibleText = compactForSearch(excerpt);
+      const hasVisibleMatch = tokens.some((token) => visibleText.includes(compactForSearch(token)));
+      const context = excerpt && (hasVisibleMatch || (doc.source !== "member_activity" && !matchedOutsideMetadata))
+        ? excerpt
+        : sourceHint + "で該当箇所を確認できます。";
       let score = evaluation.score + (
         doc.source === "member_activity"
           ? 32
@@ -1903,20 +1877,16 @@ function runClientBigramDocumentSearch(
         sourceType,
         title: doc.title,
         committee: doc.committee ?? (sourceType === "decision" ? "議決結果" : ""),
-        href: sourceType === "minutes"
-          ? appendSearchQueryToHref(resultHref, q)
+        href: sourceType === "minutes" && resultHref.includes("/minutes/")
+          ? appendSearchQueryToHref(resultHref, q, { op: searchMode, scheduleId: doc.schedule_id })
           : resultHref,
         segIndex: 0,
-        label: doc.label ?? "",
+        label: doc.source === "session" && doc.speaker && !doc.label?.includes(doc.speaker)
+          ? [doc.speaker, doc.label].filter(Boolean).join("・")
+          : doc.label ?? "",
         startTime: doc.start_time ?? "",
-        context: exactContext || (matchedOutsideMetadata
-          ? mode === "fallback"
-            ? "検索対象の本文が検索語または同義・関連語に該当する会議です。原文で該当箇所を確認できます。"
-            : exactExpandedTerms.length > 0
-              ? "検索対象の本文が検索語または同義語に該当する会議です。原文で該当箇所を確認できます。"
-              : `検索対象の本文が検索語「${tokens.join("・")}」に該当する会議です。原文で該当箇所を確認できます。`
-          : excerptSearchText(doc.context || doc.body || metadataSearchText, tokens, 100)),
-        ...(doc.source === "agenda" && sourceType === "minutes"
+        context,
+        ...((doc.source === "agenda" && sourceType === "minutes") || (doc.source === "member_activity" && doc._excerptsText)
           ? buildMultiTermSearchExcerpt(doc._excerptsText || doc.body || "", tokens)
           : null),
         field: doc.field ?? (sourceType === "decision" ? "議決" : sourceType === "session" ? "会議録速報" : "議事録"),
@@ -2133,251 +2103,247 @@ async function runClientStatewideFullSearch(
   return response;
 }
 
-type SearchClientProps = {
-  initialQuery?: string;
-  initialTab?: string;
-  initialSource?: string;
+type RequestOptions = {
+  q: string;
+  searchMode: SearchMode;
+  cityFilter: string;
+  sourceFilter: SourceFilter;
+  yearFilter: string;
+  factionFilter: string;
+  tab: SearchTab;
 };
 
-function SearchClientInner({ initialQuery = "", initialTab = "", initialSource = "" }: SearchClientProps) {
+async function requestResults(
+  { q, searchMode, cityFilter, sourceFilter, yearFilter, factionFilter, tab }: RequestOptions,
+  signal: AbortSignal,
+  transientCaches: ClientTransientSearchCaches
+): Promise<SearchResponse> {
+  if (!validateSearchQueryLimits(q).ok) {
+    throw new Error(SEARCH_QUERY_LIMIT_MESSAGE);
+  }
+  const params = new URLSearchParams({
+    q,
+    op: searchMode,
+  });
+  if (cityFilter !== "all") params.set("city", cityFilter);
+  if (tab === "sessions" && sourceFilter !== "all") params.set("source", sourceFilter);
+  if (tab === "sessions" && yearFilter !== "all") params.set("year", yearFilter);
+  if (tab === "members" && factionFilter !== "all") params.set("faction", factionFilter);
+  const res = await fetch(`/api/search?${params.toString()}`, { signal });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "検索に失敗しました");
+  }
+  let data = (await res.json()) as SearchResponse;
+  if (data.clientSearchRequired) {
+    const clientSearchOptions = {
+      q,
+      searchMode,
+      cityFilter,
+      sourceFilter,
+      yearFilter,
+      factionFilter,
+      tab,
+    };
+    if (cityFilter !== "all") {
+      if (!supportsBigramQuery(q)) throw new Error(SEARCH_QUERY_LIMIT_MESSAGE);
+      const strictCityData = await loadClientBigramCitySearch(
+        cityFilter,
+        q,
+        searchMode,
+        "strict",
+        signal,
+        transientCaches
+      );
+      data = runClientBigramCitySearch(strictCityData, clientSearchOptions);
+      const activeBaseTotal = tab === "sessions"
+        ? data.sessionBaseTotal
+        : data.memberBaseTotal;
+      if (activeBaseTotal === 0) {
+        const fallbackCityData = await loadClientBigramCitySearch(
+          cityFilter,
+          q,
+          searchMode,
+          "fallback",
+          signal,
+          transientCaches
+        );
+        data = runClientBigramCitySearch(
+          {
+            manifest: strictCityData.manifest,
+            candidateDocs: {
+              strict: strictCityData.candidateDocs.strict,
+              fallback: fallbackCityData.candidateDocs.fallback,
+            },
+          },
+          clientSearchOptions
+        );
+      }
+    } else {
+      data = await runClientStatewideFullSearch(
+        {
+          bigramIndexUrl: data.bigramIndexUrl,
+        },
+        clientSearchOptions,
+        signal,
+        transientCaches
+      );
+    }
+  }
+  return data;
+}
+
+function memberDestination(member: MemberHit) {
+  const detail = /\/members\/[1-9]\d*(?:[/?#]|$)/.test(member.href);
+  return detail
+    ? { href: member.href, label: "議員ページ" }
+    : { href: `/${member.city}#members`, label: "議員名簿" };
+}
+
+const resultStyle = "group block px-4 py-5 hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2A5298] sm:px-6 [overflow-wrap:anywhere]";
+
+function RecordResult({ result, tokens, onNavigate }: { result: SessionHit; tokens: string[]; onNavigate: () => void }) {
+  const date = formatSearchDate(result.date, result.year);
+  const isActivity = result.id.startsWith("member_activity:");
+  const question = isActivity ? result.committee : "";
+  const source = result.sourceType === "decision" ? "議決結果"
+    : result.sourceType === "session" ? "会議録速報（暫定）" : "公式議事録";
+  const extra = [
+    !question && result.committee && !["議題", "公式議事録", "議決結果"].includes(result.committee) ? result.committee : "",
+    !isActivity && result.label && result.label !== result.committee ? result.label : "",
+    result.startTime ? result.startTime + "〜" : "",
+  ].filter(Boolean).join("　");
+
+  const summary = (
+    <Link href={result.href} prefetch={false} onNavigate={onNavigate} className={resultStyle}>
+      <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#4A5568]">
+        <span className="font-bold text-[#1B3A6B]">{result.cityName}</span>
+        <span className={result.sourceType === "session"
+          ? "rounded bg-[#FFF7E6] px-1.5 py-0.5 text-xs font-bold text-[#78451F]"
+          : "rounded bg-[#E8EEF7] px-1.5 py-0.5 text-xs font-bold text-[#1B3A6B]"}>{source}</span>
+        {date && <span className="tabular-nums">{date}</span>}
+      </div>
+      <h2 className="text-lg font-bold text-[#1B3A6B] group-hover:underline group-hover:underline-offset-4">
+        <Highlight text={question || result.title} tokens={tokens} />
+        <svg className="ml-1.5 inline-block align-middle text-[#2A5298]" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m6 3 5 5-5 5" />
+        </svg>
+      </h2>
+      {question && <p className="mt-1 font-medium text-[#35455B]"><Highlight text={result.title} tokens={tokens} /></p>}
+      {extra && <p className="mt-1 text-sm leading-relaxed text-[#4A5568]"><Highlight text={compactUiText(extra, 80)} tokens={tokens} /></p>}
+      <div className="mt-2">
+        <SearchResultExcerpt result={result} tokens={tokens} />
+      </div>
+      {isActivity && result.href.includes("#minute-") && (
+        <p className="mt-2 text-sm font-semibold text-[#2A5298]">質問・質疑の冒頭から読む →</p>
+      )}
+    </Link>
+  );
+  return (
+    <article>
+      {summary}
+      {result.sourceType === "minutes" && <MatchedRecords href={result.href} />}
+    </article>
+  );
+}
+
+function MemberResult({ member, tokens, onNavigate }: { member: MemberHit; tokens: string[]; onNavigate: () => void }) {
+  const { href, label } = memberDestination(member);
+  const details = [...new Set([member.party, member.faction, ...member.committees].filter(Boolean))].join("　");
+  return (
+    <Link href={href} prefetch={false} onNavigate={onNavigate} className={resultStyle}>
+      <p className="mb-1 text-sm text-[#4A5568]">{member.cityName}　{label}</p>
+      <h2 className="flex flex-wrap items-baseline gap-x-3 text-lg font-bold text-[#1B3A6B] group-hover:underline">
+        <span><Highlight text={member.name} tokens={tokens} /></span>
+        {member.furigana && <span className="text-sm font-normal text-[#4A5568]">{member.furigana}</span>}
+      </h2>
+      {details && <p className="mt-2 text-base text-[#35455B]"><Highlight text={details} tokens={tokens} /></p>}
+    </Link>
+  );
+}
+
+type ResultPosition = { key: string; limit: number; index?: number; href?: string };
+
+function previousPosition(): ResultPosition {
+  const saved = typeof window !== "undefined" && window.history.state?.councilResults;
+  if (typeof saved?.key === "string" && typeof saved.href === "string"
+    && Number.isInteger(saved.limit) && saved.limit >= RESULT_PAGE_SIZE && saved.limit < 200 + RESULT_PAGE_SIZE
+    && Number.isInteger(saved.index) && saved.index >= 0 && saved.index < saved.limit) {
+    return saved;
+  }
+  return { key: "", limit: RESULT_PAGE_SIZE };
+}
+
+export default function SearchClient({ cities }: { cities: SearchCity[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const query = searchParams.get("q") ?? initialQuery;
-  const tab = normalizeSearchTab(searchParams.get("tab") ?? initialTab);
+  const q = searchParams.get("q")?.trim() ?? "";
+  const tab = normalizeSearchTab(searchParams.get("tab"));
   const cityFilter = searchParams.get("city")?.trim() || "all";
-  const cityLabelHint = searchParams.get("cityName") ?? "";
-  const sourceFilter = tab === "sessions"
-    ? normalizeSourceFilter(searchParams.get("source") ?? initialSource)
-    : "all";
+  const city = cities.find((item) => item.slug === cityFilter);
+  const sourceFilter = tab === "sessions" ? normalizeSourceFilter(searchParams.get("source")) : "all";
   const factionFilter = tab === "members" ? searchParams.get("faction")?.trim() || "all" : "all";
   const yearFilter = tab === "sessions" ? searchParams.get("year")?.trim() || "all" : "all";
-  const sessionSort = tab === "sessions" ? normalizeSessionSortParam(searchParams.get("sessionSort")) : "relevance";
-  const memberSort = tab === "members" ? normalizeMemberSortParam(searchParams.get("memberSort")) : "relevance";
+  const sessionSort = normalizeSessionSortParam(searchParams.get("sessionSort"));
+  const memberSort = normalizeMemberSortParam(searchParams.get("memberSort"));
   const searchMode = normalizeSearchModeParam(searchParams.get("op"));
-  const [draftQuery, setDraftQuery] = useState(searchParams.get("q") ?? initialQuery);
-  const [sessionResults, setSessionResults] = useState<SessionHit[]>([]);
-  const [memberResults, setMemberResults] = useState<MemberHit[]>([]);
-  const [sessionTotal, setSessionTotal] = useState(0);
-  const [memberTotal, setMemberTotal] = useState(0);
-  const [cityFacets, setCityFacets] = useState<SearchFacet[]>([]);
-  const [sessionSourceFacets, setSessionSourceFacets] = useState<SearchFacet[]>([]);
-  const [sessionYearFacets, setSessionYearFacets] = useState<SearchFacet[]>([]);
-  const [memberFactionFacets, setMemberFactionFacets] = useState<SearchFacet[]>([]);
-  const [exactExpandedTerms, setExactExpandedTerms] = useState<string[]>([]);
-  const [relatedExpandedTerms, setRelatedExpandedTerms] = useState<string[]>([]);
-  const [searchSuggestions, setSearchSuggestions] = useState<string[]>([]);
-  const [searchScopeLabelText, setSearchScopeLabelText] = useState("");
+  const options: SearchOptions = {
+    q, tab, city: cityFilter, cityName: city?.name ?? "", source: sourceFilter,
+    year: yearFilter, faction: factionFilter, op: searchMode, sessionSort, memberSort,
+  };
+  const [result, setResult] = useState<{ key: string; data: SearchResponse | null; error: string } | null>(null);
   const [recentQueries, setRecentQueries] = useState<string[]>([]);
-  const [truncated, setTruncated] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [, setHasSearchResponse] = useState(false);
-  const [error, setError] = useState("");
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [sessionVisibleLimit, setSessionVisibleLimit] = useState(RESULT_PAGE_SIZE);
-  const [memberVisibleLimit, setMemberVisibleLimit] = useState(RESULT_PAGE_SIZE);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const requestIdRef = useRef(0);
+  const [page, setPage] = useState(previousPosition);
+  const listRef = useRef<HTMLOListElement>(null);
   const resultsHeaderRef = useRef<HTMLDivElement | null>(null);
 
-  const replaceSearchParams = useCallback((updates: SearchParamUpdates) => {
+  function update(updates: Partial<SearchOptions>) {
     const params = new URLSearchParams(searchParams.toString());
-    setSearchParam(params, "q", query);
-    if (tab !== "sessions") params.set("tab", tab);
-    if (cityFilter !== "all") {
-      params.set("city", cityFilter);
-      setSearchParam(params, "cityName", cityLabelHint);
-    }
-    if (sourceFilter !== "all") params.set("source", sourceFilter);
-    if (yearFilter !== "all") params.set("year", yearFilter);
-    if (factionFilter !== "all") params.set("faction", factionFilter);
-    if (searchMode !== "and") params.set("op", searchMode);
-    if (sessionSort !== "relevance") params.set("sessionSort", sessionSort);
-    if (memberSort !== "relevance") params.set("memberSort", memberSort);
-
-    if ("q" in updates) setSearchParam(params, "q", updates.q);
-    if ("tab" in updates) {
-      if (updates.tab === "members") params.set("tab", "members");
-      else params.delete("tab");
-    }
-    if ("city" in updates) setSearchParam(params, "city", updates.city);
-    if ("cityName" in updates) setSearchParam(params, "cityName", updates.cityName);
-    if ("source" in updates) setSearchParam(params, "source", updates.source);
-    if ("year" in updates) setSearchParam(params, "year", updates.year);
-    if ("faction" in updates) setSearchParam(params, "faction", updates.faction);
-    if ("op" in updates) setSearchParam(params, "op", updates.op);
-    if ("sessionSort" in updates) setSearchParam(params, "sessionSort", updates.sessionSort);
-    if ("memberSort" in updates) setSearchParam(params, "memberSort", updates.memberSort);
-
+    for (const [key, value] of Object.entries(updates)) setSearchParam(params, key, value);
     normalizeSearchParams(params);
-    const nextParams = params.toString();
-    if (nextParams === searchParams.toString()) return;
-    router.replace(nextParams ? `${pathname}?${nextParams}` : pathname, { scroll: false });
-  }, [
-    pathname,
-    router,
-    searchParams,
-    query,
-    tab,
-    cityFilter,
-    cityLabelHint,
-    sourceFilter,
-    yearFilter,
-    factionFilter,
-    searchMode,
-    sessionSort,
-    memberSort,
-  ]);
+    const next = params.toString();
+    if (next !== searchParams.toString()) {
+      router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
+    }
+  }
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
     normalizeSearchParams(params);
-    const nextParams = params.toString();
-    if (nextParams === searchParams.toString()) return;
-    router.replace(nextParams ? `${pathname}?${nextParams}` : pathname, { scroll: false });
+    const next = params.toString();
+    if (next !== searchParams.toString()) {
+      router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
+    }
   }, [pathname, router, searchParams]);
 
   useEffect(() => {
-    setDraftQuery(query);
-  }, [query]);
-
-  useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("gikai-search-recent");
-      if (!saved) return;
-      const parsed = JSON.parse(saved) as string[];
-      if (Array.isArray(parsed)) setRecentQueries(parsed.slice(0, 6));
+      const saved = JSON.parse(window.localStorage.getItem("gikai-search-recent") ?? "[]");
+      if (Array.isArray(saved)) setRecentQueries(saved.filter((item) => typeof item === "string").slice(0, 6));
     } catch {}
   }, []);
 
+  // 並べ替えは取得済みの結果だけを対象にし、索引を再取得しない。
+  const key = JSON.stringify([q, tab, cityFilter, searchMode, sourceFilter, yearFilter, factionFilter]);
+  const data = result?.key === key ? result.data : null;
+  const error = result?.key === key ? result.error : "";
+  const pending = Boolean(q) && !data && !error;
+  const joinedQuery = error === SEARCH_QUERY_LIMIT_MESSAGE ? joinedQuerySuggestion(q) : null;
+
   useEffect(() => {
-    const q = query.trim();
-    if (timerRef.current) clearTimeout(timerRef.current);
-    if (!q) {
-      setSessionResults([]);
-      setMemberResults([]);
-      setSessionTotal(0);
-      setMemberTotal(0);
-      setCityFacets([]);
-      setSessionSourceFacets([]);
-      setSessionYearFacets([]);
-      setMemberFactionFacets([]);
-      setExactExpandedTerms([]);
-      setRelatedExpandedTerms([]);
-      setSearchSuggestions([]);
-      setSearchScopeLabelText("");
-      setTruncated(false);
-      setLoading(false);
-      setHasSearchResponse(false);
-      setError("");
-      return;
-    }
-    setLoading(true);
-    setHasSearchResponse(false);
-    setError("");
-    const requestId = requestIdRef.current + 1;
-    requestIdRef.current = requestId;
+    if (!q) return;
     const controller = new AbortController();
-    timerRef.current = setTimeout(async () => {
-      const transientCaches = createClientTransientSearchCaches();
+    const timer = setTimeout(async () => {
+      const caches = createClientTransientSearchCaches();
       try {
-        if (!validateSearchQueryLimits(q).ok) {
-          throw new Error(SEARCH_QUERY_LIMIT_MESSAGE);
-        }
-        const params = new URLSearchParams({
-          q,
-          op: searchMode,
-        });
-        if (cityFilter !== "all") params.set("city", cityFilter);
-        if (tab === "sessions" && sourceFilter !== "all") params.set("source", sourceFilter);
-        if (tab === "sessions" && yearFilter !== "all") params.set("year", yearFilter);
-        if (tab === "members" && factionFilter !== "all") params.set("faction", factionFilter);
-        const res = await fetch(`/api/search?${params.toString()}`, { signal: controller.signal });
-        if (!res.ok) {
-          const data = await res.json().catch(() => ({}));
-          throw new Error(data.error || "検索に失敗しました");
-        }
-        let data = (await res.json()) as SearchResponse;
-        if (data.clientSearchRequired) {
-          const clientSearchOptions = {
-            q,
-            searchMode,
-            cityFilter,
-            sourceFilter,
-            yearFilter,
-            factionFilter,
-            tab,
-          };
-          if (cityFilter !== "all") {
-            if (!supportsBigramQuery(q)) throw new Error(SEARCH_QUERY_LIMIT_MESSAGE);
-            const strictCityData = await loadClientBigramCitySearch(
-              cityFilter,
-              q,
-              searchMode,
-              "strict",
-              controller.signal,
-              transientCaches
-            );
-            data = runClientBigramCitySearch(strictCityData, clientSearchOptions);
-            const activeBaseTotal = tab === "sessions"
-              ? data.sessionBaseTotal
-              : data.memberBaseTotal;
-            if (activeBaseTotal === 0) {
-              const fallbackCityData = await loadClientBigramCitySearch(
-                cityFilter,
-                q,
-                searchMode,
-                "fallback",
-                controller.signal,
-                transientCaches
-              );
-              data = runClientBigramCitySearch(
-                {
-                  manifest: strictCityData.manifest,
-                  candidateDocs: {
-                    strict: strictCityData.candidateDocs.strict,
-                    fallback: fallbackCityData.candidateDocs.fallback,
-                  },
-                },
-                clientSearchOptions
-              );
-            }
-          } else {
-            data = await runClientStatewideFullSearch(
-              {
-                bigramIndexUrl: data.bigramIndexUrl,
-              },
-              clientSearchOptions,
-              controller.signal,
-              transientCaches
-            );
-          }
-        }
-        if (requestIdRef.current !== requestId) return;
-        const nextSessionResults = data.sessionResults ?? [];
-        const nextMemberResults = data.memberResults ?? [];
-        setSessionResults(nextSessionResults);
-        setMemberResults(nextMemberResults);
-        setSessionTotal(data.sessionTotal ?? nextSessionResults.length);
-        setMemberTotal(data.memberTotal ?? nextMemberResults.length);
-        setCityFacets(data.facets?.cities ?? []);
-        setSessionSourceFacets(data.facets?.sessionSources ?? []);
-        setSessionYearFacets(data.facets?.sessionYears ?? []);
-        setMemberFactionFacets(data.facets?.memberFactions ?? []);
-        setExactExpandedTerms(data.exactExpandedTerms ?? []);
-        setRelatedExpandedTerms(data.relatedExpandedTerms ?? []);
-        setSearchSuggestions(data.searchSuggestions ?? []);
-        setSearchScopeLabelText(data.searchScopeLabel ?? "");
-        setTruncated(Boolean(data.truncated));
-        setHasSearchResponse(true);
-        if (
-          tab === "sessions" &&
-          nextSessionResults.length === 0 &&
-          nextMemberResults.length > 0 &&
-          looksLikeMemberNameSearch(q, nextMemberResults)
-        ) {
-          replaceSearchParams({ tab: "members" });
-        }
+        const response = await requestResults(
+          { q, tab, cityFilter, searchMode, sourceFilter, yearFilter, factionFilter },
+          controller.signal,
+          caches
+        );
+        if (controller.signal.aborted) return;
+        setResult({ key, data: response, error: "" });
         setRecentQueries((prev) => {
           const next = [q, ...prev.filter((item) => normalizeForSearch(item) !== normalizeForSearch(q))].slice(0, 6);
           try {
@@ -2387,859 +2353,233 @@ function SearchClientInner({ initialQuery = "", initialTab = "", initialSource =
         });
       } catch (err) {
         if (controller.signal.aborted) return;
-        setSessionResults([]);
-        setMemberResults([]);
-        setSessionTotal(0);
-        setMemberTotal(0);
-        setCityFacets([]);
-        setSessionSourceFacets([]);
-        setSessionYearFacets([]);
-        setMemberFactionFacets([]);
-        setExactExpandedTerms([]);
-        setRelatedExpandedTerms([]);
-        setSearchSuggestions([]);
-        setSearchScopeLabelText("");
-        setTruncated(false);
-        setHasSearchResponse(true);
-        setError(err instanceof Error ? err.message : "検索に失敗しました");
+        setResult({ key, data: null, error: err instanceof Error ? err.message : "検索に失敗しました" });
       } finally {
-        clearClientTransientSearchCaches(transientCaches);
-        if (requestIdRef.current === requestId) {
-          setLoading(false);
-        }
+        clearClientTransientSearchCaches(caches);
       }
-    }, 220);
-
+    }, 100);
     return () => {
+      clearTimeout(timer);
       controller.abort();
-      if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [query, searchMode, cityFilter, sourceFilter, yearFilter, factionFilter, tab, replaceSearchParams]);
+  }, [key, q, tab, cityFilter, searchMode, sourceFilter, yearFilter, factionFilter]);
 
-  const tokens = tokenize(query);
-  const hasQuery = query.trim().length > 0;
-
-  const sessionsAfterCity = cityFilter === "all" ? sessionResults : sessionResults.filter((r) => r.city === cityFilter);
-  const sessionsAfterSource = sourceFilter === "all"
-    ? sessionsAfterCity
-    : sessionsAfterCity.filter((r) => r.sourceType === sourceFilter);
-  const filteredSessions = yearFilter === "all"
-    ? sessionsAfterSource
-    : sessionsAfterSource.filter((r) => r.year === yearFilter);
-
-  // 親フィルタ（city/source）が変わると子フィルタ（source/year/faction）の選択肢集合が
-  // 変わる。前の選択値が新しい選択肢集合に含まれない場合、pill は非表示になるのに
-  // state だけ残ってヒット数 0 の矛盾が起きるので "all" にリセットする。
-
-  const membersAfterCity = cityFilter === "all" ? memberResults : memberResults.filter((m) => m.city === cityFilter);
-  const filteredMembers = factionFilter === "all"
-    ? membersAfterCity
-    : membersAfterCity.filter((m) => (m.faction || "無所属") === factionFilter);
-
-  const sortedSessions = [...filteredSessions].sort((a, b) => {
-    if (sessionSort === "newest") {
-      if (b.year !== a.year) return (b.year || "").localeCompare(a.year || "");
-      if (a.cityName !== b.cityName) return a.cityName.localeCompare(b.cityName, "ja");
-      return a.title.localeCompare(b.title, "ja");
+  const tokens = tokenize(q);
+  const sessions = [...(data?.sessionResults ?? [])];
+  const members = [...(data?.memberResults ?? [])];
+  if (sessionSort === "newest") {
+    sessions.sort((a, b) => (b.date || b.year || "").localeCompare(a.date || a.year || ""));
+  }
+  if (memberSort !== "relevance") {
+    members.sort((a, b) =>
+      (memberSort === "city" && a.cityName.localeCompare(b.cityName, "ja")) || a.name.localeCompare(b.name, "ja")
+    );
+  }
+  const exactMatches = members.filter((m) => compactForSearch(m.name) === compactForSearch(q));
+  const exactMember = exactMatches.length === 1 ? exactMatches[0] : null;
+  const recordsTab = tab === "sessions";
+  const unit = recordsTab ? "件" : "名";
+  const available = recordsTab ? sessions.length : members.length;
+  const total = (recordsTab ? data?.sessionTotal : data?.memberTotal) ?? available;
+  const related = recordsTab ? data?.sessionRescued : data?.memberRescued;
+  const pageKey = key + sessionSort + memberSort;
+  const limit = page.key === pageKey ? page.limit : RESULT_PAGE_SIZE;
+  const visible = Math.min(available, limit);
+  // ページを戻ったとき、再取得で順位が変わった別の記録には移動しない。
+  function rememberPosition(index: number) {
+    const href = listRef.current?.children[index]?.querySelector("a")?.getAttribute("href");
+    if (!href) return;
+    try {
+      const councilResults = { key: pageKey, limit, index, href };
+      window.history.replaceState({ ...window.history.state, councilResults }, "");
+    } catch {
+      // 履歴に書き込めない環境でも原文への移動は妨げない。
     }
-    return 0;
-  });
-  const sortedMembers = [...filteredMembers].sort((a, b) => {
-    if (memberSort === "name") return a.name.localeCompare(b.name, "ja");
-    if (memberSort === "city") {
-      if (a.cityName !== b.cityName) return a.cityName.localeCompare(b.cityName, "ja");
-      return a.name.localeCompare(b.name, "ja");
-    }
-    return 0;
-  });
+  }
 
   useEffect(() => {
-    setSessionVisibleLimit(RESULT_PAGE_SIZE);
-    setMemberVisibleLimit(RESULT_PAGE_SIZE);
-  }, [query, tab, cityFilter, sourceFilter, yearFilter, factionFilter, sessionSort, memberSort]);
-
-  const totalResults = tab === "sessions" ? sortedSessions.length : sortedMembers.length;
-
-  const availableSourceTypes = useMemo(
-    () =>
-      new Set(
-        sessionSourceFacets
-          .map((facet) => facet.value)
-          .filter((value): value is SourceFilter => value === "minutes" || value === "session" || value === "decision")
-      ),
-    [sessionSourceFacets]
-  );
-  const sourceFacetCounts = new Map(sessionSourceFacets.map((facet) => [facet.value, facet.count]));
-  const sessionSourceTotal = sessionSourceFacets.reduce((sum, facet) => sum + facet.count, 0);
-  const availableFactions = memberFactionFacets.map((facet) => facet.value).filter(Boolean).sort();
-  const factionFacetCounts = new Map(memberFactionFacets.map((facet) => [facet.value, facet.count]));
-  const availableCities = cityFacets
-    .map((facet) => ({
-      id: facet.value,
-      name: facet.label,
-      count: facet.count,
-    }))
-    .sort((a, b) => (b.count !== a.count ? b.count - a.count : a.name.localeCompare(b.name, "ja")));
-  const availableYears = sessionYearFacets.map((facet) => facet.value).filter(Boolean).sort((a, b) => (a < b ? 1 : -1));
-  const yearFacetCounts = new Map(sessionYearFacets.map((facet) => [facet.value, facet.count]));
-  const sessionYearTotal = sessionYearFacets.reduce((sum, facet) => sum + facet.count, 0);
-
-  const selectedCityLabel =
-    cityFilter !== "all"
-      ? cityFacets.find((facet) => facet.value === cityFilter)?.label || cityLabelHint
-      : "";
-
-  const activeFilters = [
-    cityFilter !== "all" ? selectedCityLabel || cityFilter : "",
-    tab === "sessions" && sourceFilter !== "all" ? SOURCE_FILTER_LABELS[sourceFilter] : "",
-    tab === "sessions" && yearFilter !== "all" ? `${yearFilter}年` : "",
-    tab === "members" && factionFilter !== "all" ? factionFilter : "",
-  ].filter(Boolean);
-  const exactOnlyTerms = exactExpandedTerms.filter(
-    (term) => !tokens.some((token) => normalizeForSearch(token) === normalizeForSearch(term))
-  );
-  const relatedOnlyTerms = relatedExpandedTerms.filter(
-    (term) =>
-      !tokens.some((token) => normalizeForSearch(token) === normalizeForSearch(term)) &&
-      !exactExpandedTerms.some((exactTerm) => normalizeForSearch(exactTerm) === normalizeForSearch(term))
-  );
-  const visibleSessions = sortedSessions.slice(0, sessionVisibleLimit);
-  const visibleMembers = sortedMembers.slice(0, memberVisibleLimit);
-  const groupedSessions = groupByCity(visibleSessions);
-  const groupedMembers = groupByCity(visibleMembers);
-  const showGroupedSessions = cityFilter === "all" && groupedSessions.length > 1;
-  const showGroupedMembers = cityFilter === "all" && groupedMembers.length > 1;
-  const remainingSessions = Math.max(0, sortedSessions.length - visibleSessions.length);
-  const remainingMembers = Math.max(0, sortedMembers.length - visibleMembers.length);
-  const hasFilterBlocks =
-    hasQuery &&
-    ((tab === "sessions" && (availableSourceTypes.size > 1 || availableYears.length > 1 || availableCities.length > 1)) ||
-      (tab === "members" && (availableFactions.length > 1 || availableCities.length > 1)));
-  const scopedCityLabel = cityFilter !== "all" ? selectedCityLabel || cityFilter : "";
-  const exactMemberMatches = filteredMembers.filter(
-    (member) => compactForSearch(member.name) === compactForSearch(query)
-  );
-  const exactMemberMatch = exactMemberMatches.length === 1 ? exactMemberMatches[0] : null;
-
-  function clearFilters() {
-    replaceSearchParams({
-      city: "all",
-      cityName: "",
-      source: "all",
-      faction: "all",
-      year: "all",
-      sessionSort: "relevance",
-      memberSort: "relevance",
-    });
-  }
-
-  function scrollToResultsHeader() {
-    resultsHeaderRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function applyShortcut(tabValue: "sessions" | "members", sourceValue: SourceFilter) {
-    setFiltersOpen(true);
-    if (tabValue === "sessions") {
-      replaceSearchParams({
-        tab: tabValue,
-        source: sourceValue,
-        year: sourceValue !== "all" ? "all" : yearFilter,
-        faction: "all",
-        memberSort: "relevance",
-      });
-      return;
+    if (!data || page.key !== pageKey || page.index === undefined) return;
+    const target = listRef.current?.children[page.index]?.querySelector("a");
+    if (target && target.getAttribute("href") === page.href) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
     }
-    replaceSearchParams({
-      tab: tabValue,
-      source: "all",
-      year: "all",
-      faction: factionFilter,
-      sessionSort: "relevance",
-    });
-  }
+  }, [data, page, pageKey]);
 
-  function submitSearch() {
-    const nextQuery = draftQuery.trim();
-    if (nextQuery === query.trim()) return;
-    replaceSearchParams({ q: nextQuery });
-  }
-
-  function clearSearch() {
-    setDraftQuery("");
-    replaceSearchParams({ q: "" });
-  }
+  const suggestions = q ? data?.searchSuggestions ?? [] : SEARCH_SUGGESTIONS;
+  const canShowHelp = !q || (data && !available);
+  const scope = recordsTab && data?.sessionTotal === 0 ? suggestCityScope(q, cities) : null;
+  const split = recordsTab && data?.sessionTotal === 0 ? splitKanjiSuggestion(scope?.q ?? q) : null;
+  const splitCity = scope?.city ?? city;
+  const tabStyle = "inline-flex min-h-11 items-center gap-1.5 border-b-[3px] px-1 text-sm font-bold whitespace-nowrap sm:px-3 sm:text-base";
+  const active = " border-[#F7C948] text-[#1B3A6B]";
+  const inactive = " border-transparent text-[#4A5568] hover:border-[#CBD5E0]";
 
   return (
-    <div className="page-shell flex max-w-5xl flex-col gap-4">
-      <div className="theme-panel px-4 py-5 sm:px-6">
-        <label htmlFor="site-search" className="mb-2 block text-lg font-black text-[#1B3A6B]">
-          キーワード検索
-        </label>
-        <form
-          className="flex flex-col gap-2 sm:flex-row"
-          onSubmit={(event) => {
-            event.preventDefault();
-            submitSearch();
-          }}
-        >
-          <div className="relative flex-1">
-            <svg className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-              aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input
-              id="site-search"
-              type="search"
-              maxLength={MAX_SEARCH_QUERY_INPUT_LENGTH}
-              value={draftQuery}
-              onChange={(e) => setDraftQuery(e.target.value)}
-              placeholder="給食無償化、除雪、ラピダス、防災、議員名で検索"
-              className="theme-input w-full min-h-12 py-3 pl-9 pr-16 text-base sm:min-h-14 sm:text-lg"
-            />
-            {draftQuery && (
-              <button
-                onClick={clearSearch}
-                className="absolute right-1 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded text-xs font-bold text-[#718096] hover:text-[#1A202C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF]"
-                aria-label="検索をクリア"
-                type="button"
-              >
-                クリア
-              </button>
+    <div className="min-w-0 scroll-mt-4 [overflow-wrap:anywhere]" ref={resultsHeaderRef}>
+      <SearchControls options={options} cities={cities} response={data} update={update} />
+
+      {q && (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2 border-b border-[#CBD5E0]">
+          <div className="flex gap-3" aria-label="検索結果の種類">
+            <button type="button" className={tabStyle + (recordsTab ? active : inactive)}
+              aria-pressed={recordsTab} onClick={() => update({ tab: "sessions" })}>
+              議会記録
+              {data && <span className="tabular-nums">{data.sessionTotal.toLocaleString()}件</span>}
+            </button>
+            <button type="button" className={tabStyle + (recordsTab ? inactive : active)}
+              aria-pressed={!recordsTab} onClick={() => update({ tab: "members" })}>
+              議員
+              {data && <span className="tabular-nums">{data.memberTotal.toLocaleString()}名</span>}
+            </button>
+          </div>
+          <select
+            id="search-sort"
+            aria-label="並び順"
+            value={recordsTab ? sessionSort : memberSort}
+            onChange={(event) => update(recordsTab
+              ? { sessionSort: event.target.value as SessionSort }
+              : { memberSort: event.target.value as MemberSort })}
+            className="min-h-11 bg-transparent text-sm text-[#4A5568]"
+          >
+            <option value="relevance">関連度順</option>
+            {recordsTab ? <option value="newest">新しい順</option> : (
+              <>
+                <option value="name">名前順</option>
+                <option value="city">自治体順</option>
+              </>
             )}
-          </div>
-          <button type="submit" className="theme-button theme-button-accent min-h-12 px-5 text-sm sm:min-h-14">
-            検索
-          </button>
-        </form>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          {SEARCH_SUGGESTIONS.map((suggestion) => (
-            <button
-              key={suggestion}
-              onClick={() => {
-                setDraftQuery(suggestion);
-                replaceSearchParams({ q: suggestion });
-              }}
-              className="inline-flex min-h-11 items-center rounded-full border border-[#CBD5E0] bg-white px-3 py-2 text-sm font-semibold text-[#1B3A6B] transition-colors hover:border-[#1B3A6B] hover:bg-[#E8EEF7]"
-              type="button"
-            >
-              {suggestion}
-            </button>
-          ))}
+          </select>
         </div>
+      )}
 
-        <div className="mt-3">
-          <Accordion title="詳しい条件" defaultOpen={searchMode === "or"}>
-            <div className="space-y-3 px-4 py-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-semibold text-[#667085]">複数語の条件</span>
-                <div className="inline-flex rounded-full border border-[#CBD5E0] bg-white p-1">
-                  <button
-                    type="button"
-                    onClick={() => replaceSearchParams({ op: "and" })}
-                    className={`min-h-11 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                      searchMode === "and" ? "bg-[#1B3A6B] text-white" : "text-[#4A5568] hover:text-[#1B3A6B]"
-                    }`}
-                  >
-                    AND
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => replaceSearchParams({ op: "or" })}
-                    className={`min-h-11 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                      searchMode === "or" ? "bg-[#1B3A6B] text-white" : "text-[#4A5568] hover:text-[#1B3A6B]"
-                    }`}
-                  >
-                    OR
-                  </button>
-                </div>
-                <p className="text-sm text-[#667085]">
-                  {searchMode === "and" ? "すべての語を含む結果を優先" : "どれかの語を含む結果を表示"}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {SEARCH_SHORTCUTS.map((shortcut) => (
-                  <button
-                    key={shortcut.label}
-                    onClick={() => applyShortcut(shortcut.tab, shortcut.source)}
-                    className="theme-button px-3 py-1.5 text-[11px] sm:text-xs"
-                    type="button"
-                  >
-                    {shortcut.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </Accordion>
-        </div>
-
-        {!hasQuery && recentQueries.length > 0 && (
-          <div className="mt-3">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#667085]">最近の検索</p>
-            <div className="flex flex-wrap gap-1.5">
-              {recentQueries.map((item) => (
-                <button
-                  key={item}
-                  onClick={() => {
-                    setDraftQuery(item);
-                    replaceSearchParams({ q: item });
-                  }}
-                  className="theme-pill-soft min-h-11 text-[#1B3A6B]"
-                  type="button"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {!hasQuery && (
-          <p className="mt-3 text-sm leading-relaxed text-[#667085]">
-            {scopedCityLabel
-              ? `${scopedCityLabel}に絞っています。議題名、政策テーマ、施設名、議員名、会派名などで探せます。`
-              : "議題名、政策テーマ、施設名、議員名、会派名などで探せます。"}
+      <div role="status" className="text-sm text-[#4A5568]">
+        {pending && <p className="py-3">「{q}」を検索しています…</p>}
+        {data && (
+          <p className={total > available ? "mb-3 tabular-nums" : "sr-only"}>
+            {total > available
+              ? `関連度上位${available.toLocaleString()}${unit}のうち${visible.toLocaleString()}${unit}を表示`
+              : `${recordsTab ? "議会記録" : "議員"} ${total.toLocaleString()}${unit}`}
           </p>
         )}
       </div>
-
-      {hasQuery && (
-        <div ref={resultsHeaderRef} className="theme-card-soft px-4 py-3">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <p className="text-sm font-black text-[#1B3A6B]">
-                「{query.trim()}」の検索結果
-              </p>
-              <p className="mt-1 text-sm text-[#667085]">
-                議事録・議決結果 {loading ? "…" : sessionTotal.toLocaleString()} 件 / 議員 {loading ? "…" : memberTotal.toLocaleString()} 名
-              </p>
-              <p className="mt-1 text-sm text-[#667085]">
-                予算書は各市町村の「予算」ページで原本画像とOCR結果を検索できます。
-              </p>
-              {searchScopeLabelText && (
-                <p className="mt-1 text-sm text-[#667085]">
-                  検索対象: {searchScopeLabelText}
-                </p>
-              )}
-              {activeFilters.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {activeFilters.map((filter) => (
-                    <span key={filter} className="theme-pill-soft text-[#1B3A6B]">
-                      {filter}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <label className="text-xs font-semibold text-[#667085]" htmlFor="search-sort">
-                並び順
-              </label>
-              <select
-                id="search-sort"
-                value={tab === "sessions" ? sessionSort : memberSort}
-                onChange={(e) => {
-                  if (tab === "sessions") {
-                    replaceSearchParams({ sessionSort: e.target.value as SessionSort });
-                    return;
-                  }
-                  replaceSearchParams({ memberSort: e.target.value as MemberSort });
-                }}
-                className="theme-select min-w-[8rem] px-3 py-2 text-sm"
-              >
-                {tab === "sessions" ? (
-                  <>
-                    <option value="relevance">関連度順</option>
-                    <option value="newest">新しい順</option>
-                  </>
-                ) : (
-                  <>
-                    <option value="relevance">関連度順</option>
-                    <option value="name">名前順</option>
-                    <option value="city">市町村順</option>
-                  </>
-                )}
-              </select>
-              <button
-                onClick={clearFilters}
-                className="theme-button px-3 py-2 text-xs"
-                type="button"
-              >
-                条件をリセット
-              </button>
-              {hasFilterBlocks && (
-                <button
-                  onClick={() => setFiltersOpen((value) => !value)}
-                  className="theme-button px-3 py-2 text-xs sm:hidden"
-                  type="button"
-                >
-                  {filtersOpen ? "絞り込みを閉じる" : "絞り込みを開く"}
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {hasQuery && !loading && (exactOnlyTerms.length > 0 || relatedOnlyTerms.length > 0) && (
-        <div className="theme-card-soft px-4 py-3">
-          <p className="text-xs font-semibold text-[#6B4C11]">表記ゆれを含めて検索しています</p>
-          {exactOnlyTerms.length > 0 && (
-            <div className="mt-2">
-              <p className="mb-1 text-[11px] font-semibold text-[#667085]">同義語</p>
-              <div className="flex flex-wrap gap-1.5">
-                {exactOnlyTerms.slice(0, 8).map((term) => (
-                  <span key={term} className="theme-pill-soft text-[#6B4C11]">
-                    {term}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-          {relatedOnlyTerms.length > 0 && (
-            <div className="mt-2">
-              <p className="mb-1 text-[11px] font-semibold text-[#667085]">関連語</p>
-              <div className="flex flex-wrap gap-1.5">
-                {relatedOnlyTerms.slice(0, 8).map((term) => (
-                  <span key={term} className="theme-pill-soft text-[#4A5568]">
-                    {term}
-                  </span>
-                ))}
-              </div>
-            </div>
+      {error && (
+        <div role="alert" className="rounded-lg border border-[#F1DCAB] bg-[#FFF7E6] p-4 text-[#78451F]">
+          <p>{joinedQuery ? "空白で区切る場合は、各キーワードを2文字以上にしてください。" : error}</p>
+          {joinedQuery && (
+            <button type="button" className="min-h-11 text-left font-bold text-[#1B3A6B] underline underline-offset-4"
+              onClick={() => update({ q: joinedQuery })}>
+              空白を除いて「{joinedQuery}」で検索
+            </button>
           )}
         </div>
       )}
-
-      {/* タブ */}
-      {hasQuery && (
-        <div className="flex border-b border-[#E2E8F0]">
-          {(["sessions", "members"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => replaceSearchParams({ tab: t })}
-              className={`min-h-11 px-3 py-2 text-sm font-medium border-b-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] rounded-t sm:px-4 ${
-                tab === t
-                  ? "border-[#8AA3CF] text-[#1B3A6B]"
-                  : "border-transparent text-[#718096] hover:text-[#1A202C]"
-              }`}
-              aria-current={tab === t ? "true" : undefined}
-            >
-              {t === "sessions" ? "議事録・議決結果" : "議員"}
-              {!loading && (
-                <span className="ml-1.5 rounded-full bg-[#F4F8FF] px-1.5 py-0.5 text-xs text-[#1B3A6B]">
-                  {t === "sessions" ? filteredSessions.length : filteredMembers.length}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
+      {data && related && (
+        <p className="mb-3 text-sm text-[#4A5568]">一致する結果がないため、関連語まで広げました。</p>
+      )}
+      {recordsTab && exactMember && (
+        <Link className="mb-3 block rounded-lg border border-[#CBD5E0] bg-white px-4 py-3 font-bold text-[#1B3A6B] hover:underline"
+          prefetch={false} href={memberDestination(exactMember).href}>
+          {exactMember.name}（{exactMember.cityName}）の{memberDestination(exactMember).label}を見る
+        </Link>
       )}
 
-      <div className={`${hasFilterBlocks && !filtersOpen ? "hidden sm:block" : "block"} space-y-4`}>
-      {/* 市フィルタ */}
-      {hasQuery && (sessionResults.length > 0 || memberResults.length > 0) && (
-        <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#667085]">市町村で絞る</p>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              onClick={() => replaceSearchParams({ city: "all", cityName: "" })}
-              className={`min-h-11 text-xs px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] ${
-                cityFilter === "all"
-                  ? "bg-[#FFF3BF] text-[#6B4C11] border-[#E6C566]"
-                  : "bg-white text-[#4A5568] border-[#CBD5E0] hover:border-[#9FB1D2] hover:text-[#1B3A6B]"
-              }`}
-            >
-              すべての市
-            </button>
-            {availableCities.map((c) => (
-              <button
-                key={c.id}
-                onClick={() =>
-                  replaceSearchParams({
-                    city: cityFilter === c.id ? "all" : c.id,
-                    cityName: cityFilter === c.id ? "" : c.name,
-                  })
-                }
-                className={`min-h-11 text-xs px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] ${
-                  cityFilter === c.id
-                    ? "bg-[#FFF3BF] text-[#6B4C11] border-[#E6C566]"
-                    : "bg-white text-[#4A5568] border-[#CBD5E0] hover:border-[#9FB1D2] hover:text-[#1B3A6B]"
-                }`}
-              >
-                {c.name}
-                <span className="ml-1 opacity-70">{c.count}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* 種別フィルタ (議会記録タブのみ) */}
-      {tab === "sessions" && hasQuery && availableSourceTypes.size > 1 && (
-        <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#667085]">記録の種類</p>
-          <div className="flex flex-wrap gap-1.5">
-          {(["all", "minutes", "session", "decision"] as SourceFilter[])
-            .filter((s) => s === "all" || availableSourceTypes.has(s))
-            .map((s) => (
-              <button
-                key={s}
-                onClick={() => replaceSearchParams({ source: s, year: s === "all" ? yearFilter : "all" })}
-                className={`min-h-11 text-xs px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] ${
-                  sourceFilter === s
-                    ? "bg-[#FFF3BF] text-[#6B4C11] border-[#E6C566]"
-                    : "bg-white text-[#4A5568] border-[#CBD5E0] hover:border-[#9FB1D2] hover:text-[#2A5298]"
-                }`}
-              >
-                {SOURCE_FILTER_LABELS[s]}
-                <span className="ml-1 opacity-75">
-                  {s === "all"
-                    ? sessionSourceTotal
-                    : sourceFacetCounts.get(s) ?? 0}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* 年度フィルタ (議会記録タブのみ) */}
-      {tab === "sessions" && hasQuery && availableYears.length > 1 && (
-        <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#667085]">年度</p>
-          <div className="flex flex-wrap gap-1.5">
-          <button
-            onClick={() => replaceSearchParams({ year: "all" })}
-            className={`min-h-11 text-xs px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] ${
-              yearFilter === "all"
-                ? "bg-[#FFF3BF] text-[#6B4C11] border-[#E6C566]"
-                : "bg-white text-[#4A5568] border-[#CBD5E0] hover:border-[#9FB1D2] hover:text-[#1B3A6B]"
-            }`}
-          >
-            全期間
-            <span className="ml-1 opacity-75">{sessionYearTotal}</span>
-          </button>
-          {availableYears.map((y) => (
-            <button
-              key={y}
-              onClick={() => replaceSearchParams({ year: yearFilter === y ? "all" : y })}
-              className={`min-h-11 text-xs px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] ${
-                yearFilter === y
-                  ? "bg-[#FFF3BF] text-[#6B4C11] border-[#E6C566]"
-                  : "bg-white text-[#4A5568] border-[#CBD5E0] hover:border-[#9FB1D2] hover:text-[#1B3A6B]"
-              }`}
-            >
-              {y}年
-              <span className="ml-1 opacity-75">
-                {yearFacetCounts.get(y) ?? 0}
-              </span>
-            </button>
-          ))}
-          </div>
-        </div>
-      )}
-
-      {/* 会派フィルタ (議員タブのみ) */}
-      {tab === "members" && hasQuery && availableFactions.length > 1 && (
-        <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#667085]">会派</p>
-          <div className="flex flex-wrap gap-1.5">
-          <button
-            onClick={() => replaceSearchParams({ faction: "all" })}
-            className={`min-h-11 text-xs px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] ${
-              factionFilter === "all"
-                ? "bg-[#FFF3BF] text-[#6B4C11] border-[#E6C566]"
-                : "bg-white text-[#4A5568] border-[#CBD5E0] hover:border-[#9FB1D2] hover:text-[#2A5298]"
-            }`}
-          >
-            すべての会派
-            <span className="ml-1 opacity-75">{memberFactionFacets.reduce((sum, facet) => sum + facet.count, 0)}</span>
-          </button>
-          {availableFactions.map((f) => (
-            <button
-              key={f}
-              onClick={() => replaceSearchParams({ faction: factionFilter === f ? "all" : f })}
-              className={`min-h-11 text-xs px-2.5 py-1 rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] ${
-                factionFilter === f
-                  ? "bg-[#FFF3BF] text-[#6B4C11] border-[#E6C566]"
-                  : "bg-white text-[#4A5568] border-[#CBD5E0] hover:border-[#9FB1D2] hover:text-[#2A5298]"
-              }`}
-            >
-              {f}
-              <span className="ml-1 opacity-75">
-                {factionFacetCounts.get(f) ?? 0}
-              </span>
-            </button>
-          ))}
-          </div>
-        </div>
-      )}
-      </div>
-
-      {/* 状態表示 */}
-      {!hasQuery && (
-        <div className="theme-card px-5 py-7 text-center text-[#718096] sm:px-6 sm:py-8">
-          <p className="text-sm font-semibold text-[#4A5568]">キーワードを入力してください</p>
-          <p className="mt-1 text-xs">政策テーマ、施設名、議員名、会派名などで探せます。</p>
-        </div>
-      )}
-
-      {hasQuery && loading && (
-        <div className="flex flex-col gap-3" aria-live="polite" aria-busy="true">
-          <span className="sr-only">検索中...</span>
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="theme-card-soft animate-pulse px-4 py-3"
-              style={{ animationDelay: `${i * 80}ms` }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <div className="h-4 w-16 rounded bg-[#E8EEF7]" />
-                <div className="h-3 w-20 rounded bg-[#F4F6F9]" />
-                <div className="h-3 w-12 rounded bg-[#F4F6F9] ml-auto" />
-              </div>
-              <div className="h-4 w-3/4 rounded bg-[#E2E8F0] mb-2" />
-              <div className="h-3 w-full rounded bg-[#F4F6F9] mb-1" />
-              <div className="h-3 w-5/6 rounded bg-[#F4F6F9]" />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {hasQuery && !loading && error && (
-        <div className="theme-alert px-4 py-3 text-sm text-[#78451F]">
-          {error}
-        </div>
-      )}
-
-      {hasQuery && !loading && totalResults === 0 && (
-        <div className="theme-card px-5 py-7 text-center text-[#718096] sm:px-6 sm:py-8">
-          <p className="text-base font-semibold text-[#4A5568]">「{query.trim()}」の検索結果はありませんでした</p>
-          <p className="mt-2 text-sm leading-relaxed text-[#4A5568]">
-            別の語に変える、短い語にする、表記を変えると見つかることがあります。テーマ一覧や予算書の原本検索も確認できます。
-          </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <Link href="/topics" prefetch={false} className="theme-button px-4 py-2 text-sm">
-              テーマ一覧を見る
-            </Link>
-            <Link href="/sources" prefetch={false} className="theme-button px-4 py-2 text-sm">
-              予算書の掲載状況を見る
-            </Link>
-          </div>
-          {searchSuggestions.length > 0 && (
-            <div className="mt-4">
-              <p className="mb-2 text-xs font-semibold text-[#1B3A6B]">代わりにこの語を試せます</p>
-              <div className="flex flex-wrap justify-center gap-1.5">
-                {searchSuggestions.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    onClick={() => {
-                      setDraftQuery(suggestion);
-                      replaceSearchParams({ q: suggestion });
-                    }}
-                    className="theme-button px-3 py-1.5 text-xs"
-                    type="button"
-                  >
-                    {suggestion}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* 議員サジェスト: sessions タブで議員名がマッチした場合、議員タブへの動線を上部に出す */}
-      {tab === "sessions" && hasQuery && !loading && filteredMembers.length > 0 && (
-        exactMemberMatch ? (
-          <div className="theme-panel flex flex-col items-start gap-3 border-l-4 border-l-[#F7C948] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#667085]">議員名の完全一致</p>
-              <p className="mt-1 text-base font-black text-[#1B3A6B]">
-                {exactMemberMatch.name}
-                <span className="ml-2 text-sm font-medium text-[#4A5568]">{exactMemberMatch.cityName}</span>
-              </p>
-              {(exactMemberMatch.faction || exactMemberMatch.party) && (
-                <p className="mt-1 text-sm text-[#667085]">
-                  {exactMemberMatch.faction || exactMemberMatch.party}
-                </p>
-              )}
-            </div>
-            <Link
-              href={exactMemberMatch.href}
-              prefetch={false}
-              className="theme-button theme-button-accent min-h-11 shrink-0 px-4 py-2 text-sm"
-            >
-              議員ページを見る
-            </Link>
-          </div>
-        ) : (
-          <div className="theme-panel flex flex-col items-start gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-2.5">
-            <p className="text-xs text-[#1B3A6B] flex-1 min-w-0">
-              <span className="font-semibold">議員</span>の検索結果が
-              <span className="font-bold mx-0.5">{filteredMembers.length}</span>
-              件あります:{" "}
-              <span className="text-[#4A5568]">
-                {filteredMembers.slice(0, 3).map((m) => `${m.name}（${m.cityName}）`).join(" / ")}
-                {filteredMembers.length > 3 && " ほか"}
-              </span>
+      {data && available > 0 && (
+        <>
+          {recordsTab && sessions.some((hit) => hit.sourceType === "minutes") && (
+            <p className="mb-3 text-sm leading-relaxed text-[#4A5568]">
+              議事録は日程・議題・質問ごとに検索します。
+              {tokens.length > 1 ? "検索語が別々の発言に含まれる場合があります。" : "件数は発言回数を示すものではありません。"}
             </p>
-            <button
-              onClick={() => replaceSearchParams({ tab: "members" })}
-              className="theme-button shrink-0 px-3 py-1 text-xs"
-            >
-              議員タブを見る
-            </button>
+          )}
+          <ol ref={listRef} className="divide-y divide-[#D8DEE8] overflow-hidden rounded-xl border border-[#D8DEE8] bg-white">
+            {recordsTab
+              ? sessions.slice(0, limit).map((record, index) => (
+                <li key={record.id}><RecordResult result={record} tokens={tokens} onNavigate={() => rememberPosition(index)} /></li>
+              ))
+              : members.slice(0, limit).map((member, index) => (
+                <li key={`${member.city}-${member.name}-${index}`}><MemberResult member={member} tokens={tokens} onNavigate={() => rememberPosition(index)} /></li>
+              ))}
+          </ol>
+          <div className="mt-4">
+            <ResultPager
+              remaining={available - visible}
+              unit={unit}
+              onMore={() => setPage({ key: pageKey, limit: limit + RESULT_PAGE_SIZE })}
+              onBack={() => resultsHeaderRef.current?.scrollIntoView({ block: "start" })}
+            />
           </div>
-        )
+        </>
       )}
 
-      {hasQuery && !loading && truncated && (
-        <div className="theme-alert flex items-start gap-2 px-3 py-2 text-xs text-[#78451F]">
-          <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-          </svg>
-          <span>
-            検索結果が上限（各カテゴリ200件）に達しました。キーワードを追加するか、
-            市町村・種別・年度などのフィルタで絞り込んでください。
-          </span>
-        </div>
-      )}
-
-      {/* 議会記録結果 */}
-      {tab === "sessions" && hasQuery && !loading && sortedSessions.length > 0 && (
-        <div className="flex flex-col gap-3">
-          {(showGroupedSessions ? groupedSessions : [{ city: "all", cityName: "すべて", items: visibleSessions }]).map((group) => (
-            <div key={group.city} className={showGroupedSessions ? "theme-card-soft px-4 py-4" : ""}>
-              {showGroupedSessions && (
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="theme-pill-soft text-[#1B3A6B]">{group.cityName}</span>
-                    <span className="text-xs font-semibold text-[#667085]">{group.items.length}件</span>
-                  </div>
+      {canShowHelp && (
+        <section className="mt-3 space-y-4 rounded-xl border border-[#D8DEE8] bg-white p-4 sm:p-6">
+          {q && (
+            <div className="space-y-2">
+              <h2 className="text-lg font-bold text-[#1B3A6B]">該当する{recordsTab ? "議会記録" : "議員"}が見つかりませんでした</h2>
+              {split && (
+                <div className="rounded-lg bg-[#E8EEF7] px-3 py-2">
+                  <button type="button" className="min-h-11 text-left font-bold text-[#1B3A6B] underline underline-offset-4"
+                    onClick={() => update({
+                      q: split.join(" "), op: "and",
+                      ...(splitCity && { city: splitCity.slug, cityName: splitCity.name }),
+                    })}>
+                    {splitCity?.council ?? "全道の議会"}で「{split[0]}」と「{split[1]}」の両方を含む記録を探す
+                  </button>
+                  <p className="text-sm leading-relaxed text-[#35455B]">語を分けると、別々の発言や話題も検索に含まれます。</p>
                 </div>
               )}
-              <div className="flex flex-col gap-3">
-                {group.items.map((r, i) => {
-                  const dateLabel = formatSearchDate(r.date, r.year);
-                  return (
-                    <Link
-                      key={`${group.city}-${i}`}
-                      href={r.href}
-                      prefetch={false}
-                      className="theme-card block px-4 py-3 transition-colors hover:border-[#9FB1D2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] sm:px-5"
-                    >
-                      <div className="mb-1.5 flex items-center gap-1.5 flex-wrap">
-                        {!showGroupedSessions && <span className="theme-pill-soft text-[#2A5298]">{r.cityName}</span>}
-                        {r.sourceType === "minutes" ? (
-                          <span className="theme-pill-soft opacity-85">公式議事録</span>
-                        ) : r.sourceType === "decision" ? (
-                          <span className="theme-pill-soft opacity-85">議決結果</span>
-                        ) : (
-                          <span className="theme-pill-soft text-[#2A5298] opacity-90">会議録速報</span>
-                        )}
-                        {dateLabel && (
-                          <span className="theme-pill-soft tabular-nums text-[#4A5568]">{dateLabel}</span>
-                        )}
-                        {r.committee && r.sourceType !== "decision" && (
-                          <span className="theme-pill-soft hidden text-[#1B3A6B] sm:inline-flex">{compactUiText(r.committee)}</span>
-                        )}
-                        {r.label && (
-                          <span className="theme-pill-soft hidden sm:inline-flex">
-                            {compactUiText(r.label)}
-                            {r.startTime ? ` ${r.startTime}〜` : ""}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mb-1 text-[15px] font-black leading-snug text-[#1B3A6B] sm:text-base">{r.title}</p>
-                      <SearchResultExcerpt result={r} tokens={tokens} />
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-          <ResultPager
-            remaining={remainingSessions}
-            unit="件"
-            onMore={() => setSessionVisibleLimit((value) => value + RESULT_PAGE_SIZE)}
-            onBack={scrollToResultsHeader}
-          />
-        </div>
-      )}
-
-      {/* 議員結果 */}
-      {tab === "members" && hasQuery && !loading && sortedMembers.length > 0 && (
-        <div className="flex flex-col gap-3">
-          {(showGroupedMembers ? groupedMembers : [{ city: "all", cityName: "すべて", items: visibleMembers }]).map((group) => (
-            <div key={group.city} className={showGroupedMembers ? "theme-card-soft px-4 py-4" : ""}>
-              {showGroupedMembers && (
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="theme-pill-soft text-[#1B3A6B]">{group.cityName}</span>
-                    <span className="text-xs font-semibold text-[#667085]">{group.items.length}名</span>
-                  </div>
-                </div>
+              {recordsTab && data && members.length > 0 && !exactMember && (
+                <button type="button" onClick={() => update({ tab: "members" })}
+                  className="inline-flex min-h-11 items-center font-semibold text-[#2A5298] underline underline-offset-4">
+                  一致した議員を見る（{data.memberTotal.toLocaleString()}名） →
+                </button>
               )}
-              <div className="flex flex-col gap-2">
-                {group.items.map((m, i) => (
-                  <Link
-                    key={`${group.city}-${i}`}
-                    href={m.href}
-                    prefetch={false}
-                    className="theme-card block px-4 py-3 transition-colors hover:border-[#9FB1D2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF] sm:px-5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-3">
-                        <div>
-                          <span className="text-base font-black text-[#1B3A6B]">
-                            <Highlight text={m.name} tokens={tokens} />
-                          </span>
-                          <span className="ml-1.5 text-xs text-[#718096]">{m.furigana}</span>
-                        </div>
-                      </div>
-                      {!showGroupedMembers && <span className="theme-pill-soft flex-shrink-0 text-[#2A5298]">{m.cityName}</span>}
-                    </div>
-                    <div className="mt-1.5 flex flex-wrap gap-1">
-                      {m.party && (
-                        <span className="theme-pill-soft opacity-90">
-                          <Highlight text={m.party} tokens={tokens} />
-                        </span>
-                      )}
-                      {m.faction && m.faction !== m.party && (
-                        <span className="theme-pill-soft opacity-90">
-                          <Highlight text={m.faction} tokens={tokens} />
-                        </span>
-                      )}
-                      {m.committees.slice(0, 3).map((c) => (
-                        <span key={c} className="theme-pill-soft text-[#1B3A6B]">
-                          <Highlight text={c} tokens={tokens} />
-                        </span>
-                      ))}
-                      {m.committees.length > 3 && (
-                        <span className="theme-pill-soft">+{m.committees.length - 3}</span>
-                      )}
-                    </div>
-                  </Link>
-                ))}
+              {recordsTab && city && !city.hasMinutes ? (
+                <p>{city.council}の公式議事録は当サイトに未収録です。<Link prefetch={false} href={`/${city.slug}#members`} className="text-[#2A5298] underline">議員名簿を見る</Link></p>
+              ) : <p>キーワードを短くするか、検索条件を変えてお試しください。</p>}
+              {city && <button type="button" onClick={() => update({ city: "all", cityName: "", faction: "all" })} className="min-h-11 font-bold text-[#2A5298] underline">全道の議会で探す</button>}
+            </div>
+          )}
+          {!q && recentQueries.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-bold text-[#1B3A6B]">最近の検索</h2>
+                <button type="button" className="min-h-11 text-sm text-[#2A5298] underline underline-offset-4"
+                  onClick={() => {
+                    setRecentQueries([]);
+                    try { window.localStorage.removeItem("gikai-search-recent"); } catch {}
+                  }}>最近の検索をクリア</button>
+              </div>
+              <div className="flex flex-wrap gap-x-5">
+                {recentQueries.map((word) => <button type="button" className="min-h-11 text-[#2A5298] hover:underline" key={word} onClick={() => update({ q: word })}>{word}</button>)}
               </div>
             </div>
-          ))}
-          <ResultPager
-            remaining={remainingMembers}
-            unit="名"
-            onMore={() => setMemberVisibleLimit((value) => value + RESULT_PAGE_SIZE)}
-            onBack={scrollToResultsHeader}
-          />
-        </div>
+          )}
+          {suggestions.length > 0 && (
+            <div>
+              <h2 className="font-bold text-[#1B3A6B]">{q ? "関連するキーワード" : "検索例"}</h2>
+              <div className="flex flex-wrap gap-x-5">
+                {suggestions.map((word) => <button type="button" className="min-h-11 text-[#2A5298] hover:underline" key={word} onClick={() => update({ q: word })}>{word}</button>)}
+              </div>
+            </div>
+          )}
+          <div className="flex flex-wrap gap-x-5 border-t border-[#D8DEE8] pt-2 text-sm">
+            <Link prefetch={false} href="/topics" className="inline-flex min-h-11 items-center text-[#2A5298] underline">テーマから探す</Link>
+            <Link prefetch={false} href="/sources" className="inline-flex min-h-11 items-center text-[#2A5298] underline">予算書・出典を見る</Link>
+          </div>
+        </section>
+      )}
+      {data && available > 0 && (
+        <details className="mt-5 text-sm text-[#4A5568]">
+          <summary className="min-h-11 cursor-pointer font-bold text-[#1B3A6B]">検索範囲と件数の見方</summary>
+          <p>議会記録は、収録した議事録の議題・質問、速報や議決結果などの検索結果を数えます。同じ会議から複数件が表示されることがあります。議員の発言回数は表していません。</p>
+          <p className="mt-2">関連度上位200件までを取得し、並べ替えはその範囲で行います。会議録速報は正式な議事録が公開される前の暫定記録です。</p>
+          {data.exactExpandedTerms.length > 0 && <p className="mt-2">同義語　{data.exactExpandedTerms.join("、")}</p>}
+          {related && data.relatedExpandedTerms.length > 0 && <p className="mt-2">関連語　{data.relatedExpandedTerms.join("、")}</p>}
+          <Link prefetch={false} href="/sources" className="mt-2 inline-flex min-h-11 items-center text-[#2A5298] underline">予算書・出典を見る</Link>
+        </details>
       )}
     </div>
   );
-}
-
-export default function SearchClient(props: SearchClientProps) {
-  return <SearchClientInner {...props} />;
 }

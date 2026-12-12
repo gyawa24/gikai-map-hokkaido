@@ -57,7 +57,7 @@ function buildMembersCsv() {
   }
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  let written = 0;
+  const rosters = {};
 
   for (const municipality of municipalities) {
     if (!municipality?.active || !municipality.slug) continue;
@@ -66,11 +66,13 @@ function buildMembersCsv() {
 
     const body = "\uFEFF" + [HEADERS.join(","), ...members.map(memberRow)].join("\n");
     fs.writeFileSync(path.join(OUT_DIR, `${municipality.slug}.csv`), body);
-    written += 1;
+    rosters[municipality.slug] = members;
   }
 
+  // Worker が旧ブランチの名簿を再取得すると、訂正済みの政党名が個人ページだけ元に戻る。
+  fs.writeFileSync(path.join(DATA_DIR, "_member-rosters.json"), JSON.stringify(rosters));
   console.log(
-    `open-data members CSV written: ${path.relative(SITE_DIR, OUT_DIR)} (${written} cities)`
+    `open-data members CSV written: ${path.relative(SITE_DIR, OUT_DIR)} (${Object.keys(rosters).length} cities)`
   );
 }
 

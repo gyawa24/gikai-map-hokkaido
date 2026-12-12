@@ -1,28 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-
-const FACTION_STYLES: Record<string, string> = {
-  自民党議員会: "bg-amber-50 text-amber-800 border border-amber-200",
-  自民の会: "bg-amber-50 text-amber-800 border border-amber-200",
-  公明党議員団: "bg-sky-50 text-sky-800 border border-sky-200",
-  ちとせ未来クラブ: "bg-green-50 text-green-800 border border-green-200",
-  日本共産党: "bg-red-50 text-red-800 border border-red-200",
-  日本共産党市議団: "bg-red-50 text-red-800 border border-red-200",
-  参政党: "bg-purple-50 text-purple-800 border border-purple-200",
-  "無所属クラブ（維新・市民）": "bg-cyan-50 text-cyan-800 border border-cyan-200",
-  "自由民主党議員団（翡翠会）": "bg-amber-50 text-amber-800 border border-amber-200",
-  "民主・春風の会": "bg-sky-50 text-sky-800 border border-sky-200",
-  市民と歩む会: "bg-teal-50 text-teal-800 border border-teal-200",
-  諸派: "bg-gray-50 text-gray-700 border border-gray-200",
-  新緑: "bg-lime-50 text-lime-800 border border-lime-200",
-  民主クラブ: "bg-sky-50 text-sky-800 border border-sky-200",
-  改革フォーラム: "bg-orange-50 text-orange-800 border border-orange-200",
-  会派市民: "bg-teal-50 text-teal-800 border border-teal-200",
-  無所属: "bg-gray-50 text-gray-600 border border-gray-200",
-};
 
 export type CityThemeMemberRow = {
   name: string;
@@ -36,189 +15,80 @@ export type CityThemeMemberRow = {
 type Props = {
   city: string;
   rows: CityThemeMemberRow[];
-  allThemes: string[];
-  themeCounts: Record<string, number>;
 };
 
-function factionBadgeClass(faction: string): string {
-  return FACTION_STYLES[faction] ?? "bg-gray-50 text-gray-600 border border-gray-200";
-}
-
-function getDisplayTopics(row: CityThemeMemberRow): string[] {
-  return (row.generated_topics ?? []).slice(0, 4);
-}
-
-export default function CityThemesClient({ city, rows, allThemes, themeCounts }: Props) {
-  const searchParams = useSearchParams();
-  const selectedTheme = searchParams.get("theme") ?? "";
-
-  const filtered = useMemo(
-    () =>
-      (selectedTheme ? rows.filter((row) => row.themes.includes(selectedTheme)) : rows).sort(
-        (a, b) => a.seat_number - b.seat_number || a.name.localeCompare(b.name, "ja")
-      ),
-    [rows, selectedTheme]
-  );
+export default function CityThemesClient({ city, rows }: Props) {
+  const params = useSearchParams();
+  const selected = params.get("theme") ?? "";
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    for (const theme of row.themes) counts.set(theme, (counts.get(theme) ?? 0) + 1);
+  }
+  const themes = [...counts.keys()].sort((a, b) => a.localeCompare(b, "ja"));
+  const filtered = rows.filter((row) => !selected || row.themes.includes(selected))
+    .sort((a, b) => a.seat_number - b.seat_number || a.name.localeCompare(b.name, "ja"));
+  const path = `/${city}/themes`;
 
   return (
     <>
-      <div className="mb-6 rounded-lg border border-[#CBD5E0] bg-white p-4 shadow-sm">
-        <p className="mb-3 text-xs font-medium text-[#718096]">テーマで絞り込む</p>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href={`/${city}/themes`}
-            className={`rounded-full border px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298] ${
-              !selectedTheme
-                ? "border-[#1B3A6B] bg-[#1B3A6B] font-semibold text-white"
-                : "border-[#CBD5E0] bg-white text-[#4A5568] hover:border-[#2A5298] hover:bg-[#E8EEF7] hover:text-[#1B3A6B]"
-            }`}
-            aria-current={!selectedTheme ? "page" : undefined}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <label className="flex max-w-full items-center gap-3 text-sm font-bold text-[#1B3A6B]">
+          <span className="shrink-0">テーマ</span>
+          <select
+            className="theme-select min-w-0 px-3 text-base font-normal"
+            value={selected}
+            onChange={(event) => {
+              const theme = event.target.value;
+              window.history.replaceState(null, "", theme ? `${path}?theme=${encodeURIComponent(theme)}` : path);
+            }}
           >
-            すべて
-            <span className="ml-1.5 text-xs opacity-70">{rows.length}</span>
-          </Link>
-
-          {allThemes.map((theme) => {
-            const isActive = selectedTheme === theme;
-            const count = themeCounts[theme] ?? 0;
-            return (
-              <Link
-                key={theme}
-                href={`/${city}/themes?theme=${encodeURIComponent(theme)}`}
-                className={`rounded-full border px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298] ${
-                  isActive
-                    ? "border-[#1B3A6B] bg-[#1B3A6B] font-semibold text-white"
-                    : "border-[#CBD5E0] bg-white text-[#4A5568] hover:border-[#2A5298] hover:bg-[#E8EEF7] hover:text-[#1B3A6B]"
-                }`}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {theme}
-                <span className="ml-1.5 text-xs opacity-70">{count}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      {filtered.length === 0 ? (
-        <div className="rounded-lg border border-[#CBD5E0] bg-white p-8 text-center text-[#718096]">
-          該当する議員が見つかりません。
-        </div>
-      ) : (
-        <>
-          <p className="mb-4 text-sm text-[#718096]">
-            {selectedTheme ? (
-              <>
-                <span className="font-medium text-[#1B3A6B]">「{selectedTheme}」</span>
-                {" "}テーマの議員 — {filtered.length}名（議席番号順）
-              </>
-            ) : (
-              <>全議員 — {filtered.length}名（議席番号順）</>
-            )}
-          </p>
-
-          <div className="space-y-3">
-            {filtered.map((row) => (
-              <div
-                key={row.name}
-                className="overflow-hidden rounded-lg border border-[#CBD5E0] bg-white shadow-sm transition-colors hover:border-[#1B3A6B]"
-              >
-                <div className="p-5">
-                  <div className="flex items-start gap-4">
-                    {row.photo_url && (
-                      <div className="shrink-0">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={row.photo_url}
-                          alt={`${row.name}議員`}
-                          width={56}
-                          height={80}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-20 w-14 rounded border border-[#E2E8F0] object-cover shadow-sm"
-                        />
-                      </div>
-                    )}
-
-                    <div className="min-w-0 flex-1">
-                      <div className="mb-1 flex flex-wrap items-center gap-2">
-                        {row.seat_number > 0 && (
-                          <span className="rounded bg-[#E8EEF7] px-2 py-0.5 text-xs font-medium text-[#2A5298]">
-                            {row.seat_number}番
-                          </span>
-                        )}
-                        {row.faction && (
-                          <span className={`rounded px-2 py-0.5 text-xs font-medium ${factionBadgeClass(row.faction)}`}>
-                            {row.faction}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center justify-between gap-2">
-                        <Link
-                          href={`/${city}/members/${row.seat_number}`}
-                          className="rounded text-lg font-bold leading-snug text-[#1B3A6B] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
-                        >
-                          {row.name}
-                        </Link>
-                        <Link
-                          href={`/${city}/members/${row.seat_number}`}
-                          className="flex shrink-0 items-center gap-0.5 rounded text-xs text-[#2A5298] transition-colors hover:text-[#1B3A6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
-                        >
-                          議員詳細
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="h-3 w-3"
-                            aria-hidden="true"
-                          >
-                            <polyline points="9 18 15 12 9 6" />
-                          </svg>
-                        </Link>
-                      </div>
-
-                      {getDisplayTopics(row).length > 0 && (
-                        <div className="mt-2">
-                          <p className="mb-1 text-[11px] font-medium text-[#718096]">
-                            AI整理テーマ（要原文確認）
-                          </p>
-                          <div className="flex flex-wrap gap-1">
-                            {getDisplayTopics(row).map((topic) => (
-                              <span
-                                key={topic}
-                                className="rounded-full border border-[#F1D39A] bg-[#FFF9EC] px-2 py-0.5 text-xs text-[#5D3A12]"
-                              >
-                                {topic}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {!selectedTheme && row.themes.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {row.themes.slice(0, 5).map((theme) => (
-                            <Link
-                              key={theme}
-                              href={`/${city}/themes?theme=${encodeURIComponent(theme)}`}
-                              className="rounded border border-[#C5D0E6] bg-[#E8EEF7] px-2 py-0.5 text-xs text-[#2A5298] transition-colors hover:border-[#1B3A6B] hover:bg-[#1B3A6B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
-                            >
-                              {theme}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <option value="">すべての議員</option>
+            {selected && !counts.has(selected) && <option value={selected}>未登録のテーマ</option>}
+            {themes.map((theme) => (
+              <option key={theme} value={theme}>{theme}（{counts.get(theme)}名）</option>
             ))}
-          </div>
-        </>
+          </select>
+        </label>
+        <p role="status" className="text-sm tabular-nums text-[#4A5568]">{filtered.length}名（議席番号順）</p>
+      </div>
+      {filtered.length === 0 ? (
+        <p className="rounded-lg border border-[#CBD5E0] bg-white p-6">該当する議員が見つかりません。</p>
+      ) : (
+        <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#CBD5E0] bg-white">
+          {filtered.map((row) => (
+            <li key={row.seat_number} className="flex items-start gap-3 p-4 sm:gap-5 sm:p-5">
+              {row.photo_url && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={row.photo_url} alt="" width={52} height={72} loading="lazy" decoding="async"
+                  className="h-[72px] w-[52px] shrink-0 rounded border border-[#E2E8F0] object-cover" />
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-sm tabular-nums text-[#4A5568]">
+                  {row.seat_number > 0 && <span className="mr-3">{row.seat_number}番</span>}
+                  {row.faction}
+                </p>
+                <Link href={`/${city}/members/${row.seat_number}#activity`} prefetch={false}
+                  className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 font-bold text-[#1B3A6B] hover:underline">
+                  <span className="text-lg">{row.name}</span>
+                  <span className="text-sm text-[#2A5298]">質問履歴 →</span>
+                </Link>
+                {!selected && !!row.generated_topics?.length && (
+                  <p className="text-sm text-[#4A5568]">AI整理テーマ　{row.generated_topics.slice(0, 4).join("、")}</p>
+                )}
+                {!selected && (row.themes.length > 0 ? (
+                  <details className="mt-1 text-sm text-[#2A5298]">
+                    <summary className="cursor-pointer py-3">関連するテーマで絞り込む</summary>
+                    <div className="flex flex-wrap gap-x-4">
+                      {row.themes.map((theme) => (
+                        <Link key={theme} prefetch={false} href={`${path}?theme=${encodeURIComponent(theme)}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{theme}</Link>
+                      ))}
+                    </div>
+                  </details>
+                ) : <p className="text-sm text-[#4A5568]">このサイトでのテーマ分類はありません。</p>)}
+              </div>
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );

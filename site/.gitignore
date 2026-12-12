@@ -47,3 +47,6 @@ next-env.d.ts
 data/_search-index.json
 data/_city-capabilities.json
 public/generated/
+
+data/_record-pages.json
+data/_member-rosters.json

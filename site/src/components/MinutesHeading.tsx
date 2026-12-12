@@ -14,15 +14,17 @@ export default function MinutesHeading({ name, cityName, japaneseYear, scheduleC
   officialSource?: MinutesSource | null;
 }) {
   return (
-    <section className="mb-6 border-b border-[#CBD5E0] pb-5">
-      <p className="mb-2 text-sm font-medium text-[#4A5568]">{cityName}議会 · 公式会議録に基づく掲載</p>
-      <h1 className="mb-4 text-2xl font-bold leading-snug text-[#1B3A6B]">{name}</h1>
-      <dl className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#4A5568]">
-        <div><dt className="mb-1">開催期間</dt><dd className="font-semibold tabular-nums text-[#1A202C]">{minutesDateLabel(indexItem ?? {})}</dd></div>
-        <div><dt className="mb-1">収録範囲</dt><dd className="font-semibold tabular-nums text-[#1A202C]">{scheduleCount === undefined ? "確認中" : `${scheduleUnit} ${scheduleCount}件`}{contentLabel ? ` · ${contentLabel}` : ""}</dd></div>
-        {japaneseYear && <div><dt className="mb-1">開催年</dt><dd className="font-semibold tabular-nums text-[#1A202C]">{japaneseYear}</dd></div>}
-      </dl>
-      {officialSource && <div className="mt-3"><MinutesSourceLink source={officialSource} /></div>}
+    <section className="mb-4 border-b border-[#CBD5E0] pb-3">
+      <h1 className="mb-2 text-2xl font-bold leading-snug text-[#1B3A6B]">{name}</h1>
+      <p className="flex flex-wrap gap-x-4 text-sm tabular-nums text-[#4A5568]">
+        <span>{cityName}議会</span>
+        <span>{minutesDateLabel(indexItem ?? {})}</span>
+        {japaneseYear && !name.includes("令和") && !name.includes("平成") && <span>{japaneseYear}</span>}
+      </p>
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 text-sm tabular-nums text-[#4A5568]">
+        <span>{scheduleCount === undefined ? "収録範囲を確認中" : `${scheduleUnit} ${scheduleCount}件`}{contentLabel && ` · ${contentLabel}`}</span>
+        {officialSource && <MinutesSourceLink source={officialSource} />}
+      </div>
     </section>
   );
 }

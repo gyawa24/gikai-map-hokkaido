@@ -21,3 +21,20 @@ export function minutesDateLabel(item: Pick<MinutesIndexItem, "start_date" | "en
   if (end) return `${end}終了（開始日未確認）`;
   return "開催日未確認";
 }
+
+export function latestKnownMeetingDate(items: MinutesIndexItem[]): string | null {
+  let newest = "";
+  let label: string | null = null;
+  for (const item of items) {
+    const date = item.end_date ?? item.start_date;
+    if (!date) continue;
+    const key = item.date_precision === "month" ? date.slice(0, 7) : date;
+    if (key <= newest) continue;
+    const value = formatDate(date, item.date_precision);
+    if (value) {
+      label = value;
+      newest = key;
+    }
+  }
+  return label;
+}

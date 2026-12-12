@@ -15,13 +15,13 @@ function wranglerCommand() {
   if (fs.existsSync(localWrangler)) {
     return {
       command: localWrangler,
-      args: ["whoami"],
+      args: ["whoami", "--json"],
     };
   }
 
   return {
     command: "npx",
-    args: ["wrangler", "whoami"],
+    args: ["wrangler", "whoami", "--json"],
   };
 }
 
@@ -34,8 +34,15 @@ export function checkCloudflareAuth() {
   });
 
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
-  const notAuthenticated = /not authenticated|wrangler login/i.test(output);
-  if (result.status === 0 && !notAuthenticated) {
+  // Limited OAuth scopes can produce a "wrangler login" warning even after
+  // successful authentication. Only trust Wrangler's structured result.
+  let loggedIn = false;
+  try {
+    loggedIn = JSON.parse(result.stdout)?.loggedIn === true;
+  } catch {
+    // Unrecognized output is not proof of a signed-in session.
+  }
+  if (result.status === 0 && loggedIn) {
     return {
       ok: true,
       output,

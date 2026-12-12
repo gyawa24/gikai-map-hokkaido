@@ -1,62 +1,37 @@
-import Link from "next/link";
 import { buildPageMetadata } from "@/lib/metadata";
-import JsonLd from "@/components/JsonLd";
-import { getCitizenTopics } from "@/lib/topics";
-import { slugForTag } from "@/lib/topicAliases";
+import { getMunicipalities } from "@/lib/municipalities";
+import { hasCityCapability } from "@/lib/cityCapabilities";
 import { buildBreadcrumbList } from "@/lib/structuredData";
+import JsonLd from "@/components/JsonLd";
 import SearchClientLoader from "@/components/SearchClientLoader";
 
 export const metadata = buildPageMetadata({
-  title: "横断検索",
-  description:
-    "北海道の市町村議会・北海道議会の議事録、議決結果、議員名をキーワードで横断検索できます。テーマや自治体からも探せます。",
+  title: "議会記録・議員を検索",
+  description: "北海道内の議事録、議決結果、会議録速報や議員を、自治体・キーワードから探せます。",
   path: "/search",
 });
 
 export const dynamic = "force-static";
 
 export default function SearchPage() {
-  const topTags = getCitizenTopics().slice(0, 10);
   const breadcrumb = buildBreadcrumbList([
     { name: "地方議会ドットコム", path: "/" },
-    { name: "議事録・議員検索", path: "/search" },
+    { name: "議会記録・議員を検索", path: "/search" },
   ]);
+  const cities = getMunicipalities()
+    .filter((city) => city.active)
+    .sort((a, b) => a.furigana.localeCompare(b.furigana, "ja"))
+    .map(({ slug, name, council_name }) => ({
+      slug,
+      name,
+      council: council_name,
+      hasMinutes: hasCityCapability(slug, "minutes"),
+    }));
 
   return (
-    <div className="page-shell max-w-6xl">
+    <div className="mx-auto max-w-3xl">
       <JsonLd data={breadcrumb} />
-      <div className="mb-4">
-        <h1 className="theme-section-title text-2xl">横断検索</h1>
-        <p className="mt-1 text-base leading-relaxed text-[#4A5568]">
-          議事録、議員、議決結果をまとめて探せます。予算書は各市町村の予算ページから原本画像とOCR結果を確認できます。
-        </p>
-      </div>
-
-      <SearchClientLoader />
-
-      <section className="mt-6 rounded-lg border border-[#D8DEE8] bg-white px-4 py-4">
-        {topTags.length > 0 && (
-          <div>
-            <p className="mb-2 text-sm font-bold text-[#475569]">テーマ別入口</p>
-            <p className="mb-2 text-sm leading-relaxed text-[#64748B]">
-              よく出るテーマを先にまとめた入口です。詳しく絞るときは、このページの検索窓に戻れます。
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {topTags.map(({ tag, count }) => (
-                <Link
-                  key={tag}
-                  href={`/topics/${slugForTag(tag)}`}
-                  prefetch={false}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#E8EEF7] px-3 py-1.5 text-sm font-bold text-[#2A5298] transition-colors hover:bg-[#1B3A6B] hover:text-white"
-                >
-                  <span>{tag}</span>
-                  <span className="text-xs opacity-75">{count}件</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
+      <SearchClientLoader cities={cities} />
     </div>
   );
 }

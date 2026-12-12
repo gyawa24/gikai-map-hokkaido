@@ -1,39 +1,47 @@
+import Link from "next/link";
 import { formatJaDate, getSearchIndexGeneratedAt } from "@/lib/dataFreshness";
+import { hasCityCapability } from "@/lib/cityCapabilities";
+import { getMinutesCatalogSource } from "@/lib/minutesSource";
 import type { Municipality } from "@/lib/municipalities";
+import MinutesSourceLink from "./MinutesSourceLink";
 
-function formatStoredDate(value: string | undefined): string {
-  if (!value) return "";
-  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!match) return value;
-  return `${Number(match[1])}年${Number(match[2])}月${Number(match[3])}日`;
-}
-
-export default function CityDataStatus({
-  municipality,
-}: {
-  municipality: Municipality | null;
-}) {
-  const searchGeneratedAt = formatJaDate(getSearchIndexGeneratedAt());
-  const minutesVerifiedAt = formatStoredDate(municipality?.minutes_verified_at);
-
-  if (!searchGeneratedAt && !minutesVerifiedAt) return null;
-
+export default function CityDataStatus({ municipality }: { municipality: Municipality }) {
+  const searchDate = formatJaDate(getSearchIndexGeneratedAt());
+  const restricted = municipality.minutes_access === "restricted";
+  const missing = !hasCityCapability(municipality.slug, "minutes");
+  const source = getMinutesCatalogSource(municipality);
   return (
-    <div className="page-shell mb-5 max-w-6xl">
-      <dl className="grid gap-1 rounded-lg border border-[#CBD5E0] bg-white px-4 py-3 text-sm shadow-sm sm:flex sm:flex-wrap sm:gap-3">
-        {searchGeneratedAt && (
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <dt className="font-medium text-[#4A5568]">検索データ生成日（全自治体共通）</dt>
-            <dd className="font-semibold tabular-nums text-[#1A202C]">{searchGeneratedAt}</dd>
+    <div className="mt-2 border-t border-[#E2E8F0] pt-1 text-sm text-[#4A5568]">
+      {(restricted || missing) && (
+        <p className="pt-2">
+          {restricted
+            ? "会議録本文の掲載条件を確認中です。本文は公式サイトでご覧ください。"
+            : "このサイトにはまだ議事録の収録がありません。"}
+        </p>
+      )}
+      <div className="flex flex-wrap items-start justify-between gap-x-4">
+        <details className="min-w-0 grow basis-36">
+          <summary className="min-h-11 cursor-pointer rounded py-3 font-medium text-[#2A5298] hover:text-[#1B3A6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]">収録状況と確認日</summary>
+          <div className="space-y-1 pb-3 tabular-nums">
+            {searchDate && <p>検索データ生成日（全議会共通）　{searchDate}</p>}
+            {municipality.minutes_verified_at && <p>議事録の公開状況の確認日　{municipality.minutes_verified_at}</p>}
+            {missing && municipality.minutes_status_note && <p>{municipality.minutes_status_note}</p>}
+            {restricted && municipality.minutes_access_note && <p>{municipality.minutes_access_note}</p>}
+            {!missing && <p>掲載件数は当サイトの収録分です。期間内のすべての会議を含むとは限りません。</p>}
+            <div className="flex flex-wrap gap-x-4">
+            <Link href={`/sources?city=${municipality.slug}`} prefetch={false}
+              className="inline-flex min-h-11 items-center text-[#2A5298] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]">
+              この議会の掲載資料と出典
+            </Link>
+            <a target="_blank" rel="noopener noreferrer" href="https://github.com/gyawa24/gikai-map-hokkaido/issues"
+              className="inline-flex min-h-11 items-center text-[#2A5298] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]">
+              掲載漏れを知らせる（GitHub） ↗
+            </a>
+            </div>
           </div>
-        )}
-        {minutesVerifiedAt && (
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <dt className="font-medium text-[#4A5568]">議事録確認日</dt>
-            <dd className="font-semibold tabular-nums text-[#1A202C]">{minutesVerifiedAt}</dd>
-          </div>
-        )}
-      </dl>
+        </details>
+        {source && <MinutesSourceLink source={source} />}
+      </div>
     </div>
   );
 }

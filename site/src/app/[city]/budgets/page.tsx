@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { MaterialHeading } from "@/components/CouncilMaterials";
 import JsonLd from "@/components/JsonLd";
 import { getBudgetDocuments } from "@/lib/budgets";
 import { hasCityCapability } from "@/lib/cityCapabilities";
@@ -41,7 +42,8 @@ export default async function BudgetsPage({
   const municipality = getMunicipality(city);
   const cityName = municipality?.name ?? city;
   const councilName = municipality?.council_name ?? `${cityName}議会`;
-  const documents = getBudgetDocuments(city);
+  if (!municipality || !hasCityCapability(city, "budgets")) notFound();
+  const documents = getBudgetDocuments(city).sort((a, b) => Number(b.year) - Number(a.year));
   const breadcrumb = buildBreadcrumbList([
     { name: "地方議会ドットコム", path: "/" },
     { name: councilName, path: `/${city}` },
@@ -49,48 +51,33 @@ export default async function BudgetsPage({
   ]);
 
   return (
-    <div className="page-shell max-w-6xl">
+    <div className="mx-auto max-w-3xl">
       <JsonLd data={breadcrumb} />
-      <nav className="mb-5 flex items-center gap-1.5 text-sm text-[#718096]">
-        <Link href={`/${city}`} className="hover:text-[#1B3A6B]">
-          {councilName}
-        </Link>
-        <span>/</span>
-        <span>予算書</span>
-      </nav>
-
-      <header className="mb-6">
-        <h1 className="theme-section-title text-2xl">{cityName}の予算書</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#4A5568]">
-          予算書をページ画像で閲覧しながら、OCRで抽出した文字を検索できる試作ページです。金額や表の正確な確認は原本画像を基準にしてください。
-        </p>
-      </header>
-
+      <MaterialHeading municipality={municipality} title={`${cityName}の予算書`}>
+        年度を選ぶと、予算書の中を検索し、原本画像を読めます。
+      </MaterialHeading>
       {documents.length === 0 ? (
-        <div className="theme-card px-6 py-10 text-center text-[#718096]">
-          現在、この市町村の予算書データは準備中です。
-        </div>
+        <p className="text-[#4A5568]">予算書を準備しています。</p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#CBD5E0] bg-white">
           {documents.map((document) => (
-            <Link
-              key={document.year}
-              href={`/${city}/budgets/${document.year}`}
-              className="theme-card flex min-h-[11rem] flex-col justify-between px-5 py-5 transition-all duration-150 hover:border-[#9FB1D2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AA3CF]"
-            >
-              <span>
-                <span className="theme-pill-soft mb-3">{document.fiscal_year_label}</span>
-                <span className="block text-lg font-black text-[#1B3A6B]">{document.title}</span>
-                <span className="mt-2 block text-sm leading-relaxed text-[#4A5568]">
-                  {document.page_count.toLocaleString()}ページを検索用テキストとして取り込んでいます。
-                </span>
-              </span>
-              <span className="mt-5 inline-flex text-sm font-black text-[#2A5298]">
-                開いて検索する
-              </span>
-            </Link>
+            <li key={document.year}>
+              <Link
+                href={`/${city}/budgets/${document.year}`}
+                prefetch={false}
+                className="flex items-center justify-between gap-4 px-5 py-5 transition-colors hover:bg-[#E8EEF7] focus-visible:ring-2 focus-visible:ring-[#2A5298]"
+              >
+                <div>
+                  <p className="mb-1 text-sm text-[#4A5568] tabular-nums">
+                    {document.year}年度 ・ 全{document.page_count.toLocaleString("ja-JP")}ページ
+                  </p>
+                  <h2 className="text-lg font-bold text-[#1B3A6B]">{document.title}</h2>
+                </div>
+                <span className="shrink-0 text-sm font-semibold text-[#2A5298]">開く →</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

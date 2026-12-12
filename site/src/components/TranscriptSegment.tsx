@@ -2,36 +2,33 @@
 
 import { useState, useEffect, useEffectEvent, useRef } from "react";
 import type { SessionSegment } from "@/types/session";
-import type { Member } from "@/types/member";
 import SegmentDetail from "./SegmentDetail";
 import QRCodeModal from "./QRCodeModal";
 import { useToast } from "./Toast";
-import { resolveSpeaker } from "@/lib/memberUtils";
 
 type Props = {
   seg: SessionSegment;
-  members?: Member[];
   city: string;
   sessionId: string;
   cityName: string;
   sessionTitle: string;
+  videoUrl?: string;
 };
 
 export default function TranscriptSegment({
   seg,
-  members = [],
   city,
   sessionId,
   cityName,
   sessionTitle,
+  videoUrl,
 }: Props) {
-  const [open, setOpen] = useState(false);
   const [bodyOpen, setBodyOpen] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const toast = useToast();
   const ref = useRef<HTMLDivElement>(null);
   const anchorId = `seg-${seg.index}`;
-  const speakerLabel = seg.detail ? resolveSpeaker(seg.detail.speaker, members) : seg.label;
+  const speakerLabel = seg.detail?.speaker || seg.label;
 
   // #seg-N で直接来たら該当セグメントを開いてスクロール
   const handleHashNavigation = useEffectEvent(() => {
@@ -69,13 +66,21 @@ export default function TranscriptSegment({
   };
 
   const handleCopyCitation = async () => {
-    const body = seg.summary ?? seg.detail?.overview ?? "";
+    const body = seg.summary || seg.detail?.overview || "";
     if (!body) return;
-    const header = `${speakerLabel}（${cityName}議会 ${sessionTitle} ${seg.label}）`;
-    const block = `${header}\n\n${body}\n\n出典: ${buildPermalink()}`;
+    const label = seg.label.includes(speakerLabel) ? seg.label : `${seg.label}　${speakerLabel}`;
+    const block = [
+      "AI要約（速報・公式会議録ではありません）",
+      `${cityName}議会　${sessionTitle}　${label}`,
+      "",
+      body,
+      "",
+      `速報ページ　${buildPermalink()}`,
+      videoUrl && `元の動画　${videoUrl}`,
+    ].filter((line) => line !== undefined).join("\n");
     try {
       await navigator.clipboard.writeText(block);
-      toast.show("出典つきの本文をコピーしました");
+      toast.show("出典付きのAI要約をコピーしました");
     } catch {
       toast.show("コピーに失敗しました", "info");
     }
@@ -107,88 +112,51 @@ export default function TranscriptSegment({
       ref={ref}
       className="bg-white rounded-lg border border-[#CBD5E0] overflow-hidden scroll-mt-20"
     >
-      {/* セグメントヘッダー（タップで折りたたみ） */}
       <button
+        type="button"
+        aria-expanded={bodyOpen}
         onClick={() => setBodyOpen((v) => !v)}
-        className="w-full px-5 py-3 border-b border-[#E2E8F0] flex items-center justify-between gap-2 hover:bg-[#F4F6F9] transition-colors"
+        className="flex min-h-14 w-full items-center justify-between gap-2 px-4 py-3 text-left hover:bg-[#F4F6F9]"
       >
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-bold text-[#1B3A6B] bg-[#E8EEF7] px-2.5 py-0.5 rounded-full">
-            {seg.label}
-          </span>
-          {seg.start_time && (
-            <span className="text-sm text-[#718096]">{seg.start_time}〜</span>
-          )}
-          {seg.detail && (
-            <span className="text-xs text-[#718096]">{speakerLabel}</span>
-          )}
-        </div>
-        <svg
-          className={`w-4 h-4 flex-shrink-0 text-[#718096] transition-transform ${bodyOpen ? "" : "-rotate-90"}`}
+        <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="font-bold text-[#1B3A6B]">{seg.label}</span>
+          {!seg.label.includes(speakerLabel) && <span className="text-sm text-[#4A5568]">{speakerLabel}</span>}
+          {seg.start_time && <span className="text-sm tabular-nums text-[#4A5568]">{seg.start_time}〜</span>}
+        </span>
+        <svg aria-hidden="true"
+          className={`size-4 shrink-0 text-[#2A5298] transition-transform ${bodyOpen ? "rotate-180" : ""}`}
           viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
         >
           <polyline points="6 9 12 15 18 9" />
         </svg>
       </button>
-
       {bodyOpen && (
-        <div className="px-5 py-4 flex flex-col gap-4">
-          {/* 1. ビジュアルカード（detail がある場合） */}
-          {seg.detail && <SegmentDetail detail={seg.detail} members={members} />}
-
-          {/* 2. 要約 */}
-          {seg.summary ? (
-            <p className="text-base text-[#1A202C] leading-relaxed">{seg.summary}</p>
-          ) : (
-            <p className="text-sm text-[#718096] italic">要約を生成中...</p>
+        <div className="flex flex-col gap-4 border-t border-[#E2E8F0] p-4 leading-relaxed">
+          {videoUrl && (
+            <a href={videoUrl} className="inline-flex min-h-11 items-center font-semibold text-[#2A5298] underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+              {seg.start_time} から動画を見る<span className="sr-only">（新しいタブで開きます）</span>
+            </a>
           )}
-
-          {/* トピックバッジ */}
-          {seg.topics && seg.topics.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 -mt-2">
-              {seg.topics.map((t) => (
-                <span
-                  key={t}
-                  className="text-xs px-2 py-0.5 bg-[#F4F6F9] border border-[#CBD5E0] text-[#4A5568] rounded-full"
-                >
-                  {t}
-                </span>
-              ))}
+          {seg.detail && <SegmentDetail detail={seg.detail} />}
+          {seg.summary && seg.summary !== seg.detail?.overview && (
+            <div>
+              <h3 className="mb-2 font-bold text-[#1B3A6B]">AI要約</h3>
+              <p>{seg.summary}</p>
             </div>
           )}
-
-          {/* 3. 全文トグル */}
+          {!!seg.topics?.length && <p className="text-sm text-[#4A5568]">主なテーマ　{seg.topics.join("・")}</p>}
           {seg.transcript && (
-            <div className="border border-[#E2E8F0] rounded-lg overflow-hidden">
-              <button
-                onClick={() => setOpen((v) => !v)}
-                className="w-full px-4 py-2.5 flex items-center justify-between text-sm text-[#4A5568] hover:bg-[#F4F6F9] transition-colors"
-              >
-                <span>{open ? "全文を閉じる" : "全文を見る"}</span>
-                <svg
-                  className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`}
-                  viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-                >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-              {open && (
-                <div className="px-4 pb-4 pt-3 border-t border-[#E2E8F0]">
-                  <pre className="text-sm text-[#4A5568] whitespace-pre-wrap leading-relaxed font-sans">
-                    {seg.transcript}
-                  </pre>
-                </div>
-              )}
-            </div>
+            <details className="rounded-lg border border-[#E2E8F0]">
+              <summary className="min-h-11 cursor-pointer px-4 py-3 font-semibold text-[#2A5298]">自動文字起こしを読む</summary>
+              <pre className="px-4 pb-4 font-sans whitespace-pre-wrap [overflow-wrap:anywhere]">{seg.transcript}</pre>
+            </details>
           )}
 
-          {/* 4. シェア動線 */}
-          <div data-no-print="true" className="flex items-center justify-end gap-1 pt-1 border-t border-[#E2E8F0]">
+          <div data-no-print="true" className="flex flex-wrap items-center gap-1 pt-1 border-t border-[#E2E8F0]">
             <button
               onClick={() => setQrOpen(true)}
-              className="text-xs text-[#718096] hover:text-[#1B3A6B] transition-colors px-1.5 py-1 rounded hover:bg-[#E8EEF7] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
+              className="min-h-11 text-sm text-[#2A5298] hover:text-[#1B3A6B] transition-colors px-1.5 py-1 rounded hover:bg-[#E8EEF7] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
               title="この発言のQRコードを表示（議会報告書・チラシ用）"
               aria-label="QRコードを表示"
             >
@@ -206,7 +174,7 @@ export default function TranscriptSegment({
             </button>
             <button
               onClick={handleCopyLink}
-              className="text-xs text-[#718096] hover:text-[#1B3A6B] transition-colors px-1.5 py-1 rounded hover:bg-[#E8EEF7] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
+              className="min-h-11 text-sm text-[#2A5298] hover:text-[#1B3A6B] transition-colors px-1.5 py-1 rounded hover:bg-[#E8EEF7] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
               title="この発言へのリンクをコピー"
               aria-label="この発言へのリンクをコピー"
             >
@@ -219,22 +187,22 @@ export default function TranscriptSegment({
             {(seg.summary || seg.detail?.overview) && (
               <button
                 onClick={handleCopyCitation}
-                className="text-xs text-[#718096] hover:text-[#1B3A6B] transition-colors px-1.5 py-1 rounded hover:bg-[#E8EEF7] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
-                title="出典付きで本文をコピー（議員の発信用）"
-                aria-label="出典付きで本文をコピー"
+                className="min-h-11 text-sm text-[#2A5298] hover:text-[#1B3A6B] transition-colors px-1.5 py-1 rounded hover:bg-[#E8EEF7] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
+                title="出典付きのAI要約をコピー"
+                aria-label="出典付きのAI要約をコピー"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
-                <span>引用</span>
+                <span>要約をコピー</span>
               </button>
             )}
             <a
               href={xShareHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-[#718096] hover:text-[#1B3A6B] transition-colors px-1.5 py-1 rounded hover:bg-[#E8EEF7] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
+              className="min-h-11 text-sm text-[#2A5298] hover:text-[#1B3A6B] transition-colors px-1.5 py-1 rounded hover:bg-[#E8EEF7] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]"
               title="X（旧Twitter）で共有"
               aria-label="Xで共有"
             >

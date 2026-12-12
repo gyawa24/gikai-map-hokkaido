@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none">
+  <defs>
+    <linearGradient id="evening" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#183863"/><stop offset=".65" stop-color="#436e9a"/><stop offset="1" stop-color="#92b6cb"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#193964"/><stop offset=".21" stop-color="#193964" stop-opacity=".84"/><stop offset=".58" stop-color="#193964" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="stars" width="129" height="107" patternUnits="userSpaceOnUse">
+      <g fill="#fff"><circle cx="8" cy="15" r="1"/><circle cx="55" cy="48" r="1.6"/><circle cx="114" cy="82" r="1.3"/><circle cx="29" cy="94" r=".8"/><circle cx="103" cy="12" r=".7"/></g>
+    </pattern>
+    <pattern id="windows" width="24" height="32" patternUnits="userSpaceOnUse" x="5" y="4">
+      <rect width="10" height="17" rx="1" fill="#183a65"/>
+      <rect width="7" height="13" x="1.5" y="1" fill="#ffe39a"/>
+      <path d="M0 6h10M5 0v14" stroke="#96685b" stroke-width=".9"/>
+    </pattern>
+    <g id="tree">
+      <path d="M-2 0v-24h4V0" fill="#123059"/>
+      <path d="M0-95-14-62h6l-14 25h8L-30-9h60L14-37h8L8-62h6Z" fill="#12325c"/>
+      <path d="M0-95-14-62l12-10 16 10ZM-8-62l-14 25 17-10 6 4-6-11Zm-6 25L-30-9l13-9 11-2-7-7Z" fill="#bddbed"/>
+    </g>
+    <g id="house">
+      <path d="M0 0v-44l28-25 27 25V0Z" fill="#d2e4ef"/>
+      <path d="M55 0v-44l-27-25h48l26 25V0Z" fill="#678bb1"/>
+      <path d="m-6-44 34-33h53l31 33H54L28-68 1-42Z" fill="#eff7fe"/>
+      <path d="M12-35h11v16H12zm20 0h11v16H32zm33 0h11v16H65zm18 0h11v16H83z" fill="#ffe094" stroke="#264b77" stroke-width="3"/>
+      <rect x="21" y="-11" width="12" height="12" fill="#204979"/>
+    </g>
+    <g id="spire">
+      <path d="M-23 0v-62h46V0" fill="#abc9e0"/>
+      <path d="M-29-60l12-17L0-97l16 20 12 17Z" fill="#163864"/>
+      <path d="M-29-60l18-24 11-13-9 19-9 18Z" fill="#f1f8fc"/>
+      <path d="M-16-56h7v20h-7zm12 0h7v20h-7zm12 0h7v20H8z" fill="#ffe39a" stroke="#2a4c74" stroke-width="2"/>
+      <path d="M0-97v-12" stroke="#f7c948" stroke-width="2"/>
+    </g>
+    <path id="glint" d="M0-6 1.2-1.2 6 0 1.2 1.2 0 6-1.2 1.2-6 0-1.2-1.2Z" fill="#fff2c7"/>
+  </defs>
+  <path fill="url(#evening)" d="M0 0h720v360H0z"/>
+  <circle cx="485" cy="96" r="45" fill="#ffe098" opacity=".09"/><circle cx="485" cy="96" r="34" fill="#ffdb7a"/>
+  <path d="M0 0h720v240H0z" fill="url(#stars)" opacity=".75"/>
+  <use href="#glint" x="391" y="52"/><use href="#glint" x="647" y="90"/><use href="#glint" x="302" y="103"/>
+  <path d="m0 216 168-42 66 13 74-37 16 5 63-45 27 24 14-3 45 39 25-9 54 34 86-47 24 7 58-33v177H0Z" fill="#6893b7"/>
+  <path d="m317 162 70-52 27 24 14-3 45 39-38-19-12 7-29-28-3 12-12-9-28 24 5-13Zm235 33 86-47 24 7 58-33v36l-25 12-4-12-36 16-17-12Z" fill="#cbe3f1"/>
+  <path d="M0 265Q160 197 282 215q89 4 180-35l136 48 122-52v129H0" fill="#38648e"/>
+  <g opacity=".86">
+    <use href="#tree" transform="translate(342 251) scale(.65)"/><use href="#tree" transform="translate(360 252) scale(.83)"/><use href="#tree" transform="translate(382 241) scale(.52)"/>
+    <use href="#tree" transform="translate(656 242) scale(.72)"/><use href="#tree" transform="translate(679 236) scale(.86)"/><use href="#tree" transform="translate(710 237) scale(1.02)"/>
+  </g>
+  <path d="M0 282q242-72 441-46t279-10v134H0" fill="#92b4cf"/>
+  <use href="#house" transform="translate(312 278) scale(.72)"/>
+  <use href="#house" transform="translate(635 267) scale(.63)"/>
+  <g>
+    <rect x="403" y="213" width="220" height="83" fill="#c07558"/>
+    <rect x="403" y="224" width="220" height="63" fill="url(#windows)"/>
+    <path d="m392 217 26-42h190l26 42Z" fill="#193a62"/>
+    <path d="m392 217 26-42h190l5 9H428l-15 18-10 3-3 12Z" fill="#dceef6"/>
+    <path d="M395 217h239m-235 35h229m-224 37h217" stroke="#e9e7d6" stroke-width="6"/>
+    <use href="#spire" transform="translate(421 219) scale(.73)"/><use href="#spire" transform="translate(605 219) scale(.73)"/>
+    <path d="M477 294v-82l36-31 36 31v82" fill="#e4ac7f"/>
+    <path d="M485 185v-58h56v58" fill="#bd725a"/>
+    <path d="M480 128q0-25 33-41 33 16 33 41" fill="#183655"/>
+    <path d="M480 128q0-25 33-41-15 12-17 41" fill="#e6f4ff"/>
+    <path d="M513 88V63l19 5-19 7" stroke="#f7c948" stroke-width="2" fill="#f7c948"/>
+    <path d="M478 129h70m-69 50h68" stroke="#e5e7dc" stroke-width="7"/>
+    <circle cx="513" cy="153" r="17" stroke="#f0c08f" stroke-width="3" fill="#17365b"/>
+    <circle cx="513" cy="153" r="12" fill="#fff4d6"/><path d="M513 144v9l6 4" stroke="#1b3a6b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m469 212 44-34 44 34Z" fill="#fff2d2" stroke="#355579" stroke-width="4"/>
+    <path d="M473 217h80M473 247h80M473 284h80" stroke="#fff3dd" stroke-width="6"/>
+    <path d="M483 220v64m15-64v64m30-64v64m15-64v64" stroke="#fff3dd" stroke-width="5"/>
+    <path d="M503 282v-20a10 10 0 0 1 20 0v20" fill="#193c67"/>
+    <rect x="506" y="222" width="14" height="19" fill="#ffedb6" stroke="#2a4c74" stroke-width="3"/>
+    <path d="M480 289h66m-72 6h78" stroke="#284972" stroke-width="4"/>
+  </g>
+  <path d="M0 300q220-45 414-8t306-18v86H0" fill="#d9edf7"/>
+  <use href="#house" transform="translate(263 324) scale(1.18)"/>
+  <use href="#house" transform="translate(351 327) scale(.82)"/>
+  <use href="#house" transform="translate(575 322) scale(.94)"/>
+  <use href="#tree" transform="translate(429 320) scale(.97)"/>
+  <use href="#tree" transform="translate(457 323) scale(.62)"/>
+  <use href="#tree" transform="translate(575 325) scale(.8)"/>
+  <use href="#tree" transform="translate(665 319) scale(1.2)"/>
+  <path d="M0 325q192-44 366-4 110 22 198-1t156-4v44H0" fill="#a0c5df"/>
+  <path d="M0 323q185-20 319-5t226 21q92 0 175-35v56H0Z" fill="#f2f8fc"/>
+  <path d="M505 298q-44 11 17 22t-27 40h55q64-32-15-44t-13-18Z" fill="#6893b7"/>
+  <use href="#tree" transform="translate(318 357) scale(1.3)"/><use href="#tree" transform="translate(363 362) scale(.79)"/>
+  <use href="#tree" transform="translate(614 365) scale(.88)"/><use href="#tree" transform="translate(703 362) scale(1.65)"/>
+  <path d="M0 0h720v360H0z" fill="url(#shade)"/>
+</svg>
