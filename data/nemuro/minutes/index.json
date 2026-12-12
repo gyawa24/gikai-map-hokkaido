@@ -1,5 +1,70 @@
 [
   {
+    "council_id": 689,
+    "name": "令和 ８年 １０月開会議会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "689.json",
+    "schedule_count": 1,
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-01",
+    "sort_date": "2026-10-01",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 688,
+    "name": "令和 ８年  ８月緊急議会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "688.json",
+    "schedule_count": 1,
+    "start_date": "2026-08-26",
+    "end_date": "2026-08-26",
+    "sort_date": "2026-08-26",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 680,
+    "name": "令和 ８年  ７月緊急議会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "680.json",
+    "schedule_count": 1,
+    "start_date": "2026-07-10",
+    "end_date": "2026-07-10",
+    "sort_date": "2026-07-10",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 679,
+    "name": "令和 ８年  ６月定例月議会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "679.json",
+    "schedule_count": 3,
+    "start_date": "2026-06-16",
+    "end_date": "2026-06-19",
+    "sort_date": "2026-06-19",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 685,
+    "name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 委員会 > 特別委員会 > 一般会計予算審査特別委員会",
+    "file": "685.json",
+    "schedule_count": 1,
+    "start_date": "2026-06-19",
+    "end_date": "2026-06-19",
+    "sort_date": "2026-06-19",
+    "date_precision": "day"
+  },
+  {
     "council_id": 678,
     "name": "令和 ８年  ５月緊急議会",
     "year": "2026",
@@ -23,6 +88,32 @@
     "start_date": "2026-02-24",
     "end_date": "2026-03-24",
     "sort_date": "2026-03-24",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 683,
+    "name": "令和 ８年 ３月 一般会計予算審査特別委員会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 委員会 > 特別委員会 > 一般会計予算審査特別委員会",
+    "file": "683.json",
+    "schedule_count": 4,
+    "start_date": "2026-03-16",
+    "end_date": "2026-03-23",
+    "sort_date": "2026-03-23",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 684,
+    "name": "令和 ８年 ３月 各事業・特別会計予算審査特別委員会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 委員会 > 特別委員会 > 各事業・特別会計予算審査特別委員会",
+    "file": "684.json",
+    "schedule_count": 3,
+    "start_date": "2026-03-16",
+    "end_date": "2026-03-19",
+    "sort_date": "2026-03-19",
     "date_precision": "day"
   },
   {

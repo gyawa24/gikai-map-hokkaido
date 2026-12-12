@@ -1,5 +1,44 @@
 [
   {
+    "council_id": 386,
+    "name": "令和 ８年  ９月 定例会（第３回）",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "386.json",
+    "schedule_count": 6,
+    "start_date": "2026-09-03",
+    "end_date": "2026-09-28",
+    "sort_date": "2026-09-28",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 381,
+    "name": "令和 ８年  ６月 定例会（第２回）",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "381.json",
+    "schedule_count": 5,
+    "start_date": "2026-06-11",
+    "end_date": "2026-06-25",
+    "sort_date": "2026-06-25",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 380,
+    "name": "令和 ８年  ４月 臨時会（第２回）",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 臨時会",
+    "file": "380.json",
+    "schedule_count": 1,
+    "start_date": "2026-04-22",
+    "end_date": "2026-04-22",
+    "sort_date": "2026-04-22",
+    "date_precision": "day"
+  },
+  {
     "council_id": 377,
     "name": "令和 ８年  ３月 定例会（第１回）",
     "year": "2026",

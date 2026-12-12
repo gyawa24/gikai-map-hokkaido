@@ -1,0 +1,278 @@
+[
+  {
+    "id": "memuro-328-2-001",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "政策推進課長（有澤勝昭）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "議案第45号について御説明いたします。\n　歳出から御説明しますので、６ページをお開き願います。\n　４款２項１目塵芥処理費の事務事業、資源物集団回収支援事業の18節負担金補助及び交付金、細節91資源分別回収庫購入助成金12万円の追加は、町内会より資源分別回収庫１基分の申請があったことから、追加するものであります。\n　６款１項１目商業振興費の事務事業、元気な商店街づくり支援事業の18節負担金補助及び交付金、細節32商工業活性化事業補助金150万円の追加は、企業支援補助金の申請件数増加に伴い、追加するものであります。\n　13款１項１目予備費162万円の減額は、収支調整を図るものであります。\n　歳入の一般財源の補正はございませんので、２ページにお戻り願います。\n　第１表歳入歳出予算補正でありますが、２ページから３ページにかけまして、歳入歳出予算の総額は変わらず、156億3,755万8,000円となるものであります。\n　以上で説明を終わります。",
+    "text_length": 423,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        4
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-002",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "委員（西尾一則）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "西尾 一則",
+    "member_faction": "",
+    "text": "６ページの資源物回収支援事業のところでお伺いしたいと思います。\n　久々に資源物回収庫の購入ですが、うちの町内にも４か所置いてあります。すごく有効利用されている庫と、全然されていない庫が、場所があるような気がするんですが、例えば、業者の方に聞けば分かると思うんですけれども、なかなか作動していないというか鈍いというか、そういうところから移動して活用するということは考えられないのか、そこらについてお伺いしたいと思いますが。",
+    "text_length": 210,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        6
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-003",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "環境土木課長（齋藤和也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "ただ今の御質問ですけれども、町内会によっては、住んでいる方の場所も変わってきているですとか、そういったこともあって、御相談を受けていることもあります。ただ、そちらについては、町内会等の御意向というか、考え方で移動していただく形になりますので、いろんな御相談を受けながら、町内会の負担等によりまして、やっていただいているという事実はございます。\n　以上です。",
+    "text_length": 178,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        8
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-004",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "委員（西尾一則）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "西尾 一則",
+    "member_faction": "",
+    "text": "分かりました。\n　それで、最近、町内会も解散する町内会もあれば、回収庫が、反対に町内会の管理で、なおかつ上がった収益は町内会の収益になってきているとなれば、町内会が今後解散した場合には、この回収庫というのは、どういう管理になって、どのようになっていくのか考えておられるのか、お伺いしたいと思います。",
+    "text_length": 149,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-005",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "環境土木課長（齋藤和也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "現時点において、今解散されている町内会での資源回収庫は、設置していない町内会ばかりでございましたので、今後そういったことが生じた場合ついては、それぞれの町内会と相談をさせていただきながら、考えていきたいというふうに思っております。\n　以上です。",
+    "text_length": 122,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        12
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-006",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "委員（正村紀美子）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "正村 紀美子",
+    "member_faction": "",
+    "text": "商工費の元気なまちづくり支援事業でお伺いいたします。\n　今回、150万円の補正ということになっておりますけれども、これは何件分を見込んでいるのか伺いたいと思います。",
+    "text_length": 82,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        14
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-007",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "商工労政課長（西田昌樹）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　最近６月の補正で、一度200万円の補正をさせていただきました。この時点では、現計予算、それから補正で２件を想定していましたが、その後４件の追加申請というところがございまして、今回の補正に至りました。\n　以上です。",
+    "text_length": 117,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        16
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-008",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "委員（正村紀美子）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "正村 紀美子",
+    "member_faction": "",
+    "text": "当初予算の審査のときにも、今回の起業支援に関して、商工業の活性化事業補助金に関しては、予算を上回る申請があったときにはというようなことでありました。町としては、考え方をお聞きしたいんですけれども、申請があれば、今後も補正をしていくのか、あるいは、ある程度の財政との関係も含めて、上限というものもお考えになっているのか、この件についてお伺いします。",
+    "text_length": 173,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        18
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-009",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "商工労政課長（西田昌樹）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　現状でというところでいきますと、現状の中では、申請があれば、補正等柔軟な対応で補正等をして、事業者支援を行っていきたいなというふうに考えています。\n　事業者の皆様の新たな挑戦がまちなかににぎわいを生んで、新しい人の流れを創出するための大切な原動力かなというふうに現状では考えておりますので、補正等で対応していきたいなというふうに思います。\n　来年度以降等、今後につきましては、財政負担もございますので、協議をしていきたいなというふうには考えております。\n　以上です。",
+    "text_length": 244,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        20
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-010",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "委員（正村紀美子）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "正村 紀美子",
+    "member_faction": "",
+    "text": "町の考えとしては、できるだけというところで、柔軟に対応にしていくということでありますけれども、そういうことであれば、当初予算というものの考え方というところがどうなるのかというところがひとつ疑問であるなというふうに思っております。\n　そういう意味で、今回、補正として出てきていますけれども、やはりここは、きちんと町としての考え方というのを、どこまでやるのかというところを決めていくべきではないかと思いますけれども、今回の補正を経て、町として今後の在り方というところはどのように検討されるのか、伺います。",
+    "text_length": 250,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-011",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "政策推進課長（有澤勝昭）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "当初予算の組立てから御質問がございましたので、私のほうからお話しさせていただきます。\n　本件につきましては、もともと交付金を活用して３年間ということで実施してまいりました。その後、やはり、今の商店街の活性化という意味では、数年間継続すべきという昨年度の実行計画の判断の中で、継続を決定してございます。ただ、当初予算の段階では、じゃ、何件というところ、なかなか読むことができないということもあり、あと当然、財源調整という考え方もございましたので、過去の事例も踏まえながら、最低限の予算計上をさせていただいております。\n　ただ、予算の審査のときにも、積極的に推し進めるのであれば、当初予算から当然計上すべきという御意見をいただいております。その辺につきましては、今年度の状況を見ながら、次年度の予算編成に際しては、考えてまいりたいと思います。\n　以上です。",
+    "text_length": 376,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        24
+      ]
+    }
+  },
+  {
+    "id": "memuro-328-2-012",
+    "municipality": "memuro",
+    "council_id": 328,
+    "council_name": "令和 ８年 第４回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "07月22日－04号",
+    "date": "2026-07-22",
+    "speaker": "商工労政課長（西田昌樹）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "議案第46号について御説明いたします。\n　まず、歳出について御説明いたしますので、７ページにお進みください。\n　１款１項１目東工業団地事業費の事務事業、芽室東工業団地造成事業の12節委託料の細節21西19号周辺地区不動産鑑定評価委託料155万3,000円及び細節22西19号周辺地区建物調査委託料870万1,000円の追加は、東工業団地西19号周辺地区開発に伴う基礎調査等に要する費用について計上をしております。\n　資料で説明しますので、８ページを御覧ください。\n　場所は、町道西19号と日甜通りに挟まれた国道38号線北側の地域で、面積は約９万2,000平方メートル、現況は畑、宅地、原野等となっております。\n　次に、歳入について御説明いたします。\n　６ページにお戻りください。\n　３款１項１目工業団地事業基金繰入金の１節、細節１工業団地事業基金繰入金1,025万4,000円の追加は、ただ今御説明しました基礎調査等の財源として追加するもので、この結果、基金残高は７億511万3,000円となるものであります。\n　２ページにお戻りください。\n　第１表歳入歳出予算補正の合計欄に記載のとおり、歳入及び３ページの歳出ともに1,025万4,000円を追加し、補正後の予算額を4,624万9,000円にしようとするものであります。\n　以上で説明を終わります。",
+    "text_length": 575,
+    "source": {
+      "minutes_file": "data/memuro/minutes/328.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        27
+      ]
+    }
+  }
+]
