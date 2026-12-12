@@ -1,0 +1,123 @@
+name: 議事録の照合と本番公開
+
+on:
+  schedule:
+    - cron: '17 19 * * *' # 04:17 JST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: auto は検証済み新着を公開、check は照合のみ、rebuild は新着なしでも再構築
+        type: choice
+        options: [auto, check, rebuild]
+        default: auto
+        required: true
+
+permissions: {}
+concurrency:
+  group: minutes-production
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'gyawa24/gikai-map-hokkaido' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    environment: minutes-production
+    permissions:
+      contents: write
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+      GIKAI_SEARCH_MODE: client
+      NODE_OPTIONS: --max-old-space-size=8192
+      PYTHONDONTWRITEBYTECODE: '1'
+      MODE: ${{ inputs.mode || 'auto' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: 収集・検証処理のテスト
+        run: |
+          python -m pip install --disable-pip-version-check requests==2.33.1
+          python -B -m unittest discover -s scripts/daily-minutes -p 'test_*.py'
+          node --test scripts/daily-minutes/*.test.mjs scripts/tests/dnp-question-blocks.test.mjs
+          node site/scripts/build-city-capabilities.mjs
+          git diff --exit-code --stat
+      - name: 本番への読み取りと配信中の版を確認
+        id: auth
+        if: env.MODE != 'check'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/daily-minutes/production.mjs
+      - name: 公式一覧・新着の二重取得と照合
+        id: fetch
+        run: |
+          python -B scripts/daily-minutes/fetch.py --output "$RUNNER_TEMP/minutes"
+          node scripts/daily-minutes/ingest.mjs --input "$RUNNER_TEMP/minutes"
+      - name: 件数と保留した議会の記録
+        if: always() && steps.fetch.outcome != 'skipped'
+        id: plan
+        run: |
+          file="$RUNNER_TEMP/minutes/changes.json"
+          test -f "$file"
+          jq -r '"## 公式会議録の照合\n\n照合成功 \(.checked)/\(.total) 議会、新着 \(.added | length) 会議、保留 \(.skipped | length) 議会\n",
+            (.added[] | "- \(.slug) 会議 \(.id)（\(.records)記録）"),
+            (.skipped[] | "- 保留 \(.slug)")' "$file" >> "$GITHUB_STEP_SUMMARY"
+          if jq -e '.skipped | length > 0' "$file" >/dev/null; then
+            echo "::warning::一部の議会が保留です。公式取得のログを確認してください。"
+          fi
+          echo "count=$(jq '.added | length' "$file")" >> "$GITHUB_OUTPUT"
+          if [[ "$MODE" != check && ( "$MODE" = rebuild || $(jq '.added | length' "$file") -gt 0 ) ]]; then
+            echo "publish=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 会議録・発言・議員別活動の照合と更新範囲の検査
+        if: steps.plan.outputs.count != '0'
+        run: node scripts/daily-minutes/prepare.mjs --input "$RUNNER_TEMP/minutes"
+      - name: 本番接続に問題があれば切り替えを禁止
+        if: env.MODE != 'check' && steps.auth.outcome != 'success'
+        run: exit 1
+      - name: 検証済みの会議録を候補ブランチに保存
+        if: steps.plan.outputs.publish == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          gh auth setup-git --hostname github.com
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          if ! git diff --cached --quiet; then
+            git commit -m '公式サイトで二重照合した会議録、発言と議員活動を追加'
+            branch="automation/minutes-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            git push origin "HEAD:refs/heads/$branch"
+            echo "CANDIDATE_BRANCH=$branch" >> "$GITHUB_ENV"
+          fi
+          echo "GIKAI_REPO_BRANCH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: 検索・全会議録・ローカル版の検証と公開予行
+        if: steps.plan.outputs.publish == 'yes'
+        run: |
+          npm ci --prefix site --no-fund --no-audit
+          node site/scripts/build-city-capabilities.mjs
+          node site/scripts/build-record-catalog.mjs
+          node --test scripts/tests/search-{query-limits,excerpts,excerpts-ui,transfer-budget,bigram-candidates}.test.mjs site/scripts/{records,minutes-reader}.test.mjs
+          npm --prefix site run cf:preflight
+          git diff --exit-code --stat
+      - name: 固定プレビューの検査と本番の切り替え
+        if: steps.plan.outputs.publish == 'yes'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/daily-minutes/release.sh

@@ -55,19 +55,17 @@
     "note": "公式会議録580の質問記録を、議員名とポータルアプリの組み合わせで特定できるか。"
   },
   {
-    "id": "chitose-ogawa-gender-equality-preliminary",
+    "id": "chitose-ogawa-gender-equality",
     "city": "chitose",
     "cityName": "千歳市",
     "query": "小川陽平 男女共同参画",
     "operator": "and",
     "expected": {
       "source": "member_activity",
-      "council_id": 0,
       "member_name": "小川陽平",
-      "source_status": "preliminary",
-      "textIncludes": ["男女共同参画", "動画会議録速報"]
+      "textIncludes": ["男女共同参画", "若年女性"]
     },
-    "note": "公式会議録公開前の質問記録を、速報の出典状態を保ったまま検索できるか。"
+    "note": "速報から公式会議録に切り替わっても、議員名と男女共同参画から若年女性に関する質問を検索できるか。"
   },
   {
     "id": "chitose-ogawa-snow-removal",

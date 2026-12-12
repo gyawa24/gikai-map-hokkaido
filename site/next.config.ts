@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
+const rawRevision = process.env.GIKAI_REPO_BRANCH;
+
 const nextConfig: NextConfig = {
+  // 自動公開時だけ、ブラウザと Worker の両方で GitHub Raw の参照先をビルド時の版に固定する。
+  env: rawRevision && /^[0-9a-f]{40}$/i.test(rawRevision)
+    ? { GIKAI_REPO_BRANCH: rawRevision }
+    : {},
   poweredByHeader: false,
   allowedDevOrigins: ["127.0.0.1"],
   staticPageGenerationTimeout: 300,

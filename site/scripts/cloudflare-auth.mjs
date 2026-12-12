@@ -26,6 +26,12 @@ function wranglerCommand() {
 }
 
 export function checkCloudflareAuth() {
+  // GitHub ではアカウント全体を列挙せず、対象の Worker の配信状況で認証を確認する。
+  if (process.env.GITHUB_ACTIONS === "true" && process.env.CLOUDFLARE_API_TOKEN) {
+    const probe = path.resolve(siteRoot, "../scripts/daily-minutes/production.mjs");
+    const result = spawnSync(process.execPath, [probe], { cwd: siteRoot, encoding: "utf8" });
+    return { ok: result.status === 0, status: result.status, method: "api_token", output: "" };
+  }
   const { command, args } = wranglerCommand();
   const result = spawnSync(command, args, {
     cwd: siteRoot,

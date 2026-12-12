@@ -5,6 +5,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { reconcileMemberVideos } from "../../site/scripts/build-member-activity.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SCRIPT_DIR, "../..");
@@ -31,6 +32,96 @@ function question(minuteId, title, text) {
 function chair(minuteId, text) {
   return { minute_id: minuteId, minute_type: "○議長", title: "議長（議長太郎）", text: `○議長（議長太郎）　${text}` };
 }
+
+test("only an unambiguous general question replaces a member's preliminary video", () => {
+  const date = "2026-06-10";
+  const official = { source_status: "official", question_kind: "general_question", date, dates: [date] };
+  const video = {
+    date, session: "一般質問", source_status: "preliminary", source_type: "video_transcript",
+    question_kind: "general_question", evidence_segment_ids: ["session:day:1"],
+  };
+  for (const records of [
+    [video],
+    [official, { ...video, date: "2026-06-11" }],
+    [official, { ...video, session: "代表質問" }],
+    [official, { ...video, date: undefined }],
+    [{ ...official, dates: [date, "2026-06-11"] }, video],
+    [official, { ...official }, video],
+    [official, video, { ...video, evidence_segment_ids: ["session:day:2"] }],
+    [{ ...official, question_kind: "committee_question" }, video],
+  ]) assert.deepEqual(reconcileMemberVideos(records), records);
+});
+
+test("official minutes replace the video once and keep the committee question separate", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "activity-video-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const build = "site/scripts/build-member-activity.mjs";
+  const verify = "scripts/verify-member-activity.mjs";
+  for (const script of [build, verify]) {
+    fs.mkdirSync(path.join(root, path.dirname(script)), { recursive: true });
+    fs.copyFileSync(path.join(REPO_ROOT, script), path.join(root, script));
+  }
+  const data = path.join(root, "data", CITY);
+  const member = "山田太郎";
+  const date = "2026-06-10";
+  const session = {
+    id: "day", date, title: "定例会 一般質問", source_url: "https://example.org/video",
+    segments: [{ index: 1, label: member, start_time: "00:01:00", end_time: "00:04:00", topics: ["速報限定"] }],
+  };
+  writeJson(path.join(data, "members.json"), [{ seat_number: 1, name: member }]);
+  writeJson(path.join(data, "sessions/index.json"), [{ id: session.id }]);
+  writeJson(path.join(data, "sessions/day.json"), session);
+  const committee = { council_id: 1, year: "2026", name: "予算特別委員会" };
+  writeJson(path.join(data, "minutes/index.json"), [committee]);
+  writeJson(path.join(data, "minutes/1.json"), { ...committee, schedules: [] });
+  writeJson(path.join(data, "segments/_index.json"), [{ council_id: 1 }]);
+  writeJson(path.join(data, "segments/1.json"), [{
+    id: "committee-1", date, member_name: member, speaker_role: "質問", text: "市政についてお伺いします。",
+    source: { schedule_id: 1, minute_ids: [1, 1, 2] },
+  }]);
+  const generate = () => {
+    runNode(root, build, "--city", CITY);
+    runNode(root, verify, "--city", CITY);
+    return JSON.parse(fs.readFileSync(path.join(data, "members_activity.json"), "utf8"));
+  };
+  const before = generate()[member];
+  assert.equal(before.preliminary_session_count, 1);
+  assert.deepEqual(before.sessions.find((s) => s.council_id === 1).evidence_minute_ids, [1, 2]);
+  const preliminary = before.sessions.find((s) => s.source_status === "preliminary");
+  const meeting = { council_id: 2, year: "2026", name: "令和８年第２回定例会" };
+  writeJson(path.join(data, "minutes/index.json"), [committee, meeting]);
+  writeJson(path.join(data, "minutes/2.json"), {
+    ...meeting, schedules: [{ schedule_id: 1, name: "06月10日－01号", minutes: [
+      { minute_id: 1, minute_type: "△議題", title: "一般質問", text: "△一般質問" },
+      chair(2, "日程第1、一般質問を行います。以上、山田議員。"),
+      question(3, "1番（山田太郎議員）", "市政運営の考えを伺います。"),
+      chair(4, "これをもちまして、山田議員の一般質問は終了いたしました。"),
+    ] }],
+  });
+  const after = generate();
+  assert.equal(after[member].session_count, 2);
+  assert.equal(after[member].general_question_count, 1);
+  assert.equal(after[member].preliminary_session_count, 0);
+  assert.ok(!after[member].all_topics.includes("速報限定"));
+  const official = after[member].sessions.find((s) => s.council_id === 2);
+  assert.equal(official.related_video.href, preliminary.href);
+  assert.equal(official.related_video.evidence_segment_id, "session:day:1");
+  assert.deepEqual(official.evidence_minute_ids, [3]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(data, "sessions/day.json"), "utf8")), session);
+  const reject = (pattern) => {
+    for (const dir of [data, path.join(root, "site", "data", CITY)]) {
+      writeJson(path.join(dir, "members_activity.json"), after);
+    }
+    const result = spawnSync(process.execPath, [verify, "--city", CITY], { cwd: root, encoding: "utf8" });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, pattern);
+  };
+  after[member].sessions.push(preliminary);
+  reject(/duplicate or unverified video activity/u);
+  after[member].sessions.pop();
+  delete official.related_video;
+  reject(/missing or incorrect video reference/u);
+});
 
 test("DNP question blocks keep boundaries and never merge former members by surname prefix", () => {
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "dnp-question-block-test-"));

@@ -32,6 +32,43 @@ function uniqueTopics(items) {
   return Array.from(new Set(items.map((item) => String(item ?? "").trim()).filter(Boolean)));
 }
 
+function uniqueNumbers(values) {
+  return [...new Set(values.map(Number).filter(Number.isFinite))];
+}
+
+// 議員ごとに集計前に実行する。速報の要約やトピックを公式の根拠に混ぜない。
+export function reconcileMemberVideos(sessions) {
+  const byDate = new Map();
+  for (const record of sessions) {
+    if (record.question_kind !== "general_question" || !/^\d{4}-\d{2}-\d{2}$/u.test(record.date)) continue;
+    const group = byDate.get(record.date) ?? { official: [], videos: [] };
+    if (record.source_status === "official") group.official.push(record);
+    if (record.source_status === "preliminary") group.videos.push(record);
+    byDate.set(record.date, group);
+  }
+
+  const replaced = new Map();
+  for (const { official, videos } of byDate.values()) {
+    if (official.length !== 1 || videos.length !== 1) continue;
+    const [record] = official;
+    const [video] = videos;
+    if (record.dates?.length !== 1 || record.dates[0] !== record.date) continue;
+    if (video.source_type !== "video_transcript" || !/一般質問/u.test(video.session)) continue;
+    replaced.set(video, null);
+    replaced.set(record, {
+      ...record,
+      related_video: {
+        href: video.href,
+        source_url: video.source_url,
+        start_time: video.start_time,
+        end_time: video.end_time,
+        evidence_segment_id: video.evidence_segment_ids[0],
+      },
+    });
+  }
+  return sessions.map((record) => replaced.has(record) ? replaced.get(record) : record).filter(Boolean);
+}
+
 function yearFromMeetingName(name) {
   const normalized = String(name ?? "").replace(/[０-９]/g, (char) =>
     String.fromCharCode(char.charCodeAt(0) - 0xfee0)
@@ -236,10 +273,6 @@ function speakerMatchesCanonical(rawSpeaker, canonicalName) {
       || (normalized.length >= 2 && canonicalName.startsWith(normalized))
       || normalized.startsWith(canonicalName))
   );
-}
-
-function uniqueNumbers(values) {
-  return [...new Set(values.map(Number).filter(Number.isFinite))];
 }
 
 function buildPersonalQuestionMarkers(minutes) {
@@ -1645,7 +1678,7 @@ function toOutputSession(session) {
 const result = {};
 for (const name of memberNames) {
   const a = activity[name];
-  const rawSessions = [...a.sessions.values()]
+  const rawSessions = reconcileMemberVideos([...a.sessions.values()])
     .sort((left, right) => {
       const leftDate = left.date || `${left.year || "0000"}-00-00`;
       const rightDate = right.date || `${right.year || "0000"}-00-00`;

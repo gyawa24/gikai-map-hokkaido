@@ -1069,7 +1069,8 @@ function expectedSegments(block) {
 function addExpectedBlock(block) {
   const recordId = `${city}:official:${block.councilId}:${block.kind}:${block.blockId}:${block.memberName}`;
   const segments = expectedSegments(block);
-  expectedById.set(recordId, { ...block, recordId, evidenceSegmentIds: segments.map((segment) => segment.id) });
+  const dates = [...new Set(segments.map((segment) => segment.date).filter(Boolean))].sort();
+  expectedById.set(recordId, { ...block, recordId, dates, evidenceSegmentIds: segments.map((segment) => segment.id) });
 }
 
 for (const meeting of meetings) {
@@ -1137,9 +1138,12 @@ if (expectedById.size > 0 && actualOfficialIds.size === 0) {
 }
 for (const [recordId, expected] of expectedById) {
   const actual = actualById.get(recordId);
-  if (!actual) {
+  if (actual?.source_status !== "official") {
     errors.push(`expected activity record is missing: ${recordId}`);
     continue;
+  }
+  if (expected.dates?.length && (expected.dates[0] !== actual.date || !sameValues(actual.dates ?? [], expected.dates))) {
+    errors.push(`${recordId}: dates do not match raw question turns`);
   }
   if (!sameValues(actual.evidence_minute_ids ?? [], expected.minuteIds)) {
     errors.push(`${recordId}: evidence_minute_ids do not match raw question turns`);
@@ -1155,46 +1159,104 @@ for (const recordId of actualOfficialIds) {
 }
 
 const sessionsIndex = readJson(path.join(dataDir, "sessions", "index.json"), []);
+const videos = new Map();
 for (const indexEntry of Array.isArray(sessionsIndex) ? sessionsIndex : []) {
   const session = readJson(path.join(dataDir, "sessions", `${indexEntry.id}.json`), null);
-  if (!session) continue;
+  if (!session || session.id !== indexEntry.id) {
+    errors.push(`missing or mismatched video session: ${indexEntry.id}`);
+    continue;
+  }
   for (const segment of session.segments ?? []) {
     const memberName = resolveMember(segment.detail?.speaker ?? segment.label);
     if (!memberName) continue;
     const evidenceId = `session:${session.id}:${segment.index}`;
-    const found = [...actualById.values()].some((record) =>
-      record.memberName === memberName && (record.evidence_segment_ids ?? []).includes(evidenceId)
-    );
-    if (!found) errors.push(`${memberName}: video segment ${evidenceId} is missing from activity`);
+    if (videos.has(evidenceId)) errors.push(`duplicate video segment: ${evidenceId}`);
+    videos.set(evidenceId, { session, segment, memberName });
+  }
+}
+
+// 元動画ごとに、速報か公式記録からの参照の一方だけが存在することを確認する。
+const official = [...actualById.values()].filter((record) => record.source_status === "official");
+const expectedVideoRecords = new Map();
+for (const [evidenceId, { session, segment, memberName }] of videos) {
+  const sameDay = [...videos.values()].filter((item) =>
+    item.memberName === memberName && item.session.date === session.date
+  );
+  const matches = official.filter((record) => record.memberName === memberName
+    && record.question_kind === "general_question" && record.date === session.date);
+  const linked = /^\d{4}-\d{2}-\d{2}$/u.test(session.date) && /一般質問/u.test(session.title)
+    && sameDay.length === 1 && matches.length === 1
+    && matches[0].dates?.length === 1 && matches[0].dates[0] === session.date;
+  const recordId = linked ? matches[0].record_id : `${city}:video:${session.id}:${segment.index}:${memberName}`;
+  expectedVideoRecords.set(recordId, evidenceId);
+  const record = actualById.get(recordId);
+  const video = linked ? record?.related_video : record;
+  if (!video || record.memberName !== memberName || record.date !== session.date
+    || video.href !== `/${city}/sessions/${session.id}#seg-${segment.index}`
+    || video.source_url !== (session.source_url ?? session.transcript_source_url)
+    || video.start_time !== segment.start_time || video.end_time !== segment.end_time
+    || (linked ? video.evidence_segment_id !== evidenceId
+      : record.source_status !== "preliminary" || !sameValues(record.evidence_segment_ids ?? [], [evidenceId]))) {
+    errors.push(`${recordId}: missing or incorrect video reference for ${evidenceId}`);
+  }
+}
+for (const record of actualById.values()) {
+  if (record.source_status !== "official" || record.related_video) {
+    if (!expectedVideoRecords.has(record.record_id) || (record.source_status === "preliminary" && record.related_video)) {
+      errors.push(`${record.record_id}: duplicate or unverified video activity`);
+    }
   }
 }
 
 if (city === "chitose") {
-  const official = [...actualById.values()].filter((record) => record.source_status === "official");
-  const preliminary = [...actualById.values()].filter((record) => record.source_status === "preliminary");
+  // 固定の回帰検証は既存の59会議と動画13件が対象。追加分は上の原文照合で検証する。
+  const baselineCouncils = new Set([
+    489, 490, 491, 495, 497, 498, 499, 500, 501, 502, 504, 506, 507, 508, 509,
+    513, 515, 516, 518, 519, 520, 522, 523, 525, 526, 527, 530, 531, 532, 533,
+    538, 539, 540, 542, 543, 545, 546, 547, 548, 549, 554, 555, 556, 557, 560,
+    561, 562, 563, 567, 568, 570, 571, 572, 573, 575, 576, 578, 580, 581,
+  ]);
+  for (const id of baselineCouncils) {
+    if (!meetingByCouncil.has(id)) errors.push(`chitose baseline meeting missing: ${id}`);
+  }
+  const baseline = official.filter((record) => baselineCouncils.has(Number(record.council_id)));
+  const baselineVideos = [
+    ["r8-teireikai2-ogawa-question-20260608", ["古川昌俊", "佐々木昭", "小川陽平", "吉谷徹"]],
+    ["r8-teireikai2-day3-general-questions-20260611", ["今井ひろみ", "北山敬太", "相沢晶子"]],
+    ["r8-teireikai2-day4-general-questions-20260612", ["大山益巳", "北原偉男", "山崎昌則"]],
+    ["r8-teireikai2-day5-general-questions-20260615", ["平川美由紀", "宮原伸哉", "丸岡伸幸"]],
+  ];
+  for (const [id, names] of baselineVideos) {
+    for (const [index, name] of names.entries()) {
+      const video = videos.get(`session:${id}:${index + 1}`);
+      if (video?.memberName !== name || video.session.date?.replaceAll("-", "") !== id.slice(-8)) {
+        errors.push(`chitose baseline video missing or changed: ${id}/${name}`);
+      }
+    }
+  }
   const expectedKinds = {
     general_question: 192,
     representative_question: 17,
     committee_question: 135,
     plenary_question: 16,
   };
-  if (sessionCount !== 373 || official.length !== 360 || preliminary.length !== 13) {
-    errors.push(`chitose regression count: expected 373 = 360 official + 13 preliminary, got ${sessionCount} = ${official.length} + ${preliminary.length}`);
+  if (baseline.length !== 360) {
+    errors.push(`chitose baseline: expected 360 official records, got ${baseline.length}`);
   }
   for (const [kind, expected] of Object.entries(expectedKinds)) {
-    const actual = official.filter((record) => record.question_kind === kind).length;
+    const actual = baseline.filter((record) => record.question_kind === kind).length;
     if (actual !== expected) errors.push(`chitose ${kind}: expected ${expected}, got ${actual}`);
   }
 
   const expectedMemberCounts = new Map(Object.entries({
-    松倉美加: 15, 今井ひろみ: 5, 小川陽平: 5, 佐々木昭: 7, 相沢晶子: 28,
-    北山敬太: 28, 吉谷徹: 43, 渡部謙太郎: 19, 北原偉男: 19, 岩満順郎: 23,
-    大山益巳: 13, 今野正恵: 18, 平川美由紀: 19, 宮原伸哉: 17, 仲山正人: 18,
-    山口康弘: 13, 山崎昌則: 11, 佐々木雅宏: 7, 古川昌俊: 8, 落野章一: 26,
-    丸岡伸幸: 21, 坂野智: 5, 梅尾要一: 5,
+    松倉美加: 15, 今井ひろみ: 4, 小川陽平: 4, 佐々木昭: 6, 相沢晶子: 27,
+    北山敬太: 27, 吉谷徹: 42, 渡部謙太郎: 19, 北原偉男: 18, 岩満順郎: 23,
+    大山益巳: 12, 今野正恵: 18, 平川美由紀: 18, 宮原伸哉: 16, 仲山正人: 18,
+    山口康弘: 13, 山崎昌則: 10, 佐々木雅宏: 7, 古川昌俊: 7, 落野章一: 26,
+    丸岡伸幸: 20, 坂野智: 5, 梅尾要一: 5,
   }));
   for (const [memberName, expected] of expectedMemberCounts) {
-    const actual = activity[memberName]?.sessions?.length ?? 0;
+    const actual = baseline.filter((record) => record.memberName === memberName).length;
     if (actual !== expected) errors.push(`${memberName}: expected ${expected} records, got ${actual}`);
   }
 

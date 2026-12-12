@@ -4,6 +4,15 @@ const RETRYABLE_STATUSES = new Set([500, 502, 503, 504]);
 const REQUEST_ATTEMPTS = Number(process.env.CLOUDFLARE_SMOKE_ATTEMPTS ?? "5");
 const REQUEST_TIMEOUT_MS = Number(process.env.CLOUDFLARE_SMOKE_TIMEOUT_MS ?? "20000");
 
+// 自動公開では、HTML・ブラウザ用の本文 URL・旧 URL の転送先まで同じコミットを参照する。
+function expectedRawUrl(sitePath) {
+  const revision = process.env.GIKAI_REPO_BRANCH;
+  if (!revision || !/^[0-9a-f]{40}$/i.test(revision)) return "raw.githubusercontent.com";
+  const owner = process.env.GIKAI_REPO_OWNER ?? "gyawa24";
+  const repo = process.env.GIKAI_REPO_NAME ?? "gikai-map-hokkaido";
+  return `https://raw.githubusercontent.com/${owner}/${repo}/${revision}/site/${sitePath}`;
+}
+
 function normalizeHost(host) {
   return (host ?? "").split(":")[0]?.trim().toLowerCase() ?? "";
 }
@@ -75,13 +84,13 @@ const smokeCases = [
     label: "city page with remote member photos",
     path: "/hakodate",
     status: 200,
-    bodyIncludes: ["raw.githubusercontent.com", "https://chihougikai.com/hakodate"],
+    bodyIncludes: [expectedRawUrl("public/members/hakodate/"), "https://chihougikai.com/hakodate"],
   },
   {
     label: "member detail with remote photo",
     path: "/hakodate/members/1",
     status: 200,
-    bodyIncludes: "raw.githubusercontent.com",
+    bodyIncludes: expectedRawUrl("public/members/hakodate/"),
   },
   {
     label: "dynamic member detail with published roster",
@@ -131,7 +140,7 @@ const smokeCases = [
     label: "budget page with remote images",
     path: "/chitose/budgets/2026",
     status: 200,
-    bodyIncludes: "raw.githubusercontent.com",
+    bodyIncludes: expectedRawUrl("public/budgets/chitose/2026/"),
   },
   {
     label: "dynamic minutes list",
@@ -168,7 +177,11 @@ const smokeCases = [
     headersInclude: {
       "content-security-policy": "connect-src 'self' https://raw.githubusercontent.com",
     },
-    bodyIncludes: ["旭川", "raw.githubusercontent.com", "議事録本文を読み込んでいます"],
+    bodyIncludes: [
+      "旭川",
+      expectedRawUrl("data/asahikawa/minutes/312.json"),
+      "議事録本文を読み込んでいます",
+    ],
   },
   {
     label: "search API",
@@ -269,13 +282,13 @@ const smokeCases = [
     label: "legacy member photo redirect",
     path: "/members/hakodate/seat_1.jpg",
     status: 308,
-    redirectLocationIncludes: "raw.githubusercontent.com",
+    redirectLocationIncludes: expectedRawUrl("public/members/hakodate/seat_1.jpg"),
   },
   {
     label: "legacy budget image redirect",
     path: "/budgets/chitose/2026/pages/page-001.webp",
     status: 308,
-    redirectLocationIncludes: "raw.githubusercontent.com",
+    redirectLocationIncludes: expectedRawUrl("public/budgets/chitose/2026/pages/page-001.webp"),
   },
   {
     label: "DNP migration preview is not exposed",

@@ -6,10 +6,42 @@ import {
   MAX_SEARCH_ASSET_REQUESTS_PER_QUERY,
   MAX_SEARCH_QUERY_INPUT_LENGTH,
   runtimeAgendaResultId,
+  splitKanjiSuggestion,
+  suggestCityScope,
+  submittedSearch,
   validateSearchAssetRequestPlan,
   validateSearchPostingPlan,
   validateSearchQueryLimits,
 } from "../../site/src/lib/searchQueryLimits.mjs";
+
+const cities = [
+  { slug: "chitose", name: "千歳市", council: "千歳市議会" },
+  { slug: "eniwa", name: "恵庭市", council: "恵庭市議会" },
+];
+
+test("自治体名と検索語は順序・全角空白・議会名・略称によらず一意な議会だけ候補にする", () => {
+  for (const input of ["千歳市　分科調整", "分科調整 千歳市議会", "千歳 分科調整"]) {
+    const scope = suggestCityScope(input, cities);
+    assert.deepEqual(scope, { city: cities[0], q: "分科調整" });
+    assert.deepEqual(splitKanjiSuggestion(scope.q), ["分科", "調整"]);
+  }
+  assert.deepEqual(suggestCityScope("恵庭市 除雪 防災", cities), { city: cities[1], q: "除雪 防災" });
+  assert.deepEqual(suggestCityScope("恵庭市議会", cities), { city: cities[1], q: "" });
+  assert.equal(suggestCityScope("千歳市 恵庭市", cities), null);
+  assert.equal(suggestCityScope("新千歳空港", cities), null);
+  assert.equal(suggestCityScope("千歳 除雪", [...cities, { name: "千歳町", council: "千歳町議会" }]), null);
+});
+
+test("4字の漢字1語だけを任意の再検索用に分け、元の検索・引用URLを保持する", () => {
+  for (const word of ["", "文化", "分科会", "分科 調整", "多文化共生", "高齢者の", "防災防災"]) {
+    assert.equal(splitKanjiSuggestion(word), null);
+  }
+  assert.deepEqual(splitKanjiSuggestion("子育支援"), ["子育", "支援"]);
+  assert.deepEqual(splitKanjiSuggestion("𠮷田議員"), ["𠮷田", "議員"]);
+  const q = "千歳市 分科調整";
+  const href = appendSearchQueryToHref("/chitose/minutes/522#minute-4-14", q, { op: "or", scheduleId: 6 });
+  assert.equal(href, `/chitose/minutes/522?q=${encodeURIComponent(q)}&op=or#minute-4-14`);
+});
 
 test("通常の全文検索語は共通query上限内に収まる", () => {
   assert.equal(MAX_SEARCH_ASSET_REQUESTS_PER_QUERY, 96);
@@ -88,4 +120,14 @@ test("runtime client/APIも同一schedule内agenda_indexで結果IDを分離す�
     runtimeAgendaResultId({ ...base, agenda_index: 0 }),
     runtimeAgendaResultId({ ...base, agenda_index: 1 })
   );
+});
+
+test("先頭の議会名を絞り込みに使い、地名の省略・複数市・OR・明示条件は保つ", () => {
+  const q = "千歳市 多文化共生";
+  assert.deepEqual(submittedSearch(q, cities), {city:cities[0].slug,cityName:"千歳市",q:"多文化共生"});
+  for (const value of ["千歳 多文化共生", "多文化共生 千歳市", "千歳市 千歳市 防災", "千歳市"]) {
+    assert.deepEqual(submittedSearch(value, cities), {q:value});
+  }
+  assert.deepEqual(submittedSearch(q, cities, "other"), {q});
+  assert.deepEqual(submittedSearch(q, cities, "all", "or"), {q});
 });
