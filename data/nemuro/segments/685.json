@@ -1,0 +1,2141 @@
+[
+  {
+    "id": "nemuro-685-1-001",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "副委員長（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "（挨拶）　～　（拍手）",
+    "text_length": 11,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-002",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "おはようございます。\nまず、民生費のほうで、補正予算額２１８万７，０００円、地域こどもの生活支援強化事業ということで質問させていただきます。\nまず、先に確認なのですけれども、この事業について、国の地域こども生活支援強化事業の実施要項を見ましたら、事業内容はたくさん並んでいるのですけれども、ちょっとそこの確認ですけれども、第３の事業の内容のところで、たくさんあるのですけれども、今回、根室市で行う事業、（１）のイの長期休暇期間集中実施型で、①の居場所モデルになるのかなと。それから、ウの体験交流学習支援型というのですか、これに当てはまるのかどうか、そこだけ先に確認させてください。",
+    "text_length": 290,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        14
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-003",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "こども家庭庁の地域こどもの生活支援強化事業実施要項によりまして、委員おっしゃるとおり、イの長期休暇期間集中実施型と体験交流学習支援提供型の併用で本事業を実施するものでございます。\n以上です。",
+    "text_length": 95,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        16
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-004",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "わかりました。ありがとうございます。\n最近、これ、要綱が出てきたと思うのですけれども、この中で、夏季休業中の酷暑対策と、それから食支援の観点からだと思うのですけれども、今回、この本事業を位置づけていると理解はしているのですけれども、今回のこの内容、この取り組みを決定するまでの過程といいますか、経緯といいますか、そこら辺をちょっと教えていただけますか。",
+    "text_length": 176,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        18
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-005",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "本事業を実施するに当たってのこれまでの経過ということでございまして、本年５月１５日、こども家庭庁より事務連絡が発出されました。その内容というのが、物価高騰背景に生活困窮が深刻化する中、夏季休業中は子どもの健康や生活環境の悪化など、課題が顕在化しやすい状況にある中、４月２７日付で、超党派の子どもの貧困対策推進議員連盟より、夏休みこどもの緊急セーフティーネット構築プランが取りまとめられ、これを受けまして、長期休業期間中の子どもを切れ目なく支える取り組みを地域の実情に応じて検討・推進するよう、こども家庭庁より自治体に対して依頼があったものでございます。\n更に、その５月２６日の説明会で、黄川田こども政策担当大臣より、期間も短い中で可能な限り対応をお願いするというメッセージが示され、各省庁から制度説明が行われたものでございます。\n当市といたしましては、こうした状況を踏まえまして、教育委員会と健康福祉部が協議しまして、教育委員会が居場所の確保と家庭教育のプログラム、健康福祉部が食の支援を担うという状況で、事業を進めるものでございます。\n以上です。",
+    "text_length": 474,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        20
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-006",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "５月１５日に連絡が来たというか、たった１カ月前ですよね。それで、この事業をやると、なかなか大変だなというふうに思って、今、聞いていました。\nそれで、この子どもの対象についてなのですけれども、独り親家庭だとか、低所得者の子育て世代の子どもたちをはじめとする、多様かつ複合的な困難に直面している子どもたちを、原則として対象とするというふうに書かれているのですけれども、なお、この子どもたちの範囲については、事業の目的に鑑みまして、「地域の実情に応じて、都道府県等において定めて差し支えない」というような文言になっているのですよね。この場合、今回、この根室市では、どのようにこれを捉えているのかなと思いまして、そこら辺ちょっとお聞きしてよろしいですか。",
+    "text_length": 323,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-007",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "まず、子どもの範囲ということでございますけれども、本事業における対象は、特定の子どもに限定するのではなく、小学生から高校生までの子どもたちが自由かつ気軽に利用できるものとして、範囲を対象としております。\n委員おっしゃるとおり、こども家庭庁の対象としましては、「多様かつ複合的な困難を抱える子どもなど」としておりますが、一方で、説明会におきましては、支援対象家庭等にアプローチする際には、偏見を生まない方法や自然に参加できる居場所として受け止めてもらう工夫が必要とされております。プッシュ型の情報発信やオープン型で実施することが求められているとの説明もございましたので、本事業としましては、対象を限定することなく、小学生から高校生までのすべての子どもたちが利用できるものとしたものでございます。\n以上です。",
+    "text_length": 352,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        24
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-008",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "ありがとうございます。なかなか貧困層だとかに絞ってしまうと、逆に、来づらいということもあると思うのですよね。それなので、小学生から高校生まで、特に設けないというか、全体を網羅するということで、差別的な扱いもこれでなくなるのかなというふうに配慮をされているところでわかりました。\nそれで、実施日程についてなのですけれども、学校の夏休み期間、今回、大体２８日間ですか。そのうち、平日の図書館開館日、１３日程度を想定しているのですね、今回。しかし、月曜日がまず休館であること。それから、お盆期間の対応によっては、子どもたちが本当に必要とする日に居場所が確保できないのではないかなという、ちょっと危惧があるのですけれども、そこら辺いかがですか。",
+    "text_length": 318,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        26
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-009",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "実施日程のご質問でございます。本事業につきましては、先ほどご説明いたしましたとおり、期間の短い中で検討を開始したところでございます。限られた準備期間の中で、現時点で、冷房完備で対応可能な施設として図書館を活用し、居場所の確保と施設既存事業もございますので、それらと合わせて、不足がちな栄養を補う食の支援を行う拠点型として実施するものでございます。\nご指摘のとおり、夏休み期間中すべての日において、居場所を確保できるものではございませんけれども、今年度につきましては、既存施設の通常運営、限られた資源の中で、実施可能な範囲として実施を進めてまいりたいと考えております。\nまずは、この形で実施しまして、その上で、利用状況・ニーズ等を把握し、今後のあり方を考えていきたいと考えております。\n以上です。",
+    "text_length": 347,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        28
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-010",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "ありがとうございます。言いたいことは、よく理解いたしました。\nただ、夏休み２８日間のうち、およそ半分、１３日程度しか実際ないというのは、酷暑対策だとか、食支援、セーフティーネットといいますか、食支援としての機能というか、十分と言えるのかどうかというのは、ちょっと疑問は残るところであるのですけれども、実施日以外の期間とか、孤立困窮リスクのある世帯の子どもたちは、どうやって見守るのかなというところを教えていただけますか。",
+    "text_length": 210,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        30
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-011",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "酷暑対策につきましては、あくまで空調の設備の整った既存施設を活用するということでございまして、日にち的には限定的でございますけれども、子どもたちが安心して過ごせる場所を確保するものでございます。\n食の支援につきましては、夏休み開始までに準備が可能なもので、食品管理等々、現実的な方法で実施するものでございますけれども、あくまで欠食や孤立、毎日の栄養補給という観点ではございませんので、補助的な食の支援という形で位置づけているところでございます。\n以上です。",
+    "text_length": 228,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        32
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-012",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "限られた準備期間の中で、これ、実施するのは大変だとは思うのですけども、資源ですね、人とか、物とかも、これ、準備が今から大変だと思うのですけども、ぜひ今回やってみて、今回、これだけで終わると思っていませんので、ずっと続く事業だと思いますので、ぜひ、改善・拡充だとか、そういうことを考えながら取り組んでいただきたいなというふうに思っております。\nそれで、今度、別のお話になるのですけども、今回、設備として図書館を使うということですけども、図書館内でシリアル食ですね、それを提供するに当たって、衛生面というか手洗い場だとか、あと食べこぼしですか、そういう影響など、どのように講じていくのか。また、子どもたちが気兼ねなく食事をすることができる、専用の飲食スペースだとかを確保できるのかどうか、そこをちょっと教えていただきたいと思います。",
+    "text_length": 364,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        34
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-013",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "図書館内のスペースの活用の部分のお尋ねでございます。こちらにつきましては、図書館、教育委員会と協議して、今後進めていくものでございますけれども、２階の集会室を利用して食事ができるようにテーブルを並べ、そういったところの予定は今のところ考えております。\nあと、いずれにしても、衛生面、運営管理、食事環境など詳細、具体的な準備や調整につきましては、今後、教育委員会と協議して進めてまいりたいと考えております。",
+    "text_length": 202,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        36
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-014",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "わかりました。普段、飲食するスペースではないところを利用するので、なかなか気を遣うところはあると思うのですけれども、そこら辺もしっかりと対応していただきたいなというふうに思っております。\nただ、給食のない期間の食支援として、シリアル食を選定した理由ですか、何かもっとこう、立派なと言ったらおかしいですけれども、栄養面だとかを考えたものとかは考えられなかったのかなとか。また、アレルギー対応にどのように対応していくのか。ちょっと発育期の子どもたちですので、そういう栄養面とか満足面だとか、そういうところに関して十分なのか、そこら辺の見解を教えてください。",
+    "text_length": 276,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        38
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-015",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "なぜシリアル食なのかということでございますけれども、先ほども申し上げましたが、やはり夏休み開始までの限られた時間の中で、周知を含めて準備が必要となります。また、保存管理がしやすく、調理を要さないといった運営面でも、非常に提供しやすいものだと考えておりますので、シリアル食というものを選択したと。\nまた、アレルギーに関しましては、グルテンフリーのものなど、こういったアレルギー対策をしたものを設置することも予定しているところでございます。\nあくまで、先ほども申し上げましたが、発育に必要な栄養素をすべて補う、満たすものではなく、あくまで長期休業期間中における欠食、孤食への対応として、食事機会を補う補助的な役割として事業を実施すると考えております。\n以上です。",
+    "text_length": 329,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        40
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-016",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "ありがとうございます。わかりました。なかなかすべての栄養を今回のこの事業で補うなんていうことは難しいなと思うのですけども、今後とも拡充を図っていただきたいなというふうに思います。\nそれで、次なのですけれども、今回、市立図書館を使うということで、図書館から距離がある地域、例えば厚床だとか、落石だとか、歯舞地区、そこの子どもたちは、なかなか利用が難しいのではないかなと思うのです。例えば、厚床地区のように夏休み期間が異なる地域も含めて、市内全域の子どもたちに公平なセーフティーネットを届けるために、今後どのような事業モデルを広げていこうと考えているのか、もし、計画があればそこら辺のことを教えてください。",
+    "text_length": 301,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        42
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-017",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "本年度は、図書館を利用して、食事の提供という形で進めるものでございます。いずれにしましても、この事業を進めるに当たっては、学校や児童館をはじめ、既存の公共施設を活用する場面が増えてくる、必要になってくると思っております。\nそのため、施設の現場、多くの部署、管理する部署が関係してくると思いますので、本事業の夏休みの事業の結果を踏まえまして、検証した上で、今後の展開を含めて、各関係課、部署とも協議・検討して、今後につなげてまいりたいと思っております。\n以上です。",
+    "text_length": 231,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        44
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-018",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "ありがとうございます。これ、社会福祉課だけではなくて、教育委員会とか、いろいろな課と緊密に連携していかなければいけない事業なのかなというふうに見ていました。横断的な取り組みというのですか、そういう必要性というのが非常に重要な事業であるというのは認識していますので、しっかりとやっていただきたいなというふうに思います。\nそれで、もう一つですけれども、移動の安全性についてです。酷暑対策ということで、今回この事業あるのですけれども、適切な居場所を提供する目的がある一方で、酷暑対策ですから、炎天下の中を図書館まで歩いて移動する子どもたちが熱中症になるリスクとかというのもあるのかなと思いました。図書館までの経路の安全対策だとか、移動時における熱中症対策について、学校現場や保護者へどのように周知・徹底する予定なのか教えてください。",
+    "text_length": 363,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        46
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-019",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "まず、本事業の周知につきましては、全児童・全中高生向けのお知らせを考えております。また、児童生徒への家庭向けであります児童手当の通知への同封、市のホームページ、ＳＮＳなど、プッシュ型で周知をする予定をしているところでございます。そのお知らせの中で、交通安全対策や熱中症対策について啓発していく予定でございます。\n以上です。",
+    "text_length": 161,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        48
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-020",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "わかりました、ありがとうございます。\n移動のことを考えたら、歩いて行くこともあれば、今、公共交通機関を上手に使うというのも一つの手なのかなと。こういうときに、うまく図書館へ行くには、バスにどうやって乗ったらいいのだとか、バスは、この停留所で下りたら図書館が近いようだとか、各所いろいろなところからバスが出ていますので、路線だとかは、根室交通のホームページで見てもらうにしても、そこで、いろいろな周知徹底ができるのかなといったら、なおさら、この事業の展開というか、ＰＲが上手にいくのかなというふうに思っています。\n先ほど来、この短い準備期間でのこの事業をやるということで大変だと思いますけれども、ぜひ、次に活かせるようないい事業になるように期待しておりますので、よろしくお願いいたします。\n私からは、以上でございます。\nすいません、民生費のほうは、これでおしまいでございます。\n続いて、よろしいですか。\nそれでは、教育費のほうに参りたいと思います。\n１０款教育費４項５目歴史と自然の資料館管理費についてございます。補正額１２２万６，０００円ということで、今回この歯舞湿原の林野火災の影響で、調査業務委託料ということで予算１２２万６，０００円ついているのですけれども、具体的な内容について教えていただきたいと思います。",
+    "text_length": 557,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        50
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-021",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "歴史と自然の資料館館長（高澤富春）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今回補正額１２２万６，０００円の内訳についてでありますが、本事業は、専門調査員５名の派遣による一式の調査を行う委託料であり、調査員の派遣に関する旅費や調査資機材に係る経費、分析業務等の費用となってございます。\n以上です。",
+    "text_length": 110,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        52
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-022",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "ありがとうございます。調査、要するに人件費というか、そういうところだとか、資機材になるということでわかりました。\n今回、高層湿原の主たる基盤である水ゴケが、焼損が激しかったヨシ田とかスゲ群落ですか、その回復に数年単位の時間が必要と考えられるとなっているのですけれども、これ、今回だけではなくて、来年度以降も継続する予定なのでしょうか、その調査のロードマップといいますでしょうか、計画、ここら辺のことについてちょっと教えていただきたいなと思います。",
+    "text_length": 223,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        54
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-023",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "歴史と自然の資料館館長（高澤富春）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "モニタリング調査のロードマップについてでございます。\n植生の回復については、植生タイプや焼損の程度によって大きく異なると考えられます。高層湿原の主たる構成要素であります水ゴケやツツジ科や矮小木の回復には、数年単位の時間を要すると考えております。\nこのため、火災以前から歯舞湿原の植生調査を継続して実施している北海道大学の研究チーム、こちらに調査を委託し、今年度においては、７月から８月にかけて植生タイプごとの焼損状況を把握するとともに、調査区を設置して、植生回復の状況を継続的にモニタリングするほか、ドローンによる空中撮影を実施して、湿原全体の回復状況について評価を行う予定であります。\n今後につきましては、今年度を含め、３カ年をめどに継続的なモニタリングが必要と考えております。市庁部局とも協議を重ねる考えであります。その後は、調査結果や植生の回復状況を踏まえ、調査継続の必要性について判断してまいりたいと考えております。\n以上です。",
+    "text_length": 418,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        56
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-024",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "わかりました。大体３カ年をめどにということなのですけれども、今回、この消失した面積も、４７％でしたか、結構広いので長期的に、そしてまた、専門性の高い調査が必要なのかなというふうにお見受けしました。\nただこの、ちょっと別件ですけれども、自然関係の学芸員が、今１人しかいらっしゃらないと思うので、非常に負担なのかなと思いまして、ちょっとそれは意見ですけれども、しっかりとやるには大変だなというふうに思っております。\nそれで、調査しましたと。その後の、今後の保全対策についてなのですけれども、歯舞湿原全体の保全対策というか、そこはどのように考えているのかなという、そこら辺見解があったら教えてください。",
+    "text_length": 298,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        58
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-025",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "歴史と自然の資料館館長（高澤富春）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今後の保全対策についてでありますが、歯舞湿原は、自然度の高い高層湿原であるとともに、国内唯一のブランケット型湿原でもあります。現時点では、自然回復を基本としました保全管理を考えております。\nまた、天然記念物指定範囲への立入りについては、原則、根室市教育委員会への現状変更許可申請が必要であり、巡視についても、範囲が広いところでありますが、月１回程度実施し、必要に応じて現地確認を行いながら、植生回復の状況や利用状況の把握に努めてまいります。なお、モニタリング調査の結果、新たな保全管理上の課題が確認された場合には、湿原環境への影響に十分配慮しながら、必要な対応を検討してまいりたいと考えております。\n以上です。",
+    "text_length": 305,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        60
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-026",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "ありがとうございます。巡回、月１回程度ということなのですけれども、２６３ヘクタール、なかなか大変な広いところを見てもらうのは大変だなと、重ね重ね、学芸員の方はじめ、大変だなと、調査員の方も大変な調査、それから、巡視活動なのかなというふうに聞いておりました。\nただ、根室市指定の天然記念物でありますので、そこら辺、ぜひしっかりとやって、生物多様性の観点からも重要な取り組みだと思いますので、お願いしたいなというところでございます。\nそれで、先ほど７月から８月に実施予定の調査結果だとか、今後のモニタリングによる回復のプロセス、どのようなふうになったのか、写真データだとかを含めて、その情報をどのように公開していくのか。それから、近隣の歯舞学園、学校現場における学習活動に、今回のことをどのように活用していけるのかということ、そこら辺ちょっと見解を教えてください。",
+    "text_length": 380,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        62
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-027",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "歴史と自然の資料館館長（高澤富春）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "情報公開と環境教育への活用についてでございます。調査結果につきましては、必要に応じて広報や歴史と自然の資料館の展示等を通じまして、市民へ周知・公開してまいりたいと考えております。\nまた、令和５年から実施しております歯舞学園での歯舞学の授業、こちら、今年度は今月の３日に行いまして、焼損箇所に定点観測地点を設け、児童生徒による写真撮影を中心としたモニタリングを既に開始しております。\n今後におきましては、北海道大学へ委託する専門的な調査結果を出前授業等で紹介しながら、地域の天然記念物の価値や自然災害からの回復過程を学ぶ教材として活用し、地域の自然を自ら考え、守る意識の醸成につなげてまいりたいと考えております。\n以上です。",
+    "text_length": 311,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        64
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-028",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（吉田智和）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "吉田 智和",
+    "member_faction": "会派紬",
+    "text": "ありがとうございます。なかなか情報発信が難しいところで、希少生物とか希少な動植物があった場合、そこをはっきりと言ってしまうと、盗掘だとかそういう危険性もあるので、上手にやらないと難しいなというところでもあると思うので、そこら辺のことは、専門家がいらっしゃると思いますので、そういう影響のないようにしていただきたいなと思っております。\nあと、歯舞学園での取り組みというのは、これは非常に重要な取り組みだと思いますので、ぜひ継続してやって続けてほしいなと思っています。\nあとは、今回のような林野火災、失ってからいろいろなことを考えるのではなくて、いかに今の自然を、根室の自然を守っていくかということにも視点を当てて、しっかりと取り組んでいただきたいなというふうに思っております。\n私の質問は、これでおしまいにいたします。ありがとうございました。",
+    "text_length": 370,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        66
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-029",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "それで、予算書説明書のページ数１１ページ、３款民生費のうち、２項児童福祉費１目児童福祉総務費に掲載されている事業です。\nそれで、先ほど来、吉田委員が大変詳しく質疑してくださいましたので、本当に短時間の中で、市庁部局も、そして教育委員会も、今後連携しながら、内容をいわば走りながらつくり上げていく、そういう事業なのかなというふうに思います。また、今回の夏休みの取り組みを通じて、この次の冬休みはどうしていくのだ、では、来年度はどうしていくのか、その都度、バージョンアップを重ねていくのかなというふうに思います。本当に大変な短い期間の中で、ご努力されていらっしゃる皆さんには、本当に心から敬意を表するものであります。\nそれで、これは確認の意味でお伺いしますが、要するに、細かな事業の要項というか、そうしたものは、まだないというか、つくる予定もないのかどうかあれですけれども、そういったものはまだ決まっていないということで理解してよろしいですよね。",
+    "text_length": 421,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        69
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-030",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "本事業に係る要項の策定状況ということでございます。現在のところ、策定をまだしていない状況でございますけれども、先ほども申し上げましたが、本事業を実施して、その後、どういった展開になるか、どういう事業を続けていくのかといったときに、要項の策定については検討してまいりたいと考えております。",
+    "text_length": 143,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        71
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-031",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。たしか、先ほど吉田委員が質疑されて直接はお答えにならなかったのかなという気がしますけれども、いわゆる、この図書館の集会場に参加された子どもたちの見守りの体制というものについては、どのような予定になっていらっしゃるのでしょうか。",
+    "text_length": 124,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        73
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-032",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "実際に、現場にどのような体制で見守りをするのかというご質問でございます。現在、今のところ、事業としましては職員を常時貼り付けることは、現在考えておりません。\nただ、その中で、必要な都度適宜見回りといいますか、職員が出入りすることは当然ありますけれども、準備・片付け等の基本的なものに関しては、図書館職員にお願いするような形で、現在のところ考えております。\n以上でございます。",
+    "text_length": 187,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        75
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-033",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。市の資料を見ると、いわゆる夏休み、冬休みの取り組みですので、大学生や高校生の皆さんにもご協力をお願いする部分も考えていらっしゃるということですね。",
+    "text_length": 84,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        77
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-034",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "本事業の中で、教育委員会のほうから提供します家庭学習、家庭教育、こちらのほうに、教育大生ですとか、高校生、こういった方々の協力を得まして、他世代交流、こういったところも企画予定しているところでございます。",
+    "text_length": 102,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        79
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-035",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。\nすいません、何を聞きたいかというと、事業なので、私最初に申し上げたとおり、まずやってみて、本当に不都合があれば、その都度みんなで話し合って改善していくという流れで、私もいいと思います。本当に、根室どころか、日本どこでも、恐らくほとんど初めてやる事業なので、先進事例もなかなか見つけられない中で、手探りにやっていくのでいいと思うのです。\nその中で、私、一点先にちょっと皆さんと、つまり、これだけ福祉の部局も教育委員会も、そして、言ってみたら、大学生や高校生やいろいろな方々が関わって一緒に進めていく取り組みになりますので、共通認識として、ぜひ事前につくっていただけるとよりいいなと思うのは、今回の根室市の取り組みは、いわゆる色分けをしないで、どんな子どもたちでも受け入れるよということではあるのですけど、やはり同時に、市内の中で、そういう気になる子どもが、目についたという表現がいいかどうかあれですけれども、気になったときに、では、誰がどのような形でどこに報告して、それらの今後の取り組みをどうしていくのか、その一連のスキームといいますか、そういう流れの部分は、やはりあらかじめ決めておいて、それは、そこに関わる方々、例えばいろいろな方々等、図書館の人も時々巡回して回るでしょうし、先ほど課長が言われたように、市の職員の人も時々見て回るでしょうし、あるいは、勉強を教えてくれる大学生の方々が気になる子どもがいるかもしれない、そういうことをしっかりと情報を集中して、その後の対応もどうしていくのかということは、恐らくあらかじめ決めておいたほうが、その後の対応もスムーズになるのかなというふうにして思います。ましてや、こども家庭センターは、担当する部署は、隣におられる浅野課長の部署になりますので、本当にいろいろな部署が連携した中で取り組んでいくということになると思いますので、そこら辺はぜひ、いろいろな準備の合間の中で大変だと思いますが、一緒にちょっと先に考えていただきたいなと思っております。これは、誰に聞いたらいいでしょうか。",
+    "text_length": 875,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        81
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-036",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "教育部長（佐藤健史）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "ちょっとこれは、健康福祉部にも関わる部分ではありますけれども、今回、高校生と大学生ということで、我々のほうでプランニングして対応させていただくのですが、大学生なのですが、釧路教育大学の大学生です。今回来ていただく方は、４年生で、来年度、根室市で教鞭を執りたいという夢を持っていらっしゃる方が中心でやっていただくということで、当然、子どもを見ていただく。そして、そこで得た情報は、当然、共有しながら進めていきたいなと思っております。実は、２４日の日に大学生が来て、その辺の打ち合わせをするので、この事業についての共有をした中で、個人情報もありますので、できる範囲でちょっと進めていきたいなと思っております。\n以上です。",
+    "text_length": 308,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        83
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-037",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。本当に子どもさん方へのケースワークというか、ソーシャルワークというか、そうしたものは、本当に専門的な知識も必要なのだけれども、やはり家庭の中にどうやって入り込むのかというのは、本当に大変難しいことなのだろうとは思います。\nただ、できるなら、いろいろな方が、本当にそういう気になるお子さん方を多角的な目で拾い上げるというか、そういうような環境も一緒につくっていければいいなというふうに思っています。この点は、意見のみです。まだ言いたいことがありますけれども、これについては、とりあえずはいいです。よろしくお願いいたします。\n次の質問に移ります。\nページ数が、１２ページの３項生活保護費の１目生活保護総務費２目１９節扶助費の３，０４４万８，０００円が増額になりました。一昨日の議案説明のときにも説明いただいておりますが、改めて今回の増額の内容についてご説明願います。",
+    "text_length": 392,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        85
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-038",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "このたび補正いたしました生活保護の扶助費、こちらの概要説明ということでございます。こちら、平成２５年に実施されました生活扶助基準の改定、こちらがありまして、当時の消費水準の低下等を理由に、物価動向等の統計データを基に、段階的に生活扶助基準を引き下げられたと。その改定が行われたものに対しまして、生活保護受給者等から、全国各地で訴訟が提起され、令和７年６月最高裁判決によりまして、その改定の一部を違憲と判断され、引き下げ処分の取消しを決定したものでございます。\n最高裁判決の結果を受けまして、生活保護法第８条等を踏まえまして、適正な水準への是正と、このたび補正いたしました追加給付、こちらを行うこととしたものでございます。\n以上です。",
+    "text_length": 316,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        87
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-039",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。\nそれで、根室市の場合は、追加給付になった対象世帯数がどのぐらいおられるのか、そして、その内訳についても併せて教えてください。",
+    "text_length": 74,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        89
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-040",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "このたび、追加給付の対象となる世帯数でございます。対象世帯数の総数としましては、５４５世帯。こちらの内訳としましては、現在受給している世帯で３４５世帯、現在、保護廃止となっている世帯で２００世帯という状況でございます。\n以上です。",
+    "text_length": 115,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        91
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-041",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。現在も、その保護を受けていらっしゃる３４５世帯については、確認がされていらっしゃるのだろうと思います。\nそれで、今は保護廃止されていらっしゃる２００世帯については、恐らく、市のコンピューターというかシステムを改修して、当時保護を受けていた世帯の記録として把握されたものだというふうにして認識しておりますが、その方が、いわゆる今も根室市内に在住しておられるのかどうなのかということは、わからないということでよろしいですか。",
+    "text_length": 221,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        93
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-042",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "保護廃止世帯の２００世帯につきましては、現在、市内に在住している世帯が１２３世帯。算出時点で、市外に転出されている世帯が７７世帯という状況でございます。転出した世帯７７世帯につきましては、根室市から転出した際の転出先のみは現状として把握しているという状況でございます。",
+    "text_length": 134,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        95
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-043",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。\nでは、その転出された７７世帯へのいわゆる周知はどのような形になるのでしょうか。",
+    "text_length": 51,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        97
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-044",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "転出された世帯への周知というところでございます。まず、国と自治体の役割として、国のほうから示されているものでありますけれども、こちら、国におきましては、全国の給付対象となる世帯への周知広報、相談応対、こういったところが自治体と連携・協力しながら責任を持って対応するという状況になっております。\nその方法としましては、厚生労働省ホームページや追加支給相談センターの設置、廃止世帯向けの広報媒体を活用した周知などを予定しておりまして、現在、調整中の申出開始時期に合わせて、その周知を実施するという予定をされております。\n一方で、自治体の役割といたしましては、自治体の広報媒体を活用した周知とされているため、現時点においては、広報紙、市のホームページなどの活用を予定しております。\n以上です。",
+    "text_length": 343,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        99
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-045",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。\n市内に在住されている１２３世帯については、広報紙でいいかなというふうに思いますが、市外におられる７７世帯については、個別の通知等は考えておられるのでしょうか。",
+    "text_length": 91,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        101
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-046",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "こちら、国の方針としましては、あくまで「周知」ということで、個別の周知は対応しない予定と、現在のところなっているというところです。\nそれなので、自治体の役割として、全国すべての自治体において、その周知を行いますので、転出した先においても、同じような周知がされているというところは、状況としてあろうかと思います。\n以上です。",
+    "text_length": 161,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        103
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-047",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "今の国の仕組みとして、今現在も生活保護を受けている人は、自動的に８月の支給日に合わせて差額分も追加で交付されます。恐らく、ほかの自治体にされますということです。\n現在、保護廃止世帯については、自分からその申請をしなければならないという仕組みだと認識しています。その申請の開始日が、先ほどのご説明だと、８月頃から予定しているというお話でした。ちなみに、この期限はいつまでになりますか。",
+    "text_length": 191,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        105
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-048",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "期限ということでございまして、現在のところ、令和８年度末というところまでの情報は得ているというところです。",
+    "text_length": 53,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        107
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-049",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。\n実質的に、半年ぐらいの間なのかなというふうに思います。なかなか皆さん、ずっとこれまでいろいろな支給の行政の取り組みをやっていたので、個別周知しても、なかなか反応しない方々が多くおられるという経験をされてきたというふうに思いますが、半年の期間の中で、どれぐらい、当時の生活保護を受けていたけれども、今は保護を受けていらっしゃらない方がきちんと補足というか、拾われるのかなというのは本当に疑問に思っております。\nそれで、問題がこれ、いわゆる国の資料等を見ると、現在、保護廃止になっている世帯は、その保護を受けていた当時、つまり平成２５年から平成３０年の間の世帯主だけが申請することができますよという仕組みになっております。そうすると、もう既に十数年たっている話ですので、当時から既に離婚していますよ、あるいは、何らかの理由で会えていませんよ、そういう世帯の場合はどのような対応になるのでしょうか。",
+    "text_length": 408,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        109
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-050",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "国につきましては、先ほど委員おっしゃいましたとおり、保護世帯、保護廃止世帯については、当時の世帯主からの申出に基づき、支給するとしております。国のほうからは、「今回の追加給付については、当時の基準額と新たな基準額との差額を支給するものであり、当時の保護費の支払先であった世帯主に対して支給する。」とされておりますので、世帯分離等されて、新たに期間後、世帯分離された方々が申し出されたとしても、我々としましては、その旨を周知、説明させていただいた上で、当時の世帯主から申し出いただくよう助言するようにということで、国のほうからは示されているという状況です。",
+    "text_length": 277,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        111
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-051",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "なかなかすごいなあと思っています、その方式が。いわゆる、当時の生活保護世帯で、いわゆる、今も同じ世帯だったらいいけれども、その後、離婚してしまいました。当時の相方とは、もう音信不通です。あるいは、ＤⅤ等があって離れなければならない。そういうような人に国が言っているのは、自分たちで連絡を取り合って、その差額なり、内訳分を自分たちで回収しろということを言っているという話なのですけれども。\nこれは、何とかしなければならないのではないかなと。根室に、当時いた人たちで、そういう事例があるのかどうかは存じませんけれども、やはり、こういう事例が発生したときには、何らかの対応を取らなければならないのではないかなというふうに思うのですが、しっかりとこれ、自治体からも国に対して、強く主張すべきではないですかね。それとも、国の追加支給相談センターというのは、こういうことをちゃんと仲介して、手配してくれるのでしょうか。",
+    "text_length": 403,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        113
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-052",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "社会福祉課長（白川哲也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "国の追加支給相談センター、こちらは、恐らく委託業者が実施していると思いますので、支給基準等々の説明はしてくれるとは思いますが、それに関して相談という点では、ちょっとなかなか難しいのかなというのは想像しているところでございます。\n本日もそうですけれども、全国の自治体から国に対しての問合せは結構ありまして、それに対しての回答も、かなりの件数で、我々各自治体に回ってきているという状況でございます。\nそれなので、いろいろな議論が、今後されるのかどうかわかりませんけれども、現状では、そういった国の基準は変わる状況にはないと思っておりますので、我々としては、それに粛々と対応させていただくことが一つと、ただ、申出につきましては、ケースバイケース、それぞれさまざまございますので、まずは相談いただくということが重要かと思っております。その相談いただいた際に、我々がその対応をどうするのかというのは、今後検討していかなければならないのかなと思っています。\n以上です。",
+    "text_length": 428,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        115
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-053",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "結構、やはり深刻なのだと思うのですね、根室に限らないですけれども。すごく私、今回の国のやり方がすごく疑問というか、とんでもないことしてくれているなと思っていて、そもそも、今回の差額支給された額も、また、あれだけ最高裁が違法だと認定したのに、更によくわからない理屈をつけて、減額したものを差額支給しました。ましてや、原告団と一般の保護世帯とは差をつけました。挙句の果てには、今のような形で支給の仕方も不十分だし、仮に、当事者間で何らかの問題が生じたとしても、それについては国は一切関与しません、あなた方で勝手にやってくださいというような対応です。\n本当に、非常に疑問な対応がすごくある追加支給の仕組みかなというふうに思っています。一応、私個人としては、今回の支給については、もう十数年も前です、あえて質問はしませんでしたけれど、恐らく相当の数の方が既に亡くなってしまって、支給すら受けられない状況になっていると思いますので、これは一刻も早く対応しなければならないという問題だと思いますので、不十分であったとしても、当然、市として、しっかりと早くやらなければならないと思いますが。今言ったようなことも含めて、何らかのトラブルが生じたときに、本当に市の担当者としては、いやわかりますよ、すごく苦しいとは思いますけれども、本当に四角四面の国はこういうふうに言っています。後、私たちは知りませんという対応に、ぜひならないような、しっかりとした工夫というか、相談を受けていただければということを切に要望いたします。部長からも一言いただけますか。",
+    "text_length": 666,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        117
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-054",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "健康福祉部長（飯島拓也）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今回の最高裁に伴う支給についてでございます。生活保護の支給事務につきましては、国の決められた制度の中で原則的には対応していかなければならないという、現場の事務を担う職員についても、本当に日々頭を悩ませながら、時には苦悩しながら対応しているという実態でございます。\n基本、今回、国からいろいろＱ＆Ａ等で示されておりますので、やはり、まずはそちらに基づいた対応というところにはなりますけれども。本当にいろいろなケースが想定される部分はありますので、そういった部分の窓口での相談対応というのは、これはしっかりと対応していきたいと思っておりますし、必要によっては新たなＱ＆Ａ、本当に大きな問題であれば、それはまた、市長会等を通じての対応というところも、場合によっては想定もしなければならないのかなというところで、基本、しっかりと相談を受けていきたいというふうに考えてございます。\n以上です。",
+    "text_length": 391,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        119
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-055",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。ぜひよろしくお願いいたします。\n最後なのですけれども。",
+    "text_length": 38,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        121
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-056",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "はい。",
+    "text_length": 3,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        123
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-057",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ページ数が、１３ページになります。４款衛生費のうち、１項保健衛生費２目予防費のうち、１８施設負担金補助及び交付金２８万５，０００円、予防接種事業補助金２８万５，０００円が計上されております。この内容について、ご説明願います。",
+    "text_length": 112,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        126
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-058",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "健康推進課長（浅野良幸）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "予防接種事業補助金でございます。予防接種により健康被害が生じた方について、国が認定した場合、市が医療費等を給付する制度でございます。\n今回の補正につきましては、昨年６月の定例月議会で予算措置をさせていただいた方に係る、その後約１年間分の医療費及び医療手当として、今回２８万５，０００円を新たに追加するものでございます。",
+    "text_length": 159,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        128
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-059",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "これまで、いわゆる支給された人数は、根室市の場合はどのくらいになるのですか。",
+    "text_length": 38,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        130
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-060",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "健康推進課長（浅野良幸）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "予防接種法に基づく健康被害救済制度により、国の認定を受けた件数は、これまで２件ということになってございます。そこの部分の医療費及び医療手当といたしまして、合計で約１５０万円ほど、これまで支給させていただいてございます。\n以上です。",
+    "text_length": 115,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        132
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-061",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。結構な数の予防接種を受けていて、健康被害として認定されたのは２人だけというのは、すごく少ないなという気はしますけれども、同時に、その被害を受けられた方にとっては、本当に大変な思いをされておられるのだろうなというふうにして思います。一刻も早いご回復をお祈り申し上げるものであります。\nそれで、１点だけ気になるのですけれど、これ、全部一般財源で計上されているのですけれど、そこら辺の理由についてご説明ください。",
+    "text_length": 214,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        134
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-062",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "健康推進課長（浅野良幸）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "財源につきましては、基本的には国庫支出金となりますが、現時点では、国からの交付決定がされていないということで、交付時期、それから交付額につきましても、まだ確定していない状況でございます。\nこのため、予算上は事業の執行に支障が生じないよう、一旦、一般財源を充当しておりますが、今後、国から交付決定があった際には、財源構成により国庫支出金へ振り替えることとしてございます。\n以上です。",
+    "text_length": 190,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        136
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-063",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "もう一度教えてください。１年前、去年補正予算やったものも含めて、国からの助成金というか交付金が下りていないということですね。",
+    "text_length": 62,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        138
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-064",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "健康推進課長（浅野良幸）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "そうですね。昨年補正した部分に関しましても、その後、ご本人には、支給はまずはさせていただいてございますが、その後、国のほうからまだお金が入っていないというところでございます。",
+    "text_length": 87,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        140
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-065",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（橋本竜一）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "橋本 竜一",
+    "member_faction": "日本共産党根室市議会議員団",
+    "text": "ありがとうございます。\nご本人との関係では、完結しているところではありますけれども、こうした部分についても、しっかりと国の一刻も早い対応を求めて終わります。求めてというか、言っていただくように求めて終わります。ありがとうございます。",
+    "text_length": 116,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        142
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-066",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "それでは、よろしくお願いいたします。\nはじめに、事項別明細書の７ページ、８ページにかけてになりますが、はじめに、歳入予算のところで、今回、備荒資金組合の還付金の関係１５億円ありますので、この概要について、中身について、まず教えていただきたいと思います。",
+    "text_length": 126,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        146
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-067",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "財政課長（中野誠）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "備荒資金組合の超過納付金につきましては、これまで安全で安定的な資金管理として活用してきたところなのですけれども、近年の金利環境の変化によりまして、金融機関の定期預金金利が備荒資金組合超過納付金の配分利率を上回る状況となっております。\nこのため、資金管理の効率性、それから運用効果の観点から検討を行った結果、超過納付金として保有し続けるよりも、基金として管理しまして、運用を行うほうが有利と判断して、積替えを行うものであります。\n以上です。",
+    "text_length": 219,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        148
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-068",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "そうすると、今回、条例とかの改正もありましたけれども、全体的な基金の管理の中で、運用にしていくと、運用することによって、そこからまた歳入を稼げてというか、言葉がちょっと悪いですけれども、そういった部分があって、現行の備荒資金組合に超過納付金として積み立てているよりは、効率的な活用ができるということになったということですね。\n全体として、私の記憶では、備荒資金組合の超過納付金については、前年度の段階で１９億円ほどあったというふうに記憶しておりますが、当初予算の段階でも一定程度、歳入として見込んでいると思うのですけれども、トータルで、これで全額なくなるようなイメージでしょうか、その辺の確認です。",
+    "text_length": 299,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        150
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-069",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "財政課長（中野誠）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "委員からご指摘のあったとおり、残高については、これでほぼなくなるような状況になります。",
+    "text_length": 43,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        152
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-070",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "そこのところを踏まえてになるのですが、結果的に今回の１５億円、今、お話あったように、それ以外の基金に振り替えるようなイメージで想定されたのだろうなと思うのですが、８ページにありますとおり、財政調整基金、それと減債基金、それと公共施設等の維持補修基金と産業廃棄物の関係にそれぞれ積み立てたことになるのですが、結局、この辺の割り振りの考え方といいますか、なぜ、それぞれこういった形で積み立てることにしたのか、その経緯、経過についてご説明していただきたいと思います。",
+    "text_length": 230,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        154
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-071",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "財政課長（中野誠）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今回、四つの基金へ積替えを行いたいと考えているのですが、まず、本市では現在、学校建設ですとか、ごみ処理施設の建設を進めております。これらの事業というのは、地方債を活用して実施しておりますので、将来的に公債費の負担増というのが見込まれます。このため、減債基金へまず積増しを行う考えであります。\nまた、ごみ処理施設の建設につきましては、継続費を設定しまして、建設基金を活用して実施しておりますけれども、それでも、なお８億円の一般財源を確保しなければならない状況にありますので、建設基金への積増しを行う考えであります。\n更に、本市が保有する公共施設の老朽化の現状がありますので、公共施設維持補修基金についても積増しを行いたい考えであります。\n最後に、財政調整基金なのですけれども、これは、災害などの不測の事態への対応はもちろんなのですけれども、今後、人事院勧告による人件費の増加ですとか、物価上昇への対応など、将来の財政運営に備える役割を担っております。また、毎年度の予算編成時期になりますと、各会派の皆様から市民サービスの向上に向けたさまざまなご要望をいただいておりますので、こうした行政のニーズに対しても、必要な時期に適切な対応を行うためには、一定の財政の余力というのは確保しておく必要があると考えておりますので、財政調整基金についても積増しを行いたいという考えであります。\n以上であります。",
+    "text_length": 595,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        156
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-072",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "もともとのその組替えの発想からすれば、全体として、私は、その財政調整基金と減債基金、二つに組み替えて置いておくではないかなと。いわゆる予算の動きというか、通年予算の考え方からすれば、今のような発想の部分については、ほかのところに割り振りしていくような形よりは、そのほうが正しいように感じましたが、今、説明あったような基本的な考え方があるということは理解しました。\nそれで、全体的に見て、先ほど、備荒資金の超過納付金に関しては、ほぼゼロに近い数字になるということはわかりましたが、財政調整基金と減債基金、更には二つの積み立てる基金については、今回の積立てを含めて、活用額も当然あるのでしょうけれども、年度末にどの程度の残額を想定できているか、それについてもお伺いしておきたいなと思います。",
+    "text_length": 343,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        158
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-073",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "財政課長（中野誠）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今回の補正後の残高の見込みですけれども、財政調整基金については約１１億円になります。また、減債基金については約７億円、それから公共施設維持補修基金については約５億円です。最後に、廃棄物処理施設建設基金については約１２億円となる見通しであります。\n以上です。",
+    "text_length": 128,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        160
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-074",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "全体の動きは、わかりました。\nそれで、やはりやり方のことになるのですけれども、もともと備荒資金の超過納付金に関しては、１９億円になったうちの約１０億円は、例の土地開発基金を廃止しましたと、それに伴って、１０億円くらいあったお金をどこに預けるかといったときに、まずは、いわゆる一般財源として預けられる分としては、財政調整基金、減債基金、そして備荒資金組合の超過納付金があるので、そこに一旦入れますよということだったのですよね。\nそれで私は、その１０億円に関しては、全体の大きな金額としては、駅前の土地の部分になりますから、活用としては、その駅前の再開発であったり、そういった部分に行政として、必要額を充当するような形で、明確な目的を持って整備すべきではないかという意見も過去に述べた記憶がありますので、本来、今回のような扱いで、いわゆる組み替えて、財政調整基金の中に入れました。そして、全体として、約７億６，０００万円は、それぞれの事業にも充ててしまったということになれば、ちょっとやはり目的として、物の考え方として、どうだったのかなという思いが若干あるのですが、そういった部分についての検討というか、そういったことはされているのかどうか、その点についても確認しておきたいなと思います。",
+    "text_length": 542,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        162
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-075",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "財政課長（中野誠）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "備荒資金組合１５億円の原資が、委員おっしゃったとおり、土地開発基金の廃止によるものであります。委員おっしゃった今、使途の検討については、正直なところ行ってはいませんでした。この四つの基金に積み立てる考え方については、先ほど述べたとおりです。\n委員おっしゃった、駅前の開発に要する事業の事業費、事業規模についても不透明なところがありますので、そこを明確に活用方針を示すことはなかなか難しいということもありましたので、その点についてはご理解くださると大変助かります。\n以上であります。",
+    "text_length": 240,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        164
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-076",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "いろいろな思いがあって、こういうやり方をしていることについて否定するものではありませんので、こういう確認しながら理解はするのですけれども、ただ、根っこでは、やはり土地開発公社の関係をずっと議論してきて、とにかくそれはもうやめてしまったほうがいいですよという議論の中で、やっと廃止まで至りました。\nただ、今、駅前のほうに市の持っているグランドデザインの中で駅前の開発の絵があります。そして、水面下なのでしょうか、今、ホテルの関係について動きがあると、こういった中で、そうであれば、ここに関してやはり駅前をどうしていくかというロジックで、やはり市全体の議論があって、待てよ待てよ、そこに対する財源としてどうなのだということも、同時並行でやっていただきながら、私は動いていただきたかったなと思います。\nただ、言われたとおり、このタイミングはやはり金利の問題等々があって、備荒資金組合に置いておくよりは、市で直接基金に積増しをして、対応したほうがいいという、そういう判断されたということは理解しましたので、その判断の流れで、こういう形になったということもわかりましたから、その辺はこれ以上言いませんけれども、そういったロジックとか視点も、大事に検討すべきではなかったかなということで、意見としては申しておきたいなと思います。\nそれとあと、廃棄物のところも、やはり財政が大変苦労されているのもわかりますけれども、やはり一般財源の持ち出しをどれだけ、この後抑えていくかというところがキーワードになりますから、こういった形でタイミングを見て、財源の充当できるものについては、しっかり積増しをしていくと、そういったことをしっかりやっていただくのが間違いだとは思っていませんので、その辺は明確に見える化をしていただいて、しっかり対応していっていただきたいなと思います。\nあと、公共施設の維持補修に関しては、ここについても、もともとこの基金をつくった２億円でやろうとしたときには、何かあったときに、すぐに対応できる基金にするのだという、そういう言い方があったのですよね。それで、この後、今日、やりますけれども、衛生費のところも苦しいからという、財源の組替えをやりながら事業をやってくれたのですけれども、私、本来であれば、こういった財源の活用をしっかりしながら、ここのところについては、何かあったときの部分と、それと、今後の公共施設整備の部分も、最近は内容としては追加になっていますから、その辺はしっかり見極めて整理しながら、残高の確保、それと、今後の活用について、しっかり検討していただきたいなと思っておりますので、これは意見として述べさせていただきます。よろしくお願いいたします。\nそれでは、次に、看護師確保対策の定着助成金ですが、２３０万円。説明の中で、３名が５名になったというふうに聞いていたのですけれども、一応、ここの事業の概要を再確認、当初予算でやっていないので、確認させていただくのと、人数が増えた分の理由について説明していただきたいと思います。",
+    "text_length": 1269,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        166
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-077",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "介護福祉課長（飯澤洋樹）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "看護師確保定着支援助成金についてでございます。こちらにおきましては、令和５年度より実施している事業でございまして、介護事業所における看護師確保定着のための経費負担に対する支援といたしまして、新規確保の看護師または準看護師１名につき、月額１０万円を最大６０カ月支援するものでございます。\n今回、２３０万円の補正の部分につきましては、令和８年度当初予算計上時におきまして、確定しておりました５名分、令和５年度１名、令和６年度２名、令和７年度２名と、令和８年度新規として２名分の計７名の予算を計上していたところでございます。合計で８４０万円となっております。\nこちらにおきまして、令和８年３月に２名分の新たな申請がございまして、令和８年度の新規で予定していた２名分を既に申請されたものでありまして、新たに４月に１名分の申請が出されたところでございます。こちらにおきまして、予算の部分につきまして不足が生じたものですから、こちらの部分の１名と、あと今後の見込みとして１名分、計２名分を計上し、見込みの部分につきましては、５月から来年３月までの１１カ月分１１０万円と、１名分４月からの部分の１２０万円、計２３０万円を計上したところであります。\n以上です。",
+    "text_length": 522,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        168
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-078",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "中身はわかりました。一応、ここの分には、介護施設に関する看護師の不足分への対応ということですね、わかりました。全体的に看護師確保対策というのは、医療分野も含めて非常に大変な中ですから、こういった形で、助成するという市の取り組みがあって、１人、２人と増えてきているので、今回、逆に言うと、補正あること自体が確保対策につながっているというふうにとらえることもできますので、これはしっかり取り組んでいただきたいなと思います。\nそういった中で、現状はどうなのでしょうかということで、いろいろ看護施設の話を聞くと、人材不足だとか、看護師がいないのだとか、いろいろな話がございますけど、全体的な状況としては、今、どのように捉えているかお聞きしておきたいと思います。",
+    "text_length": 326,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        170
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-079",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "介護福祉課長（飯澤洋樹）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "看護師の人材の状況でございます。今回、補正に挙げさせていただきました看護師につきましては、予算委員会のときにおきまして、不足数、市内の部分、事業所に毎回聞いているのですけども、こちらにおいては、充足しているという形で伺っております。\nしかしながら、介護職員の部分につきまして、２８名、ケアマネージャーで２名という形で、計３０名の介護職の不足というのが上がってきております。年度の変わり目になると、新たに退職されたりする方もいらっしゃいますので、その後、事業所の方々とお話ししていると、産休に入りますとか、スキルアップを目指して根室から出ていかれますという方々も、お話が聞こえてきておりますので、こういった部分の人材不足については、常に発生しているものかと思っております。\n以上です。",
+    "text_length": 341,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        172
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-080",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "わかりました。\nそうすると、看護師に関しては、今のところ充足しているような、聞くとやはり、夜間勤務のあるような救急医療の現場から離れて、ある程度の年齢にいったら介護の分野で対応されている方もいらっしゃると聞いていますので、そういった意味では、市内の中である程度いろいろコントロールしながらこういった制度も活用して、こうやって動いていただくのは大事なことだなと思っております。ぜひその辺、また周知も徹底していただきたいと思います。\n問題は、やはりお話のあったこの予算外になりますけれども、介護士、介護人材の職員の不足、３０名近い人材不足というところで対応が非常に大きな課題になると思いますので、この辺もさまざまなサービスのあり方も含めて、また、給与面だとか、いろいろ、いわゆる一自治体だけでは対応できない部分もありますけど、いろいろな実態調査等々しながら、ここをしっかり対応していただいて、何とか人材確保対策をしっかりやっていただきたいなということを、ここについてはお願いして終わりたいと思います。よろしくお願いいたします。\nそれでは、最後になりますが、非常に４５分使えと言われて非常にプレッシャーなのですけども、それほど長くできるかどうかわかりませんが、中身としては、じん芥焼却場のところ。今回見ますと、工事請負費のところで８，８００万円の増額補正があって、そして、資源再生エネルギーセンターのところが、備品について、減額の補正になっていると、こういった動きなのですけれども。\nまず、形的には補正、増額になった要因について、そこから確認していきたいなと思いますので、今回補正として、８，０００万円の増額をした理由について、ご説明していただきたいと思います。",
+    "text_length": 728,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        174
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-081",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "生活環境課長（池端昭一）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今回の補正に係る内容についてでございます。現在、稼働しておりますじん芥焼却場におきまして、炉内耐火物の点検調査を行ったところ、１号炉、２号炉ともに炉内の煙道、煙の道ですね、煙道の天井耐火物が欠落し、アンカー、断熱ボード及びケーシングが露出している状況でありまして、このまま使い続けますと、ケーシング、外側を覆う躯体なのですけれども、そこから高熱が漏れて危険性がありますことから、焼却炉の運転ができず、ゴミの受入処理に支障をきたす恐れがあります。市民生活にも影響を及ぼす可能性があるものであります。\nこのようなことから、新ごみ処理施設の供用開始までの間、施設の安全かつ安定的な運営を確保するため、早急に補修を行う必要が生じましたことから、１号炉及び２号炉ともに、耐火物の補修工事を行うものであります。",
+    "text_length": 349,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        176
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-082",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "点検をした結果、すぐにやらなければもたないという判断ですから、この中身についてはわかったのですけれども、点検作業はいつやられたのですか。",
+    "text_length": 68,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        178
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-083",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "生活環境課長（池端昭一）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "本年の１月と２月でございます。",
+    "text_length": 15,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        180
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-084",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "１月、２月に点検して、そのタイミングでわかっていたのなら、当初予算でどうだったのかなという、そういった判断もありますけれども、その辺、後でちょっと少し聞きたいと思いますけれども。\nそういった中で、このように老朽化していますから、常にいろいろな形で補修が出てきて、結構な金額になった年もあるのですよね。あと３年間ぐらい、ここは踏ん張らなければいけないところなのですけれども、いわゆる、今回の損傷に関して、その要因というか、原因ですね、どうしてこういうふうになってきたのか、当然、調査しているわけですから、その原因については、一応、確認として教えてください。",
+    "text_length": 277,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        182
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-085",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "生活環境課長（池端昭一）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今回、損傷した主な原因についてでございます。現在、稼働しておりますじん芥焼却場は、昭和５６年４月から稼働し、４５年経過している施設であります。これまで、大規模改修などによりまして、延命化に努めてきたところであります。\n今回、破損した煙道は、平成１４年に補修工事を施し、２３年が経過しておりますが、燃焼温度が８９０度と高温でありますことから、更に経年劣化によりまして損傷したものと推測するものでございます。\n以上です。",
+    "text_length": 208,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        184
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-086",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "こうやって老朽化している施設ですし、年数もたてば、どこでどういうタイミングでいくかわかりませんので、そこはやむを得ないものだと思いますが、いわゆる、この維持補修に関して、当初予算でも見ていますよね、これ以外に。ですから、今回、その当初予算で予定したもの等々を含めて、全体として、どのくらいの事業規模に、令和８年度はなるのかなと。そこが１点と、あと残り９年、１０年と、まだまだかかりますけど、そういった部分で、前に聞いた話では、ここを踏ん張れば、それほどかからないという話を聞いているのですけれども、そう言いながら点検すると、こうやって１億円に近い金額が出てくるのですけれども。いわゆる、今年度の全体的な予算額と、この後の見通しについて、併せてお伺いしておきたいと思います。",
+    "text_length": 336,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        186
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-087",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "生活環境課長（池端昭一）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "令和８年度の当初予算での整備工事の内容についてでございます。本年度につきましては、燃焼設備、耐火物の点検整備、給排水設備、計装設備等点検整備、それと、燃焼設備、金物、燃焼ガス、冷却設備整備、非常用発電機整備、空気圧縮機点検整備の五つの項目で整備工事を行う予定であります。\nなお、今回の補正予算に計上しております整備工事につきましては、当初予算で計上している整備工事の補修とは異なる箇所のため、新たな追加工事となっております。\n今後の閉炉までの補修についてでございますけれども、新ごみ処理施設の供用開始が令和１０年１０月からとなっております。このことから、現在の焼却場の閉炉は、令和１０年９月末を予定しております。その間の補修につきましては、閉炉に向けての点検整備を基本としているところでありまして、各種整備の点検整備及び補修の費用といたしまして、現時点の計画ではございますけれども、令和９年度が３，５９４万２，０００円、令和１０年度が３，０００万円程度見込んでいるところでございます。\nまた、今年度につきましては、当初予算で１億８，０００万円ほど計上しておりますことから、今回の補正を含めまして、２億６，０００万円程度になろうかなと思っております。\n　以上です。",
+    "text_length": 531,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        188
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-088",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "わかりました。やはり、当初で１億８，０００万円見込んでいて、更に調査をしたら８，０００万円追加になったと。不透明な部分はあるのですけれども、これは、これまでもあったことですし、やはり止めるわけにいかない大事な施設ですから、残りの１０年の１０月までですか、そこまでの間にも、今、ご説明いただいた範囲で収まれば大変うれしいことですけれども、ただ、そうでない場合についても、この辺についてしっかりとした対応をしていくべきだと思いますので、その辺、しっかりと対応に取り組んでいただきたいなと思います。\n合わせまして、このじん芥焼却場の補修工事を追加する一方で、冒頭でも言いましたけれども、当初予算措置をしていた資源再生センターで使用するプラスチック容器や段ボールの結束機の減額にこうなったわけですね。ですから、この辺について、減額した理由と言ったらいいのでしょうか、いや、予算措置したということは必要だからしたわけですよね。それが、減額にして組み替えたというふうには見えるのですけれども、予算上、非常に小さくしか動いていないから、いいのかなと思って、見過ごしてもいいのですけれども、本来必要だと思って措置した分ではないかなというふうに思うのですけれども、そういった中で、どういった判断で片方を減額措置されていたのかなという、そういったところについてお伺いしたいと思います。",
+    "text_length": 582,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        190
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-089",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "生活環境課長（池端昭一）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "予算措置しておりますプラスチック容器・段ボール結束機を減額した理由についてでございます。今回、補正予算として計上しておりますじん芥焼却場整備工事費８，８４８万４，０００円につきましては、焼却施設の安定稼働を維持し、市民生活に支障を来たさないため、緊急的に対応が必要となったものでございます。\n財源につきましては、厳しい財政状況を踏まえまして、新たな一般財源負担を可能な限り抑制する観点から、当初予算に計上しておりました資源再生センター用備品でありますプラスチック容器・ダンボール結束機の購入費用７，９６４万円につきまして、結束機の劣化の状況から、本来でありますと今年度の更新が望ましいところでございますけれども、市民生活の影響や事業の優先度を鑑みて、また、新年度が始まって間もない補正予算ということもあり、課内で再度、令和８年度予算を精査した結果、一部に不良箇所があるものの、現在、稼働しておりますので、結束機の購入予算を減額し、焼却炉の補修工事の財源へ振り替えたものでございます。\n以上です。",
+    "text_length": 447,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        192
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-090",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "そう言われると、なるほどなと言いたいところなのですけれども、先ほど冒頭でも確認したとおり、１月の段階の検査、調査で分かっているということは、ぎりぎり予算に間に合わせて、当初にそういった政策判断をすべきではなかったのかなと思います。それが３月以降、補正予算、当初予算を通して、いきなりの６月でこういった形の組み替えというのも、非常に、では、その当初予算審査は何だったのだろうなと。\n要するに、今回予定したプラスチック容器だとか段ボールの結束機についても、まだ何とかなるという判断をしたから組み替えましたということです。それでしたら、もう１年、始めから予算として待つことができなかったのかなと、そういうふうにも捉えられますので、やはり、必要なタイミングで対処すべきだということで、いわゆる限りある財源の中で予算措置をしてきたというふうに私は考えますので、本来であれば、この資源センターの整備についても減額はすべきではなくて、追加補正で今回の８，０００万円の分、やむを得ないという部分で挙げるべきではないかなと、担当課でそうやって、頑張って判断したことは評価しますけれども、市全体のアプローチとしてはそうではないと。どちらかというと、冒頭でやった基金の管理の中で、公共施設等の維持報酬基金等があるのですから、そういったものを充当してでも必要なものについては、適時、そのタイミングで予算を措置してやるべきではないかなというふうに感じます。\nですから、１年遅れると、変な言い方ですけれども、今回約７，０００万円ぐらいで見ていたものが、また物価高騰でその単価が上がる可能性もあるし、遅れたことによって、万が一、大丈夫だという判断をしたけれども、そこでトラブルが起きれば、いろいろな作業に支障が生じるわけですから、その点については、やはり予算措置のタイミングの大切さというか、当初予算でやったということが必要だから、皆さんが措置したという部分を最優先にしながら、どうあるべきかという考え方をしてほしかったなというふうに考えています。\n非常に課内で、限りある財源に対して、そういう精査をしたということは否定しませんし、苦しい中で頑張ったのだなという思いもありますが、ただ、今言ったように、そうではないのではないかなという一方の考え方もありますので、その辺についても、しっかり考えてもらいたいなと。\nどちらかというと、担当部署よりも、私はこれ、財政課であったり、市全体としてこういった部分の予算の組替えが正しいアプローチなのかどうかというところから、もっともっと、しっかり議論していただいて、やはり必要なものは措置するというスタイルのほうが正しいような気がしますけれども、その点、総合的な考え方になるかもしれませんけれども、少し考え方をお聞きしておきたいなと思います、お考えがあれば。これは、部長になりますか、財政課長になりますか、すいませんがお願いいたします。",
+    "text_length": 1222,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        194
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-091",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "総務部長（金田真司）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "ただいまお話のありました件につきましては、私も同じ認識でございます。何が大事かと言いますと、我がほうの財政のほうでは、やはり将来のこの人口減少下の財政運営がどうあるべきか、そういう、ちょっと先を見過ぎて、非常に堅実な財政運営をされているというのが、現状だと思うのですね。そこと、今、ご指摘のありましたようなところをしっかり整理しながらやっていきたいなというふうに思っております。\nいずれにいたしましても、先ほど基金のお話もありましたけれども、将来人口を踏まえたまちづくりに当たりましては、安定した行政サービスをしっかり私ども、つないでいくことが大事でございまして、先ほどご意見のありましたその基金の管理、適正管理はもちろんのこと、昨日、総務常任委員会でも基金の戦略的な運用についてもご議論いただきました。これもまた、自治体経営の要であると、そういうふうに認識してございます。\n議員もご承知のことと思いますけれども、私、今、手元に根室市の４１の基金の一覧を管理しています。もう一方で、根室市の財政収支の見通しも、ご承知と思いますけれども、これは、令和９年度から３９億円余りの財源不足が生じるわけでございまして、財政課のほうでは、歳出の厳しい見直しをもちろんやっていくのですけれども、それだけではなくて、昨日申し上げたような基金の戦略的な運用、運用益の確保。この入りのほうもアプローチしていくと。こういう多角的なアプローチの中で、長期的に地域医療の問題、先ほどお話のあった介護の福祉の人材確保の問題、さまざま、もっともっと人口減少が進めば、そういった問題もかなり強くまちづくりに影響が出てくると感じておりますので、そういった視点も持ちながら、この財政運営についてはしっかりやっていきたいと思っております。\n以上でございます。",
+    "text_length": 760,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        196
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-092",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "委員（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "将来見通しに関しては、やはりお金を管理する財政課が厳しい目線で見るというのは、私は大事なことだと思っていますから、そこは全く否定はしませんけれども、そういった、最近、議会の議論でもかなり突っ込んで、将来見通しは厳しいのだという言い方をしていただいていますので、そこを踏まえながら、それなので、今年のように当初で予算を持っていて、やろうと決めたものを落としてまで組み替えるのか、いや、そうではないのではないかと。このタイミングで必要だから、かなり厳しい中でそういう評価をして、予算措置をしたものであれば、何とかその事業を実現して、更に、今回のように特殊事情があるものについては、やはり別な財源対策をしながら、組み入れるというのが、将来にわたっても、私は正しいアプローチの感じがしています。\nただ、今、部長からも言われたとおり、この後の人口減少も踏まえた中で、またさまざまな公共施設整備、この１０年間の中で大きな事業が相当ありますから、そういったものをトータルで見たときに、財源不足がどうなっていくかと。先ほどお話しあったように、令和９年度は３９億円、４０億円近い財源不足が生じる可能性もあると。ただ、そうであれば、そこに向かって危機感を持った今後のやはり対応をしっかりやっていかなければいけませんし、そこに対する全体共通認識を持って、ある期間を持った対応・対策、しっかりしたマネジメントをしていかないと、これは相当厳しいことになると思います。\n私も、頂いた資料をベースにしながら、常に基金の残高、自分で資料を作って、おお、今、このくらいなら大丈夫だなという目線で見ていますけれども、確かに、ここまでは、前任で企画のほうを担当していましたから、ふるさと納税一つ取っても、潤沢にというか、計画以上な積立てができてきているなというふうに感じていますが、ただ、今年度、いわゆる市長の頭での説明では、１２２億円台ですから、１２５億円の目標に対しては若干落ちたということになれば、やはり、今後、ふるさと応援基金が潤沢に目標でいくかどうかも、非常に厳しいことを想定していったほうが、私はいいと思いますので、そうなれば、いろいろな意味で、財源確保対策ばかりではなくて、いわゆる財政課としての収支バランスの取り方について、先ほど言った４０億円近いお金をどう整理しながら、そこの財源確保、それと、圧縮できるものは圧縮していくとか、いろいろなことをやるべきだと。\nただ、繰り返しになりますけれども、予定したものを止めるというのは、物すごい判断だと思います、私は。ですから、今回こうやってやったことは、予算としては理解しますけれども、場合によっては、本当に必要であるのであれば、この後もう一度、整理・精査をされて、組み直しも含めて、将来見通しも当然あるのでしょうけれども、そこからしっかりやりながら、ここの整理・精査についてやっていただきたいなと。\n非常に厳しい状況だということは理解しましたが、そういった中で、担当部署の思いで、１年間我慢してでも、まずは、炉の管理のほうを最優先したいということも理解しましたので、そこは、これ以上は申しませんけれども、裏にはそういった視点もあるということだけ、ご理解いただいて、管理していただきたいと思います。よろしくお願いいたします。\nそれで、質問としては、全体これで終わりなのですけれども、ちょっと、当初予算書もそうなのですが、今回のこの予算書なのですけれども、従来、システム改修になりましたよね、今年から、だから新しいシステムになっているので、できないのか、できるのかも含めて、あるいは、お金をかければ改修できるのかもどうかなのですけれども、全体をこう見ていて、事業の「目」が出なくなったのです。補正予算をやるときに必ず、ここの、例えばじん芥焼却場でしたら、上のところに、何とかかんとか事業、幾ら増とか幾ら減、あとは、追加になるものについては、何々事業追加というような表示が出ていて、事業目的ごとに、いわゆる項の段階の中に一つ事業の目的が載っていたのですよね。それが、当初予算書でもなくなっています。非常に見づらくなっています。\n要するに、それぞれの予算書の中にある項目で、どんな事業で、幾ら予算措置しているのだと見えたのですよ、今まで。だから今回も、実は、補正予算の説明はちょっと都合悪くて、私は途中退席したと思うのですが、聞いていないのですよね。そうすると、これだけ見ると、何の事業の何の補正かというのは、何にも見えません。\nですから、今まで過去にやってきたものと比較して、やはりちょっと整理・精査していただいて、新しいシステムに変わったということは理解しますけれども、プログラムの改修、あとカスタマイズが可能かどうか、業者ともやはり調整していただいて、あと、やはり予算書として必要だった機能が落ちているということを、ちょっとやはり、もう一度見直していただきたいなと思います。新しくしたシステムでは、全く無理だというのであれば、どちらというと、そうであれば、資料の中に事業項目ごとの、何たら事業については幾ら補正、増ですとか、幾ら追加というのをやはり表示してもらうと、追加とあると、新規事業だなというふうに理解できながら、予算審査できているのですけれども、今回、そういう事業の目的が全く表示になっていません。こういったところも、いろいろな考え方があって、何十年も使ってきたシステムですから、それを使い続けるとは言えないですし、今、クラウド化されている中での対応ですし、どちらかというと、システムに合わせていくというのが、現状の考え方だということは理解しますが、非常に見づらいです。\nですから、この点について、もう一度、予算書の見方も含めて、ちょっとチェックしていただけないかなと。だめであれば、プラスアルファで１枚、そういったものを追加で、事項別明細に組み入れるようなことも、今後ぜひ検討していただきたいなと、これは要望になりますので、これ以上は言いませんので、よろしくお願いいたします。\nこれで終わりたいと思います。",
+    "text_length": 2519,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        198
+      ]
+    }
+  },
+  {
+    "id": "nemuro-685-1-093",
+    "municipality": "nemuro",
+    "council_id": 685,
+    "council_name": "令和 ８年 ６月 一般会計予算審査特別委員会",
+    "schedule_id": 1,
+    "schedule_name": "06月19日－01号",
+    "date": "2026-06-19",
+    "speaker": "副委員長（本田俊治）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "本田 俊治",
+    "member_faction": "市民クラブ",
+    "text": "（挨拶）　～　（拍手）",
+    "text_length": 11,
+    "source": {
+      "minutes_file": "data/nemuro/minutes/685.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        206
+      ]
+    }
+  }
+]

@@ -1,0 +1,1498 @@
+[
+  {
+    "id": "kitami-380-2-001",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "皆さん、おはようございます。この後、令和８年第２回臨時北見市議会が開催されますが、本臨時会は一般選挙後、最初の議会でありますので、議長が選挙されるまでの間、地方自治法第107条の規定により、年長の議員が臨時に議長の職務を行うことになっております。本日の出席議員中、安藤憲彦議員が年長議員でありますので、安藤議員に臨時議長をお願い申し上げます。\nそれでは、安藤議員、どうぞ議長席にお着き願います。\n　　　　　　　〔臨時議長着席〕",
+    "text_length": 213,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-002",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "西野寛明君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。新・北見、西野寛明でございます。よろしくお願いいたします。",
+    "text_length": 39,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        7
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-003",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "三浦誠志君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。新市政みらい、三浦誠志です。よろしくお願いします。",
+    "text_length": 35,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        8
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-004",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "平塚拓哉君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。開拓、平塚拓哉でございます。どうぞよろしくお願いします。",
+    "text_length": 38,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        9
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-005",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "佐藤健太君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。かけはしの佐藤健太と申します。よろしくお願いします。",
+    "text_length": 36,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-006",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "斉藤吏君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。公明党の斉藤吏でございます。よろしくお願い申し上げます。",
+    "text_length": 38,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        11
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-007",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "高坂奈月君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。市民・連合クラブの高坂奈月でございます。どうぞよろしくお願いいたします。",
+    "text_length": 46,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        12
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-008",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "髙橋宜嗣君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。次代、髙橋宜嗣でございます。どうぞよろしくお願いいたします。",
+    "text_length": 40,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        13
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-009",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "髙田有修君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。次代の髙田有修でございます。よろしくお願いいたします。",
+    "text_length": 37,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        14
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-010",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "吉田哲君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。次代の吉田哲です。よろしくお願いします。",
+    "text_length": 30,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        15
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-011",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "林裕君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。新市政みらいの林裕です。よろしくお願いいたします。",
+    "text_length": 35,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        16
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-012",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "高橋克博君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。新市政みらいの高橋克博です。よろしくお願いします。",
+    "text_length": 35,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        17
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-013",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "森谷隆文君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "かけはしの森谷隆文です。よろしくお願いします。",
+    "text_length": 23,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        18
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-014",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "三浦亨君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。市民・連合クラブの三浦亨です。よろしくお願いいたします。",
+    "text_length": 38,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        19
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-015",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "飯田修司君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。市民・連合クラブの飯田修司でございます。どうぞよろしくお願いいたします。",
+    "text_length": 46,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        20
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-016",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "中崎孝俊君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。次代、中崎孝俊です。どうぞよろしくお願いいたします。",
+    "text_length": 36,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        21
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-017",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "加城博志君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。次代、加城博志です。よろしくお願いいたします。",
+    "text_length": 33,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-018",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "木村則夫君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。新市政みらいの木村則夫です。どうぞよろしくお願いいたします。",
+    "text_length": 40,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        23
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-019",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "高橋善治君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。新市政みらいの高橋善治です。よろしくお願いいたします。",
+    "text_length": 37,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        24
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-020",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "田村淑江君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。新市政みらいの田村淑江でございます。どうぞよろしくお願いいたします。",
+    "text_length": 44,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        25
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-021",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "小野卓也君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "市民・連合クラブの小野卓也です。よろしくお願いいたします。",
+    "text_length": 29,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        26
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-022",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "浦西孝浩君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。市民・連合クラブ、浦西孝浩です。どうぞよろしくお願いいたします。",
+    "text_length": 42,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        27
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-023",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "長南幸子君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。市民・連合クラブの長南幸子でございます。よろしくお願いいたします。",
+    "text_length": 43,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        28
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-024",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "菊池豪一君",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。日本共産党北見市議会議員団、菊池豪一です。どうぞよろしくお願いいたします。",
+    "text_length": 47,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        29
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-025",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "市長（辻直孝君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。市長の辻直孝でございます。どうぞよろしくお願いいたします。\n　引き続き理事者の御挨拶をさせていただきますので、よろしくお願いいたします。",
+    "text_length": 78,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        31
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-026",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "副市長（武田雅弘君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。副市長の武田雅弘と申します。どうぞよろしくお願いいたします。",
+    "text_length": 40,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        32
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-027",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "端野自治区長（石原秀人君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。端野自治区長の石原秀人です。どうぞよろしくお願いいたします。",
+    "text_length": 40,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        33
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-028",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "常呂自治区長（土井伸行君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。常呂自治区長の土井伸行でございます。どうぞよろしくお願いいたします。",
+    "text_length": 44,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        34
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-029",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "留辺蘂自治区長（片平道浩君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "おはようございます。留辺蘂自治区長の片平道浩です。よろしくお願いいたします。",
+    "text_length": 38,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        35
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-030",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "総務部長（水落茂樹君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "総務部長の水落茂樹です。どうぞよろしくお願いいたします。",
+    "text_length": 28,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        36
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-031",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "企画財政部長（伊集院健介君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "企画財政部長の伊集院健介です。どうぞよろしくお願いいたします。",
+    "text_length": 31,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        37
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-032",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "総務部防災危機管理担当部長（関山英克君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "総務部防災危機管理担当部長の関山英克です。どうぞよろしくお願いいたします。",
+    "text_length": 37,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        38
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-033",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "市民環境部長（川島佳子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "市民環境部長の川島佳子です。どうぞよろしくお願いいたします。",
+    "text_length": 30,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        39
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-034",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "市民環境部環境衛生担当部長（渡辺達也君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "市民環境部環境衛生担当部長の渡辺達也です。よろしくお願いします。",
+    "text_length": 32,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        40
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-035",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "保健福祉部長（井上智之君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "保健福祉部長の井上智之です。どうぞよろしくお願いいたします。",
+    "text_length": 30,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        41
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-036",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "保健福祉部地域医療・保健担当部長（佐野智浩君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "保健福祉部地域医療・保健担当部長の佐野智浩でございます。よろしくお願いいたします。",
+    "text_length": 41,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        42
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-037",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "子ども未来部長（奥原親雄君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "子ども未来部長の奥原親雄です。どうぞよろしくお願いいたします。",
+    "text_length": 31,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        43
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-038",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "農林水産部長（荒川喜寛君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "農林水産部長の荒川喜寛です。どうぞよろしくお願いいたします。",
+    "text_length": 30,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        44
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-039",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "商工観光部長（深瀬憲永君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "商工観光部長の深瀬憲永です。どうぞよろしくお願いいたします。",
+    "text_length": 30,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        45
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-040",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "都市建設部長（中田孝一君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "都市建設部長の中田孝一です。どうぞよろしくお願いいたします。",
+    "text_length": 30,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        46
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-041",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "総務部次長（津嘉田雅人君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "総務部次長、津嘉田雅人でございます。どうぞよろしくお願いいたします。",
+    "text_length": 34,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        47
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-042",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "教育長（阿部実君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "教育長の阿部実でございます。どうぞよろしくお願いいたします。",
+    "text_length": 30,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        48
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-043",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "公営企業管理者（山田孝雄君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "公営企業管理者の山田孝雄です。どうぞよろしくお願いいたします。",
+    "text_length": 31,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        49
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-044",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "監査委員（船戸清司君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "代表監査委員の船戸清司です。よろしくお願いします。",
+    "text_length": 25,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        50
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-045",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "第一・第二農業委員会事務局長（中嶋正弘君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "第一農業委員会並びに第二農業委員会事務局長の中嶋正弘です。どうぞよろしくお願いいたします。",
+    "text_length": 45,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        51
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-046",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "学校教育部長（宮川真一君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "学校教育部長の宮川真一です。どうぞよろしくお願いいたします。",
+    "text_length": 30,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        52
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-047",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "社会教育部次長（境達也君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "社会教育部長の代理で社会教育部次長の境達也です。どうぞよろしくお願いいたします。",
+    "text_length": 40,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        53
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-048",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "上下水道局長（山田隆宴君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "上下水道局長の山田隆宴と申します。どうぞよろしくお願いいたします。",
+    "text_length": 33,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        54
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-049",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "選挙管理委員会事務局長（森下博幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "選挙管理委員会事務局長の森下博幸と申します。どうぞよろしくお願いいたします。\n\n　　　　　午前１０時０９分　開　会",
+    "text_length": 57,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        55
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-050",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "市長（辻直孝君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "〔登壇〕　皆さん、おはようございます。本日、ここに令和８年第２回臨時市議会が開会されるに当たり、提案いたしております諸議案の説明に入ります前に、一言御挨拶を申し上げます。\n　議員の皆様におかれましては、さきの市議会議員選挙において市民の皆様の御支持を受けられ、御当選されましたことを心からお喜び申し上げますとともに、今後より一層の御活躍を御祈念申し上げる次第であります。\n　さて、新年度を迎えて、また市議会議員の改選が行われてから初めての議会でもありますので、私の市政運営に対する基本的な考え方などについて若干申し上げたいと思います。\n　我が国の経済状況は、依然としてエネルギー価格の高騰や円安、人件費の上昇などを背景とした食料品や製造品をはじめとする物価高騰が続いており、市民生活に大きな影響を与えている状況にあります。このため、現在本市におきましては国の令和７年度補正予算における物価高騰対応重点支援地方創生臨時交付金を活用し、全市民を対象に本年９月末まで御使用いただける生活応援商品券4,000円分を配布するとともに、75歳以上の方などにはこれに2,000円分を加えて配布し、物価高騰への迅速な対応を進めております。\n　こうした足元の生活支援に取り組む一方で、将来にわたり市民の皆様が安心して暮らし続けることのできるまちを維持していくためには、中長期的な視点に立った市政運営が不可欠であります。今年度は、北見市財政健全化計画における集中健全化期間の２年目として初年度の取組の状況を丁寧に確認するとともに、市民の皆様の御意見も伺いながら引き続き歳出の適正化と歳入の確保を両輪として、強い決意の下、財政健全化に向き合い、着実に前に進めてまいります。とりわけ持続可能な市政運営を確立していくためには、歳出の見直しと併せて歳入をいかに確保し、将来につなげていくかという視点が極めて重要であります。\n　ふるさと納税につきましては、本市の魅力を全国に発信する重要な手段であると同時に、歳入を支える大きな柱の一つであり、昨年度につきましては50億円の寄附獲得という高い目標を掲げ、取組を進めてまいりましたが、結果として全国から総額約49億7,000万円という寄附を賜りましたこと、また返礼品事業者の皆様の御協力にこの場をお借りいたしまして深く感謝を申し上げる次第であります。今年度におきましても、返礼品の充実など事業者の皆様と力を合わせながら寄附者の皆様に選ばれる取組をさらに推進し、同じく50億円の寄附獲得という目標の実現に向け、私が先頭に立ち、全職員と共に一丸となってさらなる努力と挑戦を続け、本市の持続的な発展につなげてまいります。\n　ただいま申し上げました基本的な考え方の下、知恵を働かせ、創意と工夫を凝らし、財政健全化との両立をしっかりと図りながら、本市の強みを最大限に生かし、第２期北見市総合計画を着実に推進すべく全身全霊をかけて取り組んでまいります。\n　今後の市政の推進に当たり、改めまして議員の皆様、市民の皆様の御支援、御協力を心からお願い申し上げ、御挨拶とさせていただきます。どうぞよろしくお願いいたします。",
+    "text_length": 1309,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        58
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-051",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "御報告を申し上げます。ただいまの出席議員数は24名であります。所用により合田議員は欠席される旨届出がありました。\n　次に、本日の議事日程表をお手元に配付いたしてございます。\n　以上であります。",
+    "text_length": 96,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        60
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-052",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "それでは、ただいまからお名前を申し上げますので、順次投票願います。\n　１番、西野議員、２番、三浦誠志議員、３番、平塚議員、４番、佐藤議員、５番、斉藤議員、６番、高坂議員、７番、髙橋宜嗣議員、８番、髙田議員、９番、吉田議員、10番、林議員、11番、高橋克博議員、12番、森谷議員、14番、三浦亨議員、15番、飯田議員、16番、中崎議員、17番、加城議員、18番、木村議員、19番、高橋善治議員、20番、田村議員、21番、安藤議員、22番、小野議員、23番、浦西議員、24番、長南議員、25番、菊池議員。",
+    "text_length": 250,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        67
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-053",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "議長就任の御挨拶は、副議長選挙後に副議長と共に行っていただくことにいたしたいと思いますので、よろしくお願い申し上げます。",
+    "text_length": 60,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        73
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-054",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "それでは、ただいまからお名前を申し上げますので、順次投票願います。\n　１番、西野議員、２番、三浦誠志議員、３番、平塚議員、４番、佐藤議員、５番、斉藤議員、６番、高坂議員、７番、髙橋宜嗣議員、８番、髙田議員、９番、吉田議員、10番、林議員、11番、高橋克博議員、12番、森谷議員、14番、三浦亨議員、15番、飯田議員、16番、中崎議員、17番、加城議員、18番、木村議員、19番、高橋善治議員、20番、田村議員、21番、安藤議員、22番、小野議員、23番、浦西議員、24番、長南議員、25番、菊池議員。",
+    "text_length": 250,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        83
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-055",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "それでは、ただいま副議長が決定いたしましたので、ここで議長並びに副議長の就任の御挨拶がございます。\n　　　　　　　〔正・副議長登壇〕",
+    "text_length": 66,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        89
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-056",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "御報告を申し上げます。ただいま議員提出議案第２号をお手元に配付いたしてございます。\n　以上であります。",
+    "text_length": 51,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        92
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-057",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "それでは、各常任委員会の所属議員のお名前を申し上げます。\n　まず、総務教育常任委員会、木村則夫議員、田村淑江議員、浦西孝浩議員、吉田哲議員、森谷隆文議員、西野寛明議員。\n　次に、福祉民生常任委員会、安藤憲彦議員、三浦亨議員、高坂奈月議員、髙田有修議員、斉藤吏議員、菊池豪一議員。\n　次に、産業経済常任委員会、林裕議員、三浦誠志議員、長南幸子議員、加城博志議員、合田悦子議員、平塚拓哉議員。\n　次に、建設上下水道常任委員会、高橋善治議員、飯田修司議員、小野卓也議員、中崎孝俊議員、髙橋宜嗣議員、佐藤健太議員。\n　以上であります。",
+    "text_length": 263,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        98
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-058",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "総務教育常任委員会委員長（吉田哲君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": "吉田　哲",
+    "member_faction": "次代",
+    "text": "誠に僣越とは存じますが、ただいま選任いただきました常任委員会の委員長を代表いたしまして、一言御挨拶を申し上げます。\n　急速に進む人口減少や少子高齢化社会の中で、これからもオホーツク圏域の中核都市として、さらなる市政の発展と豊かな市民生活の実現を目指し、行政事務の調査、審査機関として各常任委員会が十分に役割を果たし、市民の意思を市政に反映させるよう、誠心誠意努力をいたす所存でございます。議員の皆様、また理事者の皆様におかれましては、様々な委員会活動に対し、御理解と御協力を賜りますよう切にお願い申し上げまして、甚だ簡単ではございますが、御挨拶に代えさせていただきたいと思います。どうぞよろしくお願いします。〔拍手〕",
+    "text_length": 308,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        105
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-059",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "御報告を申し上げます。ただいま各常任委員会の所管事項調査に関わる閉会中継続調査申出書をお手元に配付いたしてございます。\n　以上であります。",
+    "text_length": 69,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        108
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-060",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "それでは、議会運営委員会の所属議員のお名前を申し上げます。\n　木村則夫議員、高橋善治議員、三浦亨議員、長南幸子議員、髙橋宜嗣議員。\n　以上であります。",
+    "text_length": 75,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        111
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-061",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "議会運営委員会委員長（木村則夫君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": "木村　則夫",
+    "member_faction": "新市政みらい",
+    "text": "〔登壇〕　このたび議会運営委員会の委員長に御選任いただきましたことに対し、心から厚くお礼を申し上げる次第であります。\n　今後におきましても民主的で円滑な議会運営の一助となるよう、委員一丸となって努めてまいる所存でございますので、議員各位におかれましては御理解と御協力を賜りますよう心からお願いを申し上げまして、誠に簡単でございますが、御挨拶に代えさせていただきます。どうぞよろしくお願いいたします。〔拍手〕",
+    "text_length": 203,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        118
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-062",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "事務局長（岡田和広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "御報告を申し上げます。ただいま議会運営委員会の所管事項調査に関わる閉会中継続調査申出書をお手元に配付いたしてございます。\n　以上であります。",
+    "text_length": 70,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        121
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-063",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "市長（辻直孝君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "〔登壇〕　それでは、議案書１ページ、議案第１号監査委員の選任について御説明申し上げます。\n　議員のうちから選任いたします監査委員に飯田修司議員を選任いたしたく、地方自治法第196条第１項の規定により議会の同意を求めるものであります。\n　なお、飯田修司議員は北見市議会議員として市政発展に尽力され、議長を務められるなど、御活躍されてこられた方であります。\n　以上で提案いたしております議案の説明を終わらせていただきますが、よろしく御審議の上、御決定くださいますようお願い申し上げます。",
+    "text_length": 241,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        129
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-064",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "15番（飯田修司君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "飯田　修司",
+    "member_faction": "市民・連合クラブ",
+    "text": "〔登壇〕　ただいま監査委員の選任に当たり、議員各位の御理解を賜り、選任の同意をいただき、心から厚くお礼申し上げます。\n　北見市の令和８年度の当初予算は1,205億円余りであり、この行財政を監査するに当たり、その職責の重さを痛感いたしております。議員各位、理事者の皆様の御協力を賜りながら、誠心誠意その職務に精励してまいる所存でございますので、皆様にはさらなる御指導を賜りますよう心からお願い申し上げて、御挨拶に代えさせていただきます。どうぞよろしくお願いいたします。〔拍手〕",
+    "text_length": 237,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        133
+      ]
+    }
+  },
+  {
+    "id": "kitami-380-2-065",
+    "municipality": "kitami",
+    "council_id": 380,
+    "council_name": "令和 ８年  ４月 臨時会（第２回）",
+    "schedule_id": 2,
+    "schedule_name": "04月22日－01号",
+    "date": "2026-04-22",
+    "speaker": "市長（辻直孝君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "〔登壇〕　それでは、提案いたしております議案第２号の補正予算の内容及び議案第３号の議決案件につきまして御説明いたします。\n　初めに、議案第２号令和８年度一般会計補正予算についてでありますが、議案書２ページ、補正予算説明書では７ページ、第３款民生費の児童福祉総務費では、長期化する物価高の影響を強く受けているゼロ歳から高校生年代までの子供がいる世帯に対し、子供１人当たり２万円を給付する物価高対応子育て応援手当の令和８年度の給付に要する経費について、国補助金を財源に計上いたしました。\n　歳入につきましては、今回補正計上いたしました歳出に関連するものでありますので、説明を省略させていただきます。\n　この結果、一般会計では3,642万8,000円の追加となり、補正後の予算規模は783億3,242万8,000円となるものであり、また全会計の補正後の予算規模では1,206億634万円となるものであります。\n　以上で補正予算の説明を終わらせていただき、次に議案書４ページ、議案第３号北見市税条例の一部を改正する条例の専決処分についてでありますが、本年３月に地方税法等の一部を改正する法律が可決、成立いたしましたことに伴い、その内容に準じて北見市税条例の一部について改正を行ったものであります。\n　改正の主なものといたしましては、個人市民税につきまして、肉用牛の売却による事業所得の課税の特例について適用期限の３年間延長、軽自動車税につきまして、環境性能割を令和８年３月31日をもって廃止し、現行の種別割を軽自動車税とするものであります。\n　なお、本条例につきましては施行期日の関係から急を要するため、地方自治法第179条第１項の規定に基づき、本年３月31日をもって専決処分をし、公布いたしましたので、同条第３項の規定により御報告申し上げ、承認を求めるものであります。\n　以上で提案いたしております議案の説明を終わらせていただきますが、よろしく御審議の上、御決定くださいますようお願い申し上げます。",
+    "text_length": 846,
+    "source": {
+      "minutes_file": "data/kitami/minutes/380.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        135
+      ]
+    }
+  }
+]

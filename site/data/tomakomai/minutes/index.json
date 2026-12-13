@@ -1,5 +1,18 @@
 [
   {
+    "council_id": 299,
+    "name": "令和 ８年 第２０回定例会（９月）",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "299.json",
+    "schedule_count": 5,
+    "start_date": "2026-09-03",
+    "end_date": "2026-09-11",
+    "sort_date": "2026-09-11",
+    "date_precision": "day"
+  },
+  {
     "council_id": 298,
     "name": "令和 ８年 第１９回定例会（６月）",
     "year": "2026",
