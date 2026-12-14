@@ -3,7 +3,7 @@ import { appendSearchQueryToHref, joinedQuerySuggestion, validateSearchQueryLimi
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { findMinutes, hasFollowingReply, locateMinute, minuteAnchor, readingRange, searchTerms } from "../src/components/MinutesNavigation.ts";
-import { buildMinutesCitation, getMinutesSource } from "../src/lib/minutesSource.ts";
+import { buildMinutesCitation, getMinutesCatalogSource, getMinutesSource } from "../src/lib/minutesSource.ts";
 import { latestKnownMeetingDate, minutesDateLabel } from "../src/lib/minutesIndexPresentation.ts";
 
 function read(city, id) {
@@ -165,4 +165,10 @@ test("直近の開催日は一覧の順序・検索データの生成日によ�
   const entries = [{ start_date: "2026-03-02", end_date: "2026-03-26" }, { start_date: "2026-06-01", end_date: "2026-06-16" }];
   assert.equal(latestKnownMeetingDate(entries), "2026年6月16日");
   assert.equal(latestKnownMeetingDate([...entries, {end_date:"2026-09-30",date_precision:"month"}]), "2026年9月");
+});
+
+test("日高町の出典は北海道日高町が案内する会議録検索へつながる", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../data/municipalities.json", import.meta.url), "utf8"));
+  const row = catalog.find(entry => entry.slug === "hidaka");
+  assert.equal(getMinutesCatalogSource(row).url, "https://ssp.kaigiroku.net/tenant/hidakahokkaido/pg/index.html");
 });

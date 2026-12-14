@@ -7,6 +7,7 @@ import re
 import sys
 import tempfile
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -169,6 +170,59 @@ def get_body(tenant, info):
     return data
 
 
+# 2026-12-14 の公式一覧と既存資料の照合結果。公開済み ID と恒久リンクは維持する。
+# None は現行一覧に後継のない保存資料。新旧両方の登場、別の改番、年・名称の変更は再確認する。
+REVIEWED_IDS = {
+    ("asahikawa", 529): {312: None, 314: None},
+    ("ashibetsu", 530): {461: 505, 483: 506, 489: 507, 490: 508},
+    ("hidaka", 71): {
+        236: 106, 237: 107, 238: 108, 239: 109, 240: 110, 241: 111, 242: 112,
+        243: 113, 244: 114, 245: 115, 246: 116, 247: 117, 248: 118, 249: 119, 250: 120,
+    },
+}
+
+
+def meeting_name(entry):
+    return "".join(unicodedata.normalize("NFKC", entry["name"]).split())
+
+
+def new_ids(slug, tenant, index, official, years):
+    local = {number(item["council_id"]): item for item in index}
+    if not local or len(local) != len(index):
+        raise CheckError("掲載済み会議の一覧が空または重複")
+    reviewed = REVIEWED_IDS.get((slug, tenant), {})
+    if any(k not in local and v in official for k, v in reviewed.items()):
+        raise CheckError("改番前の保存資料を確認できません")
+    matched = set()
+    retained = set()
+    for cid, entry in local.items():
+        year = str(entry["year"])
+        if year not in years and cid not in official:
+            continue
+        name = meeting_name(entry) if cid in reviewed else None
+        if name is not None:
+            retained.add((year, name))
+        if cid in official:
+            if (official[cid]["year"] != year or reviewed.get(cid) in official or
+                    (name is not None and name != meeting_name(official[cid]))):
+                raise CheckError("既存会議の年または会議番号が不一致")
+            continue
+        if cid not in reviewed:
+            raise CheckError("既存会議の一部が公式一覧と不一致")
+        replacement = reviewed[cid]
+        if replacement is None:
+            continue
+        successor = official.get(replacement)
+        if (not successor or replacement in local or replacement in matched or
+                successor["year"] != year or meeting_name(successor) != name):
+            raise CheckError("確認済みの新旧会議番号と今回の公式一覧が不一致")
+        matched.add(replacement)
+    fresh = sorted(official.keys() - local.keys() - matched)
+    if any((official[k]["year"], meeting_name(official[k])) in retained for k in fresh):
+        raise CheckError("保存済み会議と同年同名の新規番号は要確認")
+    return fresh
+
+
 def plan(root, row, years):
     slug, tenant = row["slug"], row["tenant_id"]
     rel = f"data/{slug}/minutes/index.json"
@@ -177,14 +231,8 @@ def plan(root, row, years):
         raise CheckError("収集元と公開用の一覧が不一致")
     row["index_sha256"] = sha(raw)
     index = json.loads(raw)
-    local = {number(item["council_id"]): str(item["year"]) for item in index}
-    if not local or len(local) != len(index):
-        raise CheckError("掲載済み会議の一覧が空または重複")
     official = listing(tenant, years)
-    if any(official.get(cid, {}).get("year") != year for cid, year in local.items()
-           if year in years or cid in official):
-        raise CheckError("既存会議の一部が公式一覧と不一致")
-    ids = sorted(official.keys() - local.keys())
+    ids = new_ids(slug, tenant, index, official, years)
     if len(ids) > 20:
         raise CheckError("新規候補が多いため保留")
     return official, ids

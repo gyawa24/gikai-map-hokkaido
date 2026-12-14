@@ -220,5 +220,65 @@ class FetchTests(unittest.TestCase):
         self.failed()
 
 
+class ReviewedMeetings(unittest.TestCase):
+    years = {"2025", "2026"}
+
+    def old(self, slug):
+        return json.loads((fetch.ROOT / "data" / slug / "minutes/index.json").read_bytes())
+
+    def current(self, slug, tenant):
+        result = {}
+        for m in self.old(slug):
+            if m["year"] not in self.years:
+                continue
+            key = fetch.REVIEWED_IDS[slug, tenant].get(m["council_id"], m["council_id"])
+            if key:
+                result[key] = dict(m, council_id=key, name=fetch.meeting_name(m))
+        return result
+
+    def test_reissued_meetings_keep_existing_ids(self):
+        for slug, tenant in fetch.REVIEWED_IDS:
+            official = self.current(slug, tenant)
+            old = self.old(slug)
+            self.assertEqual(fetch.new_ids(slug, tenant, old, official, self.years), [])
+            official[99999] = {"name": "令和8年 新しい臨時会", "year": "2026"}
+            self.assertEqual(fetch.new_ids(slug, tenant, old, official, self.years), [99999])
+
+    def test_reject_unreviewed_changes(self):
+        old = self.old("ashibetsu")
+        official = self.current("ashibetsu", 530)
+        for changed in [
+            {**official, 461: official[505]}, {**official, 999: official[505]},
+            {**official, 505: dict(official[505], name="別の会議")},
+            {**official, 505: dict(official[505], year="2026")},
+            {k: v for k, v in official.items() if k != 505},
+        ]:
+            with self.assertRaises(fetch.CheckError):
+                fetch.new_ids("ashibetsu", 530, old, changed, self.years)
+        with self.assertRaises(fetch.CheckError):
+            fetch.new_ids("ashibetsu", 529, old, official, self.years)
+        with self.assertRaises(fetch.CheckError):
+            fetch.new_ids("ashibetsu", 530, [r for r in old if r["council_id"] != 461], official, self.years)
+
+    def test_restored_id_cannot_be_added_again_under_another_number(self):
+        for slug, tenant, cid in [("asahikawa", 529, 312), ("ashibetsu", 530, 461)]:
+            with self.subTest(slug=slug):
+                old = self.old(slug)
+                official = self.current(slug, tenant)
+                official.pop(fetch.REVIEWED_IDS[slug, tenant][cid], None)
+                official[cid] = next(m for m in old if m["council_id"] == cid)
+                self.assertEqual(fetch.new_ids(slug, tenant, old, official, self.years), [])
+                official[99999] = dict(official[cid], council_id=99999)
+                with self.assertRaises(fetch.CheckError):
+                    fetch.new_ids(slug, tenant, old, official, self.years)
+
+    def test_retained_archive_cannot_be_duplicated(self):
+        old = self.old("asahikawa")
+        official = self.current("asahikawa", 529)
+        official[99999] = next(m for m in old if m["council_id"] == 312)
+        with self.assertRaises(fetch.CheckError):
+            fetch.new_ids("asahikawa", 529, old, official, self.years)
+
+
 if __name__ == "__main__":
     unittest.main()

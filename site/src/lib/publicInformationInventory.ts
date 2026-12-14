@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getAvailableCityCapabilityKeys, getCityCapability } from "@/lib/cityCapabilities";
+import { getMinutesCatalogSource } from "@/lib/minutesSource";
 import type { Municipality } from "@/lib/municipalities";
 import { getMunicipalities } from "@/lib/municipalities";
 
@@ -136,7 +137,7 @@ function sourceFor(entry: Municipality, hasMinutes: boolean): {
   if (entry.system === "dnp" && entry.tenant_id != null) {
     return {
       label: "公式会議録検索",
-      href: `https://ssp.kaigiroku.net/tenant/${entry.slug}/MinuteBrowse.html`,
+      href: getMinutesCatalogSource(entry)?.url ?? null,
       note: "会議録検索システムから取得",
     };
   }
