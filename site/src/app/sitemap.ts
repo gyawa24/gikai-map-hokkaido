@@ -1,3 +1,4 @@
+import { speakerDirectory } from "@/lib/speakerDirectory";
 import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
@@ -85,6 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (capabilities.minutes) {
       entries.push(toEntry(`/${city}/minutes`, "weekly", 0.8));
       if (municipality.minutes_access !== "restricted") {
+        if (speakerDirectory(city)) entries.push(toEntry(`/${city}/minutes/speakers`, "weekly", 0.7));
         for (const topic of getCityTopics(city)) {
           entries.push(toEntry(`/${city}/minutes/topics/${topic.key}`, "weekly", 0.7));
         }

@@ -22,12 +22,13 @@ gijiroku.com（会議録センター「Discuss」系）対応 汎用会議録ス
 """
 
 import argparse
+import codecs
 import json
 import re
 import sys
 import time
 from pathlib import Path
-from urllib.parse import unquote, urlencode
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 
 import requests
 
@@ -69,14 +70,36 @@ def base_url(slug: str, municipalities: dict | None = None) -> str:
     return f"https://{slug}.gijiroku.com/voices/"
 
 
+def _decode_cp932_extension(error: UnicodeDecodeError) -> tuple[str, int]:
+    # CP932 全体で読むと、従来の波ダッシュ等の正常な文字も別の符号位置に変わる。
+    # Shift_JIS で読めなかった箇所に限り、丸数字や異体字の拡張2バイトを復元する。
+    pair = error.object[error.start:error.start + 2]
+    if len(pair) != 2 or pair[0] not in (0x87, 0xED, 0xEE, 0xFA, 0xFB, 0xFC):
+        raise error
+    char = pair.decode("cp932", errors="strict")
+    if len(char) != 1:
+        raise error
+    return char, error.start + 2
+
+
+codecs.register_error("iwamizawa_cp932_extension", _decode_cp932_extension)
+
+
+def decode_gijiroku_html(raw: bytes, url: str = "") -> str:
+    source = urlsplit(url)
+    if (source.scheme == "https" and source.netloc == "iwamizawa-gikai.gijiroku.com"
+            and source.path == "/voices/cgi/voiweb.exe" and parse_qs(source.query).get("ACT") == ["203"]):
+        return raw.decode("shift_jis", errors="iwamizawa_cp932_extension")
+    return raw.decode("shift_jis", errors="replace")
+
+
 def get_shiftjis(url: str, retries: int = 3) -> str:
     last = None
     for i in range(retries):
         try:
             r = requests.get(url, headers=HEADERS, timeout=20)
             r.raise_for_status()
-            r.encoding = "shift_jis"
-            return r.text
+            return decode_gijiroku_html(r.content, url)
         except Exception as e:
             last = e
             time.sleep(2.0 * (i + 1))

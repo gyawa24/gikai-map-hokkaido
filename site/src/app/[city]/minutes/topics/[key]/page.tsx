@@ -23,13 +23,13 @@ async function readTopic({params, searchParams}: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const {municipality:m, topic, rows, page, url} = await readTopic(props);
+  const {municipality:m, topic, rows, page, url, source} = await readTopic(props);
   const words = topic.forms.map(form => "「" + form + "」").join("、");
   const names = [...new Set(rows.map(r => r.speaker))].slice(0,3).join("、");
   return buildPageMetadata({
     title: m.council_name + "の「" + topic.term + "」に関する発言" + (page > 1 ? "（" + page + "ページ目）" : ""),
-    description: m.council_name + "で" + words + "を含む質問・答弁は、収録した" +
-      topic.meetings + "会議で" + topic.count + "件。" + names + "などの発言を開催日・会議名とともに掲載し、該当箇所の原文と公式会議録を案内します。",
+    description: m.council_name + "で" + words + "を含む" + (source ? "発言" : "質問・答弁") + "は、収録した" +
+      topic.meetings + "会議で" + topic.count + "件。" + names + "などの発言を開催日・会議名とともに抜粋し、出典の会議録を案内します。",
     path: url,
   });
 }
@@ -42,7 +42,7 @@ function displayDate(iso:string) {
 }
 
 export default async function CityTopicPage(props: Props) {
-  const {municipality:m, topic, rows, page, total, url} = await readTopic(props);
+  const {municipality:m, topic, rows, page, total, url, source} = await readTopic(props);
   const base = "/" + m.slug + "/minutes";
   const search = "/search?" + new URLSearchParams({
     q:topic.forms.join(" "), city:m.slug, source:"minutes", ...(topic.forms.length > 1 ? {op:"or"} : {}),
@@ -66,24 +66,25 @@ export default async function CityTopicPage(props: Props) {
     <header className="mb-4 mt-2">
       <h1 className="text-2xl font-bold leading-snug text-[#1B3A6B]">{m.council_name}の「{topic.term}」に関する発言</h1>
       <p className="mt-2 text-base text-[#4A5568]">
-        <strong className="text-[#1B3A6B]">{topic.meetings}会議で{topic.count.toLocaleString("ja-JP")}件</strong>の質問・答弁が見つかりました。
+        <strong className="text-[#1B3A6B]">{topic.meetings}会議で{topic.count.toLocaleString("ja-JP")}件</strong>の{source ? "発言" : "質問・答弁"}が見つかりました。
       </p>
       <p className="mt-1 text-sm leading-relaxed text-[#4A5568]">
         {topic.forms.length > 1 && <>「{topic.forms.join("」「")}」のいずれかを含む発言を、表記が複数あっても1件と数えています。</>}
-        開催日の新しい順に、最初に語句が出てくる箇所を抜粋しています。発言者は会議録の表記です。
+        開催日の新しい順に、最初に語句が出てくる箇所を抜粋しています。{source ? source.notice + "議長などの進行を除き、質問と答弁は区別していません。" : "発言者は会議録の表記です。"}
       </p>
       <div className="flex flex-wrap gap-x-5">
         <MinutesSourceLink source={getMinutesCatalogSource(m)} />
+        {source && <a href={base + "/speakers?" + new URLSearchParams({q:topic.forms.join(" "), op:"or"})} className={link}>発言者名で絞り込む</a>}
         <a href={search} className={link}>この議会の議事録を検索</a>
       </div>
     </header>
     {total > 1 && <p className="mb-2 text-right text-sm text-[#4A5568]">{page} / {total} ページ</p>}
     <div className="space-y-5">
       {rows.map((r,i) => {
-        const href = base + "/" + r.id + "/records/" + r.part + "#minute-" + r.schedule + "-" + r.minute;
+        const href = r.sourceUrl || base + "/" + r.id + "/records/" + r.part + "#minute-" + r.schedule + "-" + r.minute;
         const parts = r.quote.split(mark);
         const showHeading = !i || rows[i-1].id !== r.id || rows[i-1].schedule !== r.schedule;
-        return <div key={href}>
+        return <div key={href + ":" + r.minute}>
           {showHeading && <h2 className="mb-2 mt-6 flex flex-wrap items-baseline gap-x-3 text-base font-semibold text-[#1B3A6B]">
             <time dateTime={r.date}>{displayDate(r.date)}</time>
             <a href={base + "/" + r.id} className="text-sm font-normal text-[#2A5298] underline underline-offset-4">{r.meeting}</a>
@@ -97,7 +98,12 @@ export default async function CityTopicPage(props: Props) {
               {parts.map((part,j) => j % 2 ? <mark key={j} className="bg-[#FDEBAA] text-inherit">{part}</mark> : part)}
             </blockquote>
             <div className="mt-1 text-right">
-              <a href={href} className={link} aria-label={displayDate(r.date) + " " + r.speaker + "の発言を原文で読む"}>この発言を原文で読む <span aria-hidden="true">　→</span></a>
+              {source && r.sourceUrl ? (
+                <div className="flex flex-wrap justify-end gap-x-5">
+                  <a className={link} href={base + "/speakers?" + new URLSearchParams({speaker:r.speaker})}>同じ発言者名で探す</a>
+                  <MinutesSourceLink source={{url:r.sourceUrl,label:source.label}} />
+                </div>
+              ) : <a href={href} className={link} aria-label={displayDate(r.date) + " " + r.speaker + "の発言を原文で読む"}>この発言を原文で読む <span aria-hidden="true">　→</span></a>}
             </div>
           </article>
         </div>;

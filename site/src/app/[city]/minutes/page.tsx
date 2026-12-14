@@ -1,3 +1,4 @@
+import { speakerDirectory } from "@/lib/speakerDirectory";
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
@@ -194,6 +195,7 @@ export default async function CityMinutesPage({
   };
 
   const topics = getCityTopics(city);
+  const finder = speakerDirectory(city);
   const groups = [...new Set(topics.map(t => t.group))];
   return (
     <div className="mx-auto w-full max-w-3xl">
@@ -216,10 +218,18 @@ export default async function CityMinutesPage({
         <MinutesSourceLink source={officialSource} />
       </section>
 
+      {finder && (
+        <section className="mb-4 rounded-xl border border-[#CBD5E0] bg-white px-4 py-3">
+          <a href={`/${city}/minutes/speakers`} className="inline-flex min-h-11 items-center font-bold text-[#2A5298] underline underline-offset-4">
+            発言者名・役職とキーワードで探す　→
+          </a>
+          <p className="text-sm leading-relaxed text-[#4A5568]">本会議{finder.days.length}日分の発言が対象です。{finder.source.notice}</p>
+        </section>
+      )}
       {topics.length > 0 && (
         // #topics へ戻るとブラウザが描画直後に open を付けるため、ネイティブの開閉状態を尊重する。
         <details suppressHydrationWarning className="mb-5 rounded-xl border border-[#CBD5E0] bg-white px-4 py-1">
-          <summary className="cursor-pointer py-3 font-bold text-[#1B3A6B]">話題から質問・答弁を探す
+          <summary className="cursor-pointer py-3 font-bold text-[#1B3A6B]">{finder ? "話題から発言を探す" : "話題から質問・答弁を探す"}
             <span className="ml-2 text-sm font-normal text-[#4A5568]">{groups.length}分野・{topics.length}テーマ</span>
           </summary>
           <div id="topics" className="scroll-mt-32">
@@ -227,7 +237,7 @@ export default async function CityMinutesPage({
               {groups.map((group,i) => <a key={group} href={`#topic-group-${i}`}
                 className="inline-flex min-h-11 items-center font-semibold text-[#2A5298] underline underline-offset-4">{group}</a>)}
             </nav>
-            <p className="mb-4 text-sm text-[#4A5568]">2日以上にわたって3件以上の質問・答弁がある話題です。数字は発言の件数です。</p>
+            <p className="mb-4 text-sm text-[#4A5568]">2日以上にわたって3件以上の{finder ? "発言" : "質問・答弁"}がある話題です。数字は発言の件数です。</p>
             {groups.map((group,i) => (
               <section key={group} id={`topic-group-${i}`} className="mb-5 scroll-mt-24">
                 <h2 className="mb-1 bg-[#E8EEF7] px-2 py-2 font-bold text-[#1B3A6B]">{group}</h2>

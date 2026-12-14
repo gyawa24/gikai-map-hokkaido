@@ -31,26 +31,29 @@ export function addMeeting(buckets, session, pages) {
     const date = [session.year, day[1].padStart(2,"0"), day[2].padStart(2,"0")].join("-");
     for (const item of items) {
       if (!["◆質問","◎答弁"].includes(item.minute_type)) continue;
-      // 「学校給食費」のように語の範囲が重なるときも両方の話題で拾う。
-      for (const {term, forms} of topicTerms) {
-        let start = -1, length = 0;
-        for (const form of forms) {
-          const at = item.text.indexOf(form);
-          if (at !== -1 && (start === -1 || at < start)) {
-            start = at;
-            length = form.length;
-          }
-        }
-        if (start < 0) continue;
-        if (!buckets.has(term)) buckets.set(term, []);
-        buckets.get(term).push({
-          date, id:session.council_id, meeting:session.name, schedule:schedule.schedule_id,
-          part:index + 1, minute:item.minute_id, speaker:item.title, kind:item.minute_type.slice(1),
-          quote:excerpt(item.text, start, length),
-        });
-      }
+      addSpeech(buckets, item.text, {
+        date, id:session.council_id, meeting:session.name, schedule:schedule.schedule_id,
+        part:index + 1, minute:item.minute_id, speaker:item.title, kind:item.minute_type.slice(1),
+      });
     }
   });
+}
+
+export function addSpeech(buckets, text, details) {
+  // 「学校給食費」のように語の範囲が重なるときも両方の話題で拾う。
+  for (const {term, forms} of topicTerms) {
+    let start = -1, length = 0;
+    for (const form of forms) {
+      const at = text.indexOf(form);
+      if (at !== -1 && (start === -1 || at < start)) {
+        start = at;
+        length = form.length;
+      }
+    }
+    if (start < 0) continue;
+    if (!buckets.has(term)) buckets.set(term, []);
+    buckets.get(term).push({...details, quote:excerpt(text, start, length)});
+  }
 }
 
 export function writeTopics(root, city, buckets) {

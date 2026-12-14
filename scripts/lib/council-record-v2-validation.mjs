@@ -36,7 +36,7 @@ const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 export function deriveCouncilRecordRevisionContent(source, bytes) {
   if (source.kind === "text") return { bytes, text: new TextDecoder("utf-8", { fatal: true }).decode(Buffer.from(bytes)), extractionVerified: true };
   if (source.kind === "html" && source.external_ids?.provider === "gijiroku_com") {
-    return { ...deriveGijirokuRevisionContent(bytes, { act: source.external_ids.act }), extractionVerified: true };
+    return { ...deriveGijirokuRevisionContent(bytes, { act: source.external_ids.act, url: source.content_url }), extractionVerified: true };
   }
   if (source.kind === "api_json") {
     const raw = JSON.parse(Buffer.from(bytes).toString("utf8"));

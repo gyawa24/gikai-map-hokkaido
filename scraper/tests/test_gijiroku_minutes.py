@@ -113,6 +113,18 @@ class GijirokuMinutesTest(unittest.TestCase):
         with patch("sys.argv", ["scrape", "--slug", "sample"]), patch.object(scraper, "load_municipalities", return_value={}), patch.object(scraper, "scrape_one", side_effect=RuntimeError("failed")), patch("sys.stderr", new=io.StringIO()):
             self.assertEqual(1, scraper.main())
 
+    def test_iwamizawa_body_decodes_cp932_extensions_without_changing_shift_jis_text(self):
+        base = "https://iwamizawa-gikai.gijiroku.com/voices/cgi/voiweb.exe"
+        raw = "①と②、髙橋".encode("cp932") + "〜−".encode("shift_jis")
+        with patch.object(scraper.requests, "get") as get:
+            get.return_value.content = raw
+            self.assertEqual(scraper.get_shiftjis(base + "?ACT=203&FINO=1826"), "①と②、髙橋〜−")
+        for url in [base + "?ACT=200", base.replace("iwamizawa-gikai", "example") + "?ACT=203"]:
+            self.assertEqual(scraper.decode_gijiroku_html(raw, url), raw.decode("shift_jis", "replace"))
+        for invalid in [bytes([0x87]), bytes([0x87, 0x7F]), bytes([0x80])]:
+            with self.assertRaises(UnicodeDecodeError):
+                scraper.decode_gijiroku_html(invalid, base + "?ACT=203")
+
     def test_missing_body_frame_is_an_error(self):
         with patch.object(scraper, "get_shiftjis", return_value="<html></html>"):
             with self.assertRaisesRegex(ValueError, "HUID"):

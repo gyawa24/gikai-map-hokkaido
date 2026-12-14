@@ -16,6 +16,7 @@ import json
 import re
 import sys
 import time
+from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -123,6 +124,14 @@ def scrape(years: list[int], force: bool = False):
 
             council_id = council_year * 10000 + TYPE_FLAGS[ttype] * 100 + seq
 
+            # 年次目次の令和6年第1回臨時会は1月22日と誤記。本文と議会運営委員会の記録
+            # （/site/gijiroku1/133677.html）では1月26日。日付は本文の表題を優先する。
+            day = DAY_RE.search(title)
+            if not day or int(day.group(1)) != era_y:
+                raise ValueError(f"会議日を確認できません: {murl}")
+            held = date(council_year, int(day.group(2)), int(day.group(3)))
+            mtext = DAY_RE.sub(day.group(0), mtext, count=1)
+
             body = extract_body(mr.text)
             if len(body) < 500:
                 # 目次のみ等はスキップ
@@ -141,19 +150,18 @@ def scrape(years: list[int], force: bool = False):
                     "schedules": [],
                 }
 
-            # schedule name = mtext (例: "令和6年1月22日")
             councils[council_id]["schedules"].append({
                 "name": mtext,
+                "date": held.isoformat(),
                 "url": murl,
                 "text": body,
             })
 
-    # ソート: schedules を日付順に
-    date_re = re.compile(r"(\d+)月(\d+)日")
-    for c in councils.values():
-        c["schedules"].sort(key=lambda s: tuple(
-            int(x) for x in (date_re.search(s["name"]).groups() if date_re.search(s["name"]) else (0, 0))
-        ))
+    saved = 0
+    for cid, c in councils.items():
+        c["schedules"].sort(key=lambda s: s["date"])
+        start_date = c["schedules"][0]["date"]
+        end_date = c["schedules"][-1]["date"]
         # schedule_id を付与
         out_schedules = []
         for idx, s in enumerate(c["schedules"], 1):
@@ -170,10 +178,6 @@ def scrape(years: list[int], force: bool = False):
                 }],
             })
         c["schedules"] = out_schedules
-
-    # 保存
-    saved = 0
-    for cid, c in councils.items():
         fp = out_dir / f"{cid}.json"
         fp.write_text(json.dumps(c, ensure_ascii=False, indent=2), encoding="utf-8")
         existing_index[cid] = {
@@ -184,12 +188,16 @@ def scrape(years: list[int], force: bool = False):
             "type_label": c["type_label"],
             "file": f"{cid}.json",
             "schedule_count": len(c["schedules"]),
+            "start_date": start_date,
+            "end_date": end_date,
+            "sort_date": end_date,
+            "date_precision": "day",
         }
         saved += 1
 
     index_list = sorted(
         existing_index.values(),
-        key=lambda x: (x["year"], x["council_id"]),
+        key=lambda x: (x["year"], x.get("sort_date", ""), x["council_id"]),
         reverse=True,
     )
     index_path.write_text(json.dumps(index_list, ensure_ascii=False, indent=2), encoding="utf-8")

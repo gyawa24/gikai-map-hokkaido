@@ -112,7 +112,7 @@ jobs:
           npm ci --prefix site --no-fund --no-audit
           node site/scripts/build-city-capabilities.mjs
           node site/scripts/build-record-catalog.mjs
-          node --test scripts/tests/search-{query-limits,excerpts,excerpts-ui,transfer-budget,bigram-candidates}.test.mjs site/scripts/{records,minutes-reader,city-topics}.test.mjs
+          node --test scripts/tests/search-{query-limits,excerpts,excerpts-ui,transfer-budget,bigram-candidates}.test.mjs site/scripts/{records,minutes-reader,city-topics,ebetsu-speakers,iwamizawa-speakers,speaker-index}.test.mjs
           npm --prefix site run cf:preflight
           git diff --exit-code --stat
       - name: 固定プレビューの検査と本番の切り替え

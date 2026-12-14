@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { recordPages } from "../src/lib/recordPages.mjs";
 import { CHUNK_SIZE, PAGE_SIZE, topicPage } from "../src/lib/topicPagination.mjs";
 import { validateSearchQueryLimits } from "../src/lib/searchQueryLimits.mjs";
+import { speakerSource } from "../src/lib/speakerConfig.mjs";
 import { topicTerms } from "../src/lib/topicTerms.mjs";
 import { addMeeting, excerpt } from "./city-topics.mjs";
 
@@ -65,6 +66,7 @@ test("表記が違っても最初の原文を1回引用し、重なる別の話�
 
 test("自治体・キーワード別の全発言とページ境界が公開原文に一致する", t => {
   const catalog = read(data, "_city-topics.json");
+  const days = read(data, "_speaker-days.json");
   const {cities} = read(data, "_city-capabilities.json");
   const municipalities = new Map(read(data, "municipalities.json").map(m => [m.slug, m]));
   const names = Object.keys(catalog).sort();
@@ -74,7 +76,9 @@ test("自治体・キーワード別の全発言とページ境界が公開原�
   let topics = 0, records = 0;
   for (const city of names) {
     const m = municipalities.get(city);
-    assert.ok(m?.active && m.system === "dnp" && m.minutes_access !== "restricted", city);
+    const external = speakerSource(m);
+    assert.ok(m?.active && (m.system === "dnp" || external) && m.minutes_access !== "restricted", city);
+    const offsets = external ? read(data, "../public/generated/speaker-index", city + ".json").days : [];
     assert.equal(cities[city].paths.minutes, "minutes/index.json");
     const dir = join(data, city, "minutes");
     const sessions = new Map(read(dir, "index.json").map(e => [e.council_id, e.file]));
@@ -134,6 +138,18 @@ test("自治体・キーワード別の全発言とページ境界が公開原�
       const pages = recordPages(session);
       for (const {row, term, forms} of refs) {
         const label = [city, id, row.part, row.schedule, row.minute, term].join("/");
+        if (external) {
+          const d = days[city].find(d => d.id === id && d.schedule === row.schedule);
+          assert.ok(d && row.kind === "発言" && d.date === row.date && d.meeting === session.name, label);
+          const speaker = offsets.find(day => day.id === id && day.schedule === row.schedule)
+            ?.turns.find(turn => turn.start === row.minute);
+          assert.ok(speaker && speaker.title === row.speaker && row.meeting === session.name, label);
+          const raw = session.schedules.find(sc => sc.schedule_id === row.schedule).minutes[0].text;
+          const text = raw.slice(speaker.start,speaker.end);
+          const quote = row.quote.replace(/^…|…$/gu, "");
+          assert.ok(forms.some(form => quote.includes(form)) && text.includes(quote), label);
+          continue;
+        }
         const page = pages[row.part - 1];
         assert.ok(page && Number.isSafeInteger(row.part), label);
         assert.equal(page.schedule.schedule_id, row.schedule, label);

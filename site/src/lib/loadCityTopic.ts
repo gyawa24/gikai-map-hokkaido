@@ -6,12 +6,14 @@ import { getMunicipality } from "./municipalities";
 import { getCityTopics } from "./cityTopics";
 import { fetchCloudflareStaticAsset } from "./staticAssetFetch";
 import { SITE_URL } from "./metadata";
+import { speakerDirectory } from "./speakerDirectory";
+import { validSourceUrl } from "./speakerConfig.mjs";
 import { getRecordCatalog } from "./recordCatalog";
 import { CHUNK_SIZE, topicPage } from "./topicPagination.mjs";
 
 export type QuotedRecord = {
   date: string; id: number; meeting: string; schedule: number;
-  part: number; minute: number; speaker: string; kind: "質問" | "答弁"; quote: string;
+  part?: number; minute: number; speaker: string; kind: "質問" | "答弁" | "発言"; quote: string; sourceUrl?:string;
 };
 
 export function topicHref(city: string, key: string, page: number) {
@@ -43,13 +45,22 @@ export const loadCityTopic = cache(async (city: string, key: string, rawPage?: s
     throw new Error("語句別の発言と公開台帳が一致しません");
   }
   const rows: QuotedRecord[] = data.rows.slice(start, start + length);
+  const finder = speakerDirectory(city);
   for (const row of rows) {
-    const record = getRecordCatalog(city, String(row.id));
-    if (!record || !Number.isSafeInteger(row.part) || row.part < 1 || row.part > record.count ||
-        !Number.isSafeInteger(row.minute) || !Number.isSafeInteger(row.schedule) ||
-        !topic.forms.some(form => row.quote.includes(form)) || !row.speaker || !["質問","答弁"].includes(row.kind)) {
+    if (!Number.isSafeInteger(row.id) || !Number.isSafeInteger(row.minute) || !Number.isSafeInteger(row.schedule) ||
+        !topic.forms.some(form => row.quote.includes(form)) || !row.speaker) {
       throw new Error("発言と原文の対応を確認できません");
     }
+    if (finder) {
+      const day = finder.days.find(day => day.id === row.id && day.schedule === row.schedule);
+      if (!day || row.kind !== "発言" || day.date !== row.date || day.meeting !== row.meeting ||
+          !validSourceUrl(city, day.url, row.id, row.date)) throw Error("発言の出典が不明です");
+      row.sourceUrl = day.url;
+    } else {
+      const record = getRecordCatalog(city, String(row.id));
+      if (!record || !row.part || !Number.isSafeInteger(row.part) || row.part < 1 || row.part > record.count ||
+          row.sourceUrl || !["質問","答弁"].includes(row.kind)) throw Error("発言と原文の対応を確認できません");
+    }
   }
-  return { municipality, topic, page, total, rows, url:topicHref(city, key, page) };
+  return { municipality, topic, page, total, rows, source:finder?.source, url:topicHref(city, key, page) };
 });

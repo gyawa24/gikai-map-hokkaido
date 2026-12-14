@@ -1,3 +1,4 @@
+import { speakerDirectory } from "@/lib/speakerDirectory";
 import fs from "fs";
 import path from "path";
 import { notFound } from "next/navigation";
@@ -199,6 +200,10 @@ function shouldRenderClientLoadedSession(session: MinutesSession): boolean {
 }
 
 function RecordLinks({ city, id }: { city: string; id: string }) {
+  if (speakerDirectory(city)?.days.some(day => String(day.id) === id)) {
+    return <a className="my-2 inline-flex min-h-11 items-center font-semibold text-[#2A5298] underline underline-offset-4"
+      href={`/${city}/minutes/speakers?meeting=${id}`}>この会議の発言を氏名・役職・語句で探す　→</a>;
+  }
   const catalog = getRecordCatalog(city, id);
   if (!catalog) return null;
   return <details className="my-3 rounded-lg border border-[#CBD5E0] bg-white px-4">

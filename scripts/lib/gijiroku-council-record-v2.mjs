@@ -10,9 +10,9 @@ const PYTHON_HELPER = fileURLToPath(new URL('../capture-gijiroku-council-v2.py',
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const roles = { ACT100: 'list', ACT200: 'frameset', ACT203: 'body' };
 
-export function deriveGijirokuRevisionContent(bytes, { act }) {
+export function deriveGijirokuRevisionContent(bytes, { act, url }) {
   assert.ok(Object.hasOwn(roles, act), 'Unsupported gijiroku act');
-  const payload = { captures: [{ role: roles[act], bytes_base64: Buffer.from(bytes).toString('base64') }] };
+  const payload = { captures: [{ role: roles[act], url, bytes_base64: Buffer.from(bytes).toString('base64') }] };
   const response = JSON.parse(execFileSync('python3', [PYTHON_HELPER, '--parse-stdin'], {
     input: JSON.stringify(payload), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
   }));
@@ -63,7 +63,7 @@ export function loadGijirokuSnapshotBundle(manifestPath, repoRoot = ROOT) {
     assert.equal(capture.external_ids.kgno, manifest.council_id);
     assert.ok(capture.http_status >= 200 && capture.http_status < 300, 'HTTP retrieval failed');
     assert.ok(Number.isFinite(Date.parse(capture.fetched_at)) && Number.isFinite(Date.parse(capture.observed_at)), 'Capture time is missing');
-    return { ...capture, bytes, act, content: deriveGijirokuRevisionContent(bytes, { act }) };
+    return { ...capture, bytes, act, content: deriveGijirokuRevisionContent(bytes, { act, url: capture.request.url }) };
   });
   const lists = captures.filter((capture) => capture.act === 'ACT100');
   assert.equal(lists.length, 1, 'Exactly one inventory capture is required');

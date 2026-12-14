@@ -1,3 +1,4 @@
+import { speakerSource } from "./speakerConfig.mjs";
 import type { Municipality } from "@/lib/municipalities";
 import type { MinuteItem, MinuteSchedule, MinutesSession } from "@/types/minutes";
 
@@ -28,6 +29,8 @@ export function getMinutesStatusSource(municipality: Municipality): Pick<Minutes
 
 export function getMinutesCatalogSource(municipality: Municipality | null): MinutesSource | null {
   if (!municipality || municipality.minutes_status === "unavailable") return null;
+  const source = speakerSource(municipality);
+  if (source) return { url:source.catalog, label:source.catalogLabel, scope:"catalog" };
   let url = safeMinutesSourceUrl(municipality.minutes_official_url);
   if (!url && municipality.system === "dnp" && municipality.tenant_id != null) {
     url = `https://ssp.kaigiroku.net/tenant/${municipality.slug}/MinuteBrowse.html`;

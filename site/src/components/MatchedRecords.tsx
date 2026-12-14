@@ -1,8 +1,13 @@
 "use client";
 
+import { speakerSource } from "@/lib/speakerConfig.mjs";
+import scopes from "../../data/_speaker-scopes.json";
+
 import { useEffect, useId, useRef, useState } from "react";
 import { getMunicipality } from "@/lib/municipalities";
 import { validateSearchQueryLimits } from "@/lib/searchQueryLimits.mjs";
+
+const speechDays: Record<string, string[]> = scopes;
 
 type RecordRow = { title: string; type: string; excerpt: string; href: string };
 type Page = { total: number; rows: RecordRow[] };
@@ -14,12 +19,20 @@ export default function MatchedRecords({ href }: { href: string }) {
   if (!match) return null;
   const [, city, id, search, linkedDay] = match;
   const municipality = getMunicipality(city);
-  if (municipality?.system !== "dnp" || municipality.minutes_access === "restricted") return null;
+  const source = speakerSource(municipality);
+  if (!municipality || (!source && municipality.system !== "dnp") || municipality.minutes_access === "restricted") return null;
   const params = new URLSearchParams(search);
   const schedule = linkedDay ?? params.get("schedule");
   const q = params.get("q")?.trim();
   if (!schedule || !/^[1-9]\d*$/.test(schedule) || !q || !validateSearchQueryLimits(q).ok) return null;
   const op = params.get("op") === "or" ? "or" : "and";
+  if (source) {
+    if (!speechDays[city]?.includes(id + "/" + schedule)) return null;
+    const scoped = new URLSearchParams({meeting:id, schedule, q, op});
+    return <div className="-mt-3 px-4 pb-3 sm:px-6">
+      <a href={`/${city}/minutes/speakers?${scoped}`} className={action}>この日の発言者と抜粋を探す</a>
+    </div>;
+  }
   const query = new URLSearchParams({ city, id, schedule, q, op }).toString();
   return <Records key={query} query={query} />;
 }

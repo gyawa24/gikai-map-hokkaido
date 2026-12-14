@@ -15,7 +15,7 @@ import uuid
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from scraper.scrape_minutes_gijiroku import (  # noqa: E402
-    HEADERS, REQUEST_INTERVAL, base_url, clean_body_html, parse_meetings_html,
+    HEADERS, REQUEST_INTERVAL, base_url, clean_body_html, decode_gijiroku_html, parse_meetings_html,
 )
 
 
@@ -27,9 +27,8 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00', 'Z')
 
 
-def parse_response(raw, role):
-    # requests.Response.text with encoding='shift_jis' uses replacement decoding.
-    html = raw.decode('shift_jis', errors='replace')
+def parse_response(raw, role, url=""):
+    html = decode_gijiroku_html(raw, url)
     if role == 'list':
         return {'text': None, 'meetings': parse_meetings_html(html)}
     if role == 'frameset':
@@ -111,7 +110,7 @@ def capture_council(slug, council_id):
         manifest['captures'].append(capture)
         if response.status_code < 200 or response.status_code >= 300:
             raise ValueError(f'HTTP {response.status_code}: {role}')
-        parsed = parse_response(raw, role)
+        parsed = parse_response(raw, role, url)
         print(f"Captured {role}: {sha}", flush=True)
         return capture, parsed
 
@@ -168,7 +167,8 @@ def main():
     args = parser.parse_args()
     if args.parse_stdin:
         data = json.load(sys.stdin)
-        results = [parse_response(base64.b64decode(item['bytes_base64'], validate=True), item['role']) for item in data['captures']]
+        results = [parse_response(base64.b64decode(item['bytes_base64'], validate=True), item['role'], item.get('url') or '')
+                   for item in data['captures']]
         print(json.dumps({'results': results}, ensure_ascii=False))
     else:
         if not args.slug or args.council is None:

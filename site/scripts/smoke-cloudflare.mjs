@@ -139,6 +139,36 @@ const smokeCases = [
       assert(/<mark\b[^>]*>(子ども|こども|子供)食堂<\/mark>/u.test(html), "Missing highlighted original");
     },
   },
+  ...["ebetsu", "iwamizawa"].flatMap(city => {
+    const ebetsu = city === "ebetsu";
+    const name = ebetsu ? "江別市議会" : "岩見沢市議会";
+    const host = ebetsu ? "www.city.ebetsu.hokkaido.jp" : "iwamizawa-gikai.gijiroku.com";
+    return [
+      {
+        label: "document-based speaker finder " + city,
+        path: "/" + city + "/minutes/speakers",
+        status: 200,
+        bodyCheck(body) {
+          const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+          for (const token of [name, "発言者名・役職", "発言に含む語句", host]) {
+            assert(html.includes(token), "Missing speaker search field or source " + token);
+          }
+        },
+      },
+      {
+        label: "document topic contains dated excerpts with daily sources " + city,
+        path: "/" + city + "/minutes/topics/school-lunch",
+        status: 200,
+        bodyCheck(body) {
+          const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+          for (const token of [name, "学校給食", "<blockquote", "cite=\"https://" + host, "/minutes/speakers?"]) {
+            assert(html.includes(token), "Missing attributed excerpt " + token);
+          }
+          assert(!html.includes("/records/"), "Document linked to an unverified record");
+        },
+      },
+    ];
+  }),
   {
     label: "speaker and source in rendered HTML",
     path: "/chitose/minutes/578/records/5",

@@ -1,3 +1,4 @@
+import { speakerSource } from "./speakerConfig.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { getAvailableCityCapabilityKeys, getCityCapability } from "@/lib/cityCapabilities";
@@ -138,6 +139,8 @@ function sourceFor(entry: Municipality, hasMinutes: boolean): {
   if (status) {
     return { label: status.label, href: status.url, note: entry.minutes_status_note ?? "" };
   }
+  const source = hasMinutes && speakerSource(entry);
+  if (source) return { label: source.catalogLabel, href: source.catalog, note: source.notice };
   if (entry.system === "dnp" && entry.tenant_id != null) {
     return {
       label: "公式会議録検索",

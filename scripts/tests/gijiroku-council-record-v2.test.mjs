@@ -22,6 +22,14 @@ test('the same Python parser derives Shift-JIS text, entities, line endings and 
   assert.throws(() => deriveGijirokuRevisionContent(bytes, { act: 'arbitrary-command' }), /Unsupported/);
 });
 
+test('岩見沢の本文は再取得と原典検証のどちらでも拡張文字を保持する', () => {
+  const url = 'https://iwamizawa-gikai.gijiroku.com/voices/cgi/voiweb.exe?ACT=203&FINO=1826';
+  const bytes = Buffer.from([0x87, 0x40, 0x82, 0xc6, 0x87, 0x41, 0x81, 0x60]);
+  const result = deriveGijirokuRevisionContent(bytes, { act: 'ACT203', url });
+  assert.equal(result.text, '①と②〜');
+  assert.deepEqual(result.bytes, bytes);
+});
+
 function documentFixture() {
   const municipality = { slug: 'example', system: 'html_inhouse' };
   const legacyCouncil = { council_id: 5, name: 'meeting', year: '2026', japanese_year: '令和8年', type_label: '本会議',

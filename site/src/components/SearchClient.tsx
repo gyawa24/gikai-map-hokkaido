@@ -11,6 +11,8 @@ import type {
   SearchResponse,
 } from "@/app/api/search/route";
 import SearchControls, { type SearchCity, type SearchOptions } from "./SearchControls";
+import { getMunicipality } from "@/lib/municipalities";
+import { speakerSource } from "@/lib/speakerConfig.mjs";
 import MatchedRecords from "./MatchedRecords";
 import {
   payloadSliceForRange,
@@ -2208,7 +2210,8 @@ function RecordResult({ result, tokens, onNavigate }: { result: SessionHit; toke
   const isActivity = result.id.startsWith("member_activity:");
   const question = isActivity ? result.committee : "";
   const source = result.sourceType === "decision" ? "議決結果"
-    : result.sourceType === "session" ? "会議録速報（暫定）" : "公式議事録";
+    : result.sourceType === "session" ? "会議録速報（暫定）"
+    : result.city === "iwamizawa" ? "会議録検索の掲載文" : "公式議事録";
   const extra = [
     !question && result.committee && !["議題", "公式議事録", "議決結果"].includes(result.committee) ? result.committee : "",
     !isActivity && result.label && result.label !== result.committee ? result.label : "",
@@ -2455,6 +2458,13 @@ export default function SearchClient({ cities }: { cities: SearchCity[] }) {
         </div>
       )}
 
+      {recordsTab && city?.hasMinutes && (sourceFilter === "all" || sourceFilter === "minutes")
+        && speakerSource(getMunicipality(city.slug)) && (
+        <Link href={`/${city.slug}/minutes/speakers`} prefetch={false}
+          className="mb-2 inline-flex min-h-11 items-center font-semibold text-[#2A5298] underline underline-offset-4">
+          {city.council}の発言者名・役職から探す
+        </Link>
+      )}
       {topic && (
         <Link href={topic.href} prefetch={false}
           className="mb-3 flex min-h-11 items-center justify-between gap-2 rounded-lg bg-[#E8EEF7] px-4 py-3 font-bold text-[#1B3A6B] hover:underline">
