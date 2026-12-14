@@ -1,0 +1,623 @@
+[
+  {
+    "id": "ashibetsu-510-4-001",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "石崎俊行議会事務局長",
+    "speaker_role": "答弁",
+    "is_procedural": true,
+    "member_name": null,
+    "member_faction": null,
+    "text": "林議員から、本日所用のため欠席する旨の届出がございました。\n　以上でございます。\n─────────────────",
+    "text_length": 58,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        8
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-002",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "北村真市長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "－登壇－\n　改めまして、皆様おはようございます。\n　ただいま議題となりました議案第６１号令和８年度芦別市一般会計補正予算（第２号）の提案の趣旨及びその概要を御説明申し上げます。\n　本案は、熱中症対策エアコン購入費等助成金の申請見込み件数の増加に伴う同助成金及びヒグマの市街地出没対応等の際に必要となる職員のドローン操縦資格取得に要する費用の追加に係る急施を要する歳入歳出予算の補正がその内容であります。\n　第１条では、歳入歳出予算の総額に歳入歳出それぞれ５５６万４,０００円を追加し、歳入歳出予算の総額を１２６億９,８１５万２,０００円にしようとするものであり、その内容につきまして、歳出から御説明申し上げます。\n　３款民生費において、高齢者福祉事務に要する経費５００万円を、６款農林費において、猟政業務に要する経費５６万４,０００円をそれぞれ追加しようとするものであります。\n　次に、歳入につきまして御説明申し上げます。\n　１９款繰入金において、ふるさと応援基金繰入金５００万円及び財政調整基金繰入金５６万４,０００円をそれぞれ追加しようとするものであります。\n　以上が本案の大要でございますので、よろしく御審議くださいますようお願い申し上げます。",
+    "text_length": 525,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        18
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-003",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "松井邦男議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "松井邦男",
+    "member_faction": "日本共産党",
+    "text": "質問に入る前に、先ほど大鎌議長から私の不祥事につきましてお話がありました。本当に失念したとはいえ、大変申し訳ないことであります。\n　市民の皆さんや議会、また市理事者、報道関係の皆さんにも大変御迷惑をおかけしたことを深くおわび申し上げて、このようなことがないように謹んでまいりたいと思っています。\n　次に、質問に入ります。\n　民生費の関係でありますけれども、エアコンの設置助成に関して、大変な申請があったということで、追加というふうに伺っているわけであります。\n　目標の１００世帯に早いテンポで到達したかと思いますけれども、到達の状況と、今回言われています２０２７年のエアコンの基準改正がありますけれども、これらに伴って今回の申請件数が急速に伸びたのかどうか、その辺の状況についてどのように認識されているかお伺いします。",
+    "text_length": 359,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        20
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-004",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鈴木貴大介護高齢課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　申込み状況を御報告させていただきますけれども、申込み自体は４月１５日から開始いたしました。オンライン申請ができるような体制を整えてスタートいたしまして、４月が５２件、５月が２３件、６月が２１件、７月が４件、７月１０日が最終になりまして、合計で１００件に現在達しております。\n　それから、２０２７年のエアコンの問題についてでございますが、具体的なエアコンの情勢につきましては、専門家でないものですから知識を持ち合わせないところではありますけれども、新聞やテレビでも来年以降、値上がりするというところで需要があったのかなと考えております。\n　以上でございます。",
+    "text_length": 289,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-005",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "松井邦男議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "松井邦男",
+    "member_faction": "日本共産党",
+    "text": "それで、申請状況を月別に報告いただいたのですけれども、もし押さえていれば、各地域ごとでどういう状況になっているか、参考までに聞かせていただけたらと思います。",
+    "text_length": 78,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        24
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-006",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鈴木貴大介護高齢課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　地域別ですけれども、まず本町地区が一番多く６７件、次いで上芦別地区が２１件、次いで野花南地区が５件、新城地区が４件、旭町が２件、川岸が１件となっておりまして、合計１００件となっております。\n　以上です。",
+    "text_length": 112,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        26
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-007",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "松尾達矢議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "松尾達矢",
+    "member_faction": "公明党",
+    "text": "同じくエアコンについてなのですけれども、今回７月１０日で１００件に到達したということで、その後、申込みは来ているのでしょうか。",
+    "text_length": 63,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        28
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-008",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鈴木貴大介護高齢課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　今回の申込みに当たってですけれども、通常の補助金の申請と異なり、選択制にいたしまして、通常の申込みプラス業者のほうにお願いする受任払いの申込みをさせていただいて、高齢者の方が電気店に行って申し出ていただければ、電気店が全てオンラインで申し込んでいただけるようなパターンでやっております。\n　現状、電気店が１００％代理で申し込んでいただいている状況でありますけれども、現在１００件に達しておりますので、システム上は受付を一旦停止している状態になっております。電気店のほうには、補正予算の提案を予定しておりますということで、しばらくお待ちいただくよう御連絡をしておりますので、多分、電気店のほうでは、何件か予約で受け付けているものがあるかと思いますけれども、本日議決をいただきましたら、サイトを再開いたしまして、受付を再開したいと考えております。\n　以上です。",
+    "text_length": 389,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        30
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-009",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "松尾達矢議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "松尾達矢",
+    "member_faction": "公明党",
+    "text": "分かりました。そうしましたら、今回、補正予算が通ったら、いつから再開スタートになりますか。",
+    "text_length": 45,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        32
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-010",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鈴木貴大介護高齢課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　システムに入力するだけですので、本日議決をいただきましたら、即時、再開したいと考えております。\n　以上です。",
+    "text_length": 65,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        34
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-011",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "清澤茂宏議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "清澤茂宏",
+    "member_faction": "こうせい",
+    "text": "今回、猟政業務に要する経費で５６万４,０００円の補正がなされています。これ自体、金額的にどうのこうのいう話ではないのですけれども、考え方をちょっと聞いておきたいのは、当初予算で、たしか農林費の同じ猟政業務に要する経費の部分で機械器具費とか、恐らくドローンか何かのものだと思うのですけれども、免許取得費の補助とかが上げられています。\n　今回出てきた操縦士資格講習負担金というのは、当初は上げられていないわけです。\n　当初で、機械の購入とか免許取得の補助が上げられているのに、今回出てきたものを当初で上げずに今ここで上げたという理由、理屈を教えていただきたい。",
+    "text_length": 278,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        37
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-012",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鳴澤徹農林課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　当初予算編成時におきましては、農林課の職員が保有しております民間資格で運用を検討しておりましたが、国の制度改正がございまして、民間資格につきましては、これまでは国土交通省に対しての飛行申請について簡略化が認められていた部分があったのですけれども、昨年末１２月３１日をもって、そういった優遇措置について撤廃されることになりました。\n　それを受けまして、民間取得であっても国土交通省に対して飛行するに当たっては事前に、１０日前までに飛行申請を出して許可を受けなければならないというふうに制度が改正になりました。\n　そのことがどう影響するのかという部分につきましては、市街地に出没して人命に危害を及ぼすような事態が発生し急施を要するような場合については、国土交通省への飛行申請は要らないのですけれども、ただ、訓練を行うに当たりましては、そういった部分は認められませんので、飛行申請に当たっての許可であったり、そういった煩雑な部分というのがどうしても発生してきてしまいます。\n　あと、国家資格につきましても、今、国で整備しております内容につきましては、これを取得することによって、それらの煩雑な手続が省略されるというメリットがございます。また、民間資格と違って、市街地においても飛行規制は目視外において補助者がいなくても飛行することが可能になるといった部分も含めて、非常に有意な部分が大きくなってきたということがございます。\n　それを検討しまして、今回、秋の出没時期に間に合うように、資格を民間資格から国家資格に切り替えて、職員にそれを取得させるよう検討を重ねた経過がございます。\n　以上です。",
+    "text_length": 704,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        39
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-013",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "清澤茂宏議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "清澤茂宏",
+    "member_faction": "こうせい",
+    "text": "こういう資格取得とか講習を応援支援することには、別に異論は全然ないのです。\n　ただ、今のお話を聞いていると、自分でそしゃくできていない部分もあるのかもしれないのですけれども、昨年の１２月３１日に何かが撤廃になって対応していかなければならないという考えがあったということであれば、別に補正するのが悪いという意味ではないけれども、そもそも考え方として、そういう情報があったときに、３月当初で上げるというやり方もあるのではないかなというのが一つ。\n　それと、ちょっと交通整理をしておきたいのですけれども、あくまで資格取得だとか、当初上がっている免許取得だとか講習補助だとかというのは、これは市の職員がということですか、農林課というか林務係の職員がということでよろしいのですか。",
+    "text_length": 335,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        41
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-014",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鳴澤徹農林課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　今ほど御指摘ございました昨年の１２月３１日で優遇措置が撤廃されたという部分につきましては、そういった制度改正があったということを把握するのがちょっと遅れてしまったという部分が正直ございまして今日に至ってございます。そういったことで、反省する部分があるのですけれども。\n　また、取得につきましては、農林課が担当する林務係の職員がまず取得して、年次計画的に農林課の中で資格取得者を増やしていくようなことを今検討しているところでございます。\n　以上です。",
+    "text_length": 235,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        43
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-015",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "清澤茂宏議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "清澤茂宏",
+    "member_faction": "こうせい",
+    "text": "反省しているということなので、それ以上言うことはないのですけれども。\n　農林課の職員ということなのですけれども、ドローンでヒグマなのかな、これをやるということなのですけれども。これは全く分からなくて聞いているのですが、こういうのは、市がそういう費用を持ってやるのも考え方としてあるのかもしれないのですけれども、アウトソーシングできる業種ではないのだろうかということを聞いておきたいのですよ。",
+    "text_length": 195,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        45
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-016",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鳴澤徹農林課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　アウトソーシングできる部分の余地につきましては、実例としては、府県の緊急銃猟発生時に民間のドローン協会に対して運用を委託したというような部分がございます。\n　ただ、本市に置き換えたときには、そういった委託先が確保できるのかという部分と、緊急を要し、すぐに対応しなければならないといった部分で対応できるのかどうかという不安もございまして、まずは、民間資格を既に取得している職員が農林課に在籍しておりますので、原課での従来業務の一環としての対応ということを考えたところでございます。\n　以上です。",
+    "text_length": 257,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        47
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-017",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "清澤茂宏議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "清澤茂宏",
+    "member_faction": "こうせい",
+    "text": "今ある現状を踏まえた対応の仕方ということには、恐らく課長は考えて最善の考え方をやっていらっしゃるのだろうということで理解しますけれども。\n　基本的に、今、世の中で熊だとかアライグマだとか、いわゆる鳥獣被害というものがいろいろな形で叫ばれてきている中で、鳥獣被害ということだけを考えたときに、市の事務事業を見直すという前提もある中では、やれるかやれないかは別の話ですけれども、例えば猟友会の方々に積極的にこういうドローンの講習を受けてもらって、そういうものを担ってもらえる体制を標榜していくというようなやり方も少し考えていかなければ。\n　というのは、職員不足だと言われているではないですか。職員に、この重要な、今叫ばれている大きな部分にお金を補助しながら、講習費を出しながら担ってもらえるのは大変ありがたいなとは思いつつも、できるものについては、アウトソーシングしていけないだろうかと考えていくのが、これからの市政運営の在り方でないかなと、私はいつも考えているのですよ。\n　そこら辺の考えがあれば聞いておきたいなと思うのですけれども。",
+    "text_length": 466,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        49
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-018",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鳴澤徹農林課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　今ほど御指摘いただいた部分は、国のクマ被害対策等に関する関係閣僚会議の指針の中にも、ロードマップというものが示されております。\n　その中では、今の猟友会に対して、猟友会というのは狩猟を趣味とした一般の方々の集まりという性質が本来はあるのですけれども、そこにかなり依存されているというのが現状ですけれども、それを改善していくというのが国の考え方でございます。\n　そのためのロードマップとして、熊を主とした有害鳥獣対策に携わる職員数を現状の人数の３倍に持っていくというのが、国の指針で示されたところでございます。\n　ただ、具体的な方策については、まだ示されていないというのが実情でございまして、当面、この秋、また出没するシーズンが目前に迫っている中では、こうした対応について職員が直営でやっていくという考えに至ったところであります。\n　ただ、方向性としましては、猟友会以外でそういったアウトソーシングが可能なのかどうなのか、これからの国のロードマップを受けて、そういった体制が全国でどう整備されていくのかということも踏まえて、検討を重ねていきたいと考えているところでございます。\n　以上です。",
+    "text_length": 505,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        51
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-019",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "新村充議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "新村充",
+    "member_faction": "新星クラブ",
+    "text": "私もドローンの件なのですけれども、今は２名ということで、今後、随時増やしていくと課長はおっしゃっていましたけれども、私が心配しているのは、通常業務の林務の仕事もあって、夜間飛行とかもあるのですよね。夜どこにも行けないですし、当然アルコールも飲めない、非常に負担が重いのかなと、現状２人だけだと。夜中に行って、いつ襲われるか分からない中で、サーモカメラでヒグマを見つけるとか、非常に危険を伴う仕事だと思うのですよ。\n　これは、実際に林務係だけで人数を増やしていくのか、それこそ、防災という広い意味で総務防災課も取っていくのか。そこら辺は今後どれくらいなのか、林務係全員が取っていくのか、農林課も取るのか、課の中だけでまず教えていただいてよろしいですか。",
+    "text_length": 325,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        53
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-020",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "鳴澤徹農林課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　運用体制につきましては、実際に運用される操縦資格を取得する予定の職員も交えて検討を重ねているところでありますけれども、当面は２名でやるのですが、ローテーションを組むにしても何にしても、補助でもう２名は最低限必要であるというのが結論として出ております。\n　まずは、農林課の中で年次計画的に、年度予算、新年度に向けての予算編成過程の中で、今度は農林課の内部でさらに２名程度増員できるようなことを今後詰めていきたいと考えているところであります。\n　以上です。",
+    "text_length": 237,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        55
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-021",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "新村充議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "新村充",
+    "member_faction": "新星クラブ",
+    "text": "まず、農林課で人数を増やしていくということでいいのですけれども、先ほど清澤議員もおっしゃったとおり、アウトソーシングというところも積極的に考えていくべきだと思います。\n　それと、もともとは、林務業務の傍らで有害の仕事をやれていた時代もあったのでしょうけれども、アライグマも鹿もヒグマの被害もいろいろ増えている中で、そこはもう切り離して、一つまた有害鳥獣課ですとか、どこかの自治体にあった「いきもの係」とか、切り離して考えていくことも必要になってくる時期なのではないかなと思っておりますので、そこら辺はまた、どこかしらでやらせていただきたいと思います。要望です。\n　以上です。",
+    "text_length": 287,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        57
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-022",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "松井邦男議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "松井邦男",
+    "member_faction": "日本共産党",
+    "text": "今回のエアコンの関係は、市長の特段の政治判断で対応されているわけですけれども、この原資は、ふるさと応援寄附金を充てているわけであります。\n　ちなみに、応援寄附金の寄附状況がどうなっているのかということと、それから、前年度対比の関係でどういう進捗状況にあるのか、いろいろと厳しい話も伺っているわけですけれども、その辺もちょっと聞かせてもらいたいと思います。",
+    "text_length": 177,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        60
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-023",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "髙橋勝彦総務部長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えいたします。\n　今回のエアコン助成の財源として、ふるさと応援基金繰入金ということで、これは令和７年度までにいただいた寄附を積み立てている部分を取り崩して充てるということでございまして、今年度のふるさと応援寄附金を今回のエアコンの追加に直接充当するといったものではございません。\n　ちなみに、ふるさと応援基金の状況ですが、松井議員御承知のとおり、今年度は、昨年度の米騒動の跳ね返りといいますか、そういった状況の中で非常に厳しい状況になってございます。\n　詳細の数字は押さえてございませんが、寄附状況でございますけれども、７月１９日現在で５,４３０万円程度ということで、昨年の数字を押さえていませんので答えられませんが、昨年から見るとかなり減っている状況にあるということは間違いないところでございます。\n　以上です。",
+    "text_length": 359,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        62
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-024",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "松井邦男議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "松井邦男",
+    "member_faction": "日本共産党",
+    "text": "昨年度との比較が、資料を持ち合わせていないということで伺いましたけれども、大変厳しいと思います。\n　市の財源確保でふるさと応援寄附金というのは、我々も相当期待しているところでありますけれども、当初見込みの資料を私持ってきていませんから、申し訳ないですけれども、やはりこれからの推移はかなり厳しいという認識であります。その辺について再確認というか、もう一度担当所管から聞かせてもらいたいです。",
+    "text_length": 195,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        64
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-025",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "北村真市長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "－登壇－\n　ただいま議題となりました議案第６２号ごみ収集車の取得についての提案の趣旨及びその概要を御説明申し上げます。\n　本案は、ごみ収集車の購入に当たり、７月１６日に指名競争入札を執行いたしました結果、北海道川崎建機株式会社旭川支店が２,３９８万円で落札し、仮契約をした次第であり、この取得につきましては、芦別市財産条例の規定により、議会の議決を必要といたしますので、ここに御提案申し上げるものであります。\n　以上が本案の大要でございますので、よろしく御審議くださいますようお願い申し上げます。",
+    "text_length": 248,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        72
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-026",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "松井邦男議員",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "松井邦男",
+    "member_faction": "日本共産党",
+    "text": "議案第６２号参考資料によりますと、納入期限が令和１０年３月３１日とかなり長期にわたるのですけれども、これは受注生産という仕掛けなのか、なぜこのように遅れるのかということで、これがごみ収集車のいろいろな作業というか更新との関係で、流れとしてうまくいくということでしょうけれども、その辺がちょっと気になるので、若干説明をいただけますか。",
+    "text_length": 166,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        74
+      ]
+    }
+  },
+  {
+    "id": "ashibetsu-510-4-027",
+    "municipality": "ashibetsu",
+    "council_id": 510,
+    "council_name": "令和８年 第６回臨時会",
+    "schedule_id": 4,
+    "schedule_name": "07月27日－01号",
+    "date": "2026-07-27",
+    "speaker": "横山正人市民環境課長",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "御質問にお答えいたします。\n　今ほど、納期が非常に長いというお話をいただきました。以前は、当年度内に納入されていたパッカー車ですけれども、昨今においては非常に納期がかかってございます。１２か月から１８か月というような納期も示されるようになってございますので、以前よりも非常に長い納期となっておりますが、現状はそのような状況でございます。\n　以上です。",
+    "text_length": 175,
+    "source": {
+      "minutes_file": "data/ashibetsu/minutes/510.json",
+      "schedule_id": 4,
+      "minute_ids": [
+        76
+      ]
+    }
+  }
+]
