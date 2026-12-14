@@ -77,8 +77,9 @@ def published(root):
 
 
 class Network:
-    def __init__(self):
-        self.deadline = time.monotonic() + 28 * 60
+    def __init__(self, session):
+        self.session = session
+        self.deadline = time.monotonic() + 45 * 60
         self.last = 0
         self.remaining = 512 * MIB
         self.calls = 0
@@ -86,28 +87,46 @@ class Network:
     def post(self, endpoint, payload):
         if endpoint not in {"councils/index", "minutes/get_schedule", "minutes/get_minute"}:
             raise CheckError("対象外のAPI")
-        if self.remaining <= 0 or self.calls >= 800 or time.monotonic() >= self.deadline:
-            raise CheckError("今回の取得上限に到達")
-        time.sleep(max(0, self.last + 1.5 - time.monotonic()))
-        self.calls += 1
-        try:
-            # 独立した照合にキャッシュ済みの取得結果を流用しない。
-            with requests.request(
-                "POST", f"{dnp.API_BASE}/{endpoint}", json=payload,
-                headers={**dnp.HEADERS, "Cache-Control": "no-cache, no-store"},
-                timeout=(4, 10), stream=True, allow_redirects=False,
-            ) as response:
-                if response.status_code != 200:
-                    raise CheckError(f"公式サイト応答 {response.status_code}")
-                data = bytearray()
-                for chunk in response.iter_content(65536):
-                    self.remaining -= len(chunk)
-                    if len(data) + len(chunk) > 12 * MIB or self.remaining < 0 or time.monotonic() >= self.deadline:
-                        raise CheckError("応答の容量・時間上限に到達")
-                    data.extend(chunk)
-                return json.loads(data)
-        finally:
-            self.last = time.monotonic()
+        for attempt in range(2):
+            # 再試行も同じ回数・容量制限に含め、前の通信完了からの待機を守る。
+            if self.calls >= 800:
+                raise CheckError("取得回数の上限に到達")
+            if self.remaining <= 0:
+                raise CheckError("取得容量の上限に到達")
+            delay = max(0, self.last + (4 if attempt else 1.5) - time.monotonic())
+            if time.monotonic() + delay >= self.deadline:
+                raise CheckError("取得時間の上限に到達")
+            time.sleep(delay)
+            self.calls += 1
+            try:
+                return self.request(endpoint, payload)
+            except requests.exceptions.SSLError:
+                raise
+            except (requests.Timeout, requests.ConnectionError):
+                if attempt:
+                    raise
+            finally:
+                self.last = time.monotonic()
+
+    def request(self, endpoint, payload):
+        # TLS 接続のみ再利用する。議会間・照合間で Cookie や取得した本文を使い回さない。
+        self.session.cookies.clear()
+        with self.session.request(
+            "POST", f"{dnp.API_BASE}/{endpoint}", json=payload,
+            headers={**dnp.HEADERS, "Cache-Control": "no-cache, no-store"},
+            timeout=(6, 20), stream=True, allow_redirects=False,
+        ) as response:
+            if response.status_code != 200:
+                raise CheckError(f"公式サイト応答 {response.status_code}")
+            data = bytearray()
+            for chunk in response.iter_content(65536):
+                self.remaining -= len(chunk)
+                if len(data) + len(chunk) > 12 * MIB or self.remaining < 0:
+                    raise CheckError("応答の容量上限に到達")
+                if time.monotonic() >= self.deadline:
+                    raise CheckError("取得時間の上限に到達")
+                data.extend(chunk)
+            return json.loads(data)
 
 
 def listing(tenant, years):
@@ -150,7 +169,7 @@ def get_body(tenant, info):
     return data
 
 
-def check(root, output, row, years):
+def plan(root, row, years):
     slug, tenant = row["slug"], row["tenant_id"]
     rel = f"data/{slug}/minutes/index.json"
     raw = read(root, rel)
@@ -168,24 +187,39 @@ def check(root, output, row, years):
     ids = sorted(official.keys() - local.keys())
     if len(ids) > 20:
         raise CheckError("新規候補が多いため保留")
+    return official, ids
+
+
+def check_bodies(output, row, years, official, ids):
+    slug, tenant = row["slug"], row["tenant_id"]
     hashes = {}
-    if ids:
-        # 一つの議会内で検証が終わるまで、候補を報告用の場所に出さない。
-        with tempfile.TemporaryDirectory(dir=output) as tmp:
-            folder = Path(tmp) / slug
-            folder.mkdir()
-            for cid in ids:
-                (folder / f"{cid}.json").write_bytes(get_body(tenant, official[cid]))
-            if listing(tenant, years) != official:
-                raise CheckError("再取得した会議一覧が不一致")
-            for cid in ids:
-                data = get_body(tenant, official[cid])
-                if (folder / f"{cid}.json").read_bytes() != data:
-                    raise CheckError("再取得した会議録が不一致")
-                hashes[str(cid)] = sha(f"{tenant}:".encode() + data)
-                (folder / f".{cid}.sha256").write_text(hashes[str(cid)])
-            folder.rename(output / slug)
+    # 一つの議会内で検証が終わるまで、候補を報告用の場所に出さない。
+    with tempfile.TemporaryDirectory(dir=output) as tmp:
+        folder = Path(tmp) / slug
+        folder.mkdir()
+        for cid in ids:
+            (folder / f"{cid}.json").write_bytes(get_body(tenant, official[cid]))
+        if listing(tenant, years) != official:
+            raise CheckError("再取得した会議一覧が不一致")
+        for cid in ids:
+            data = get_body(tenant, official[cid])
+            if (folder / f"{cid}.json").read_bytes() != data:
+                raise CheckError("再取得した会議録が不一致")
+            hashes[str(cid)] = sha(f"{tenant}:".encode() + data)
+            (folder / f".{cid}.sha256").write_text(hashes[str(cid)])
+        folder.rename(output / slug)
     row.update(status="checked", ids=ids, stored=ids, hashes=hashes, detail="照合済み")
+
+
+def attempt(row, phase, action, *args):
+    try:
+        return action(*args)
+    except CheckError as error:
+        row["detail"] = str(error)
+    except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError, OSError, RecursionError, OverflowError) as error:
+        # 例外本文には URL や API の応答が含まれる場合がある。
+        row["detail"] = "取得または検証に失敗 " + type(error).__name__
+    row["phase"] = phase
 
 
 def run(root, output, *, now=None):
@@ -201,31 +235,48 @@ def run(root, output, *, now=None):
     targets = list(published(root))
     if not targets or len(set(t for _, t in targets)) != len(targets):
         raise CheckError("対象議会が空または議会番号が重複")
-    year = (now or datetime.now(JST)).year
+    date = (now or datetime.now(JST)).date()
+    years = {str(date.year), str(date.year - 1)}
     rows = []
+    pending = []
     previous = dnp.post, dnp.REQUEST_INTERVAL
-    dnp.post, dnp.REQUEST_INTERVAL = Network().post, 0
-    try:
-        for slug, tenant in targets:
-            row = dict(slug=slug, tenant_id=tenant, status="failed", kind="dnp", ids=[], stored=[], hashes={})
-            try:
-                check(root, output, row, {str(year), str(year - 1)})
-            except CheckError as error:
-                row["detail"] = str(error)
-            except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError, OSError, RecursionError, OverflowError) as error:
-                row["detail"] = "公式一覧・本文の取得または検証に失敗 " + type(error).__name__
-            rows.append(row)
-    finally:
-        dnp.post, dnp.REQUEST_INTERVAL = previous
+    with requests.Session() as session:
+        network = Network(session)
+        dnp.post, dnp.REQUEST_INTERVAL = network.post, 0
+        try:
+            # 全議会の一覧を先に確認し、新着のない議会まで時間切れになるのを避ける。
+            for slug, tenant in targets:
+                row = dict(slug=slug, tenant_id=tenant, status="failed", kind="dnp", ids=[], stored=[], hashes={})
+                rows.append(row)
+                result = attempt(row, "一覧", plan, root, row, years)
+                if result is None:
+                    continue
+                official, ids = result
+                if ids:
+                    pending.append((row, official, ids))
+                else:
+                    row.update(status="checked", detail="照合済み")
+            # 取得上限に達した翌日も特定の議会だけが後回しにならないようにする。
+            start = date.toordinal() % len(pending) if pending else 0
+            for row, official, ids in pending[start:] + pending[:start]:
+                attempt(row, "新着の二重照合", check_bodies, output, row, years, official, ids)
+        finally:
+            dnp.post, dnp.REQUEST_INTERVAL = previous
     report = {"checkedAt": (now or datetime.now(JST)).isoformat(timespec="seconds"), "rows": rows}
     with (output / "report.json").open("xb") as f:
         f.write(json_bytes(report))
     return report
 
 
+def print_summary(result):
+    for row in result["rows"]:
+        if row["status"] == "failed":
+            print(f"保留 {row['slug']}（{row['phase']}） {row['detail']}")
+    checked = sum(row["status"] == "checked" for row in result["rows"])
+    print(f"公式一覧の照合成功 {checked}/{len(result['rows'])}議会、二重取得済み {sum(len(r['stored']) for r in result['rows'])}会議")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
-    result = run(ROOT, parser.parse_args().output)
-    checked = sum(row["status"] == "checked" for row in result["rows"])
-    print(f"公式一覧の照合成功 {checked}/{len(result['rows'])}議会、二重取得済み {sum(len(r['stored']) for r in result['rows'])}会議")
+    print_summary(run(ROOT, parser.parse_args().output))

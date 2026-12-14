@@ -1,5 +1,6 @@
 """DNP公式サイトとの通信はすべてモックに差し替える。"""
 import hashlib
+import io
 import json
 import tempfile
 import unittest
@@ -37,7 +38,7 @@ class FetchTests(unittest.TestCase):
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent)))
         self.output = tmp / "official"
         self.root = tmp / "repo"
-        self.http = self.enterContext(patch.object(requests, "request", side_effect=self.serve))
+        self.http = self.enterContext(patch.object(requests.Session, "request", side_effect=self.serve))
         self.delay = self.enterContext(patch.object(fetch.time, "sleep"))
         sample = json.loads((fetch.ROOT / "site/data/chitose/minutes/581.json").read_bytes())
         self.index = [{k: v for k, v in sample.items() if k != "schedules"}]
@@ -127,12 +128,76 @@ class FetchTests(unittest.TestCase):
     def test_failed_city_does_not_stop_next_and_no_local_fallback(self):
         self.setup_repo(dict(self.city, slug="other", tenant_id=11), self.city)
         (self.root / "data/chitose/minutes/99991.json").write_bytes(fetch.json_bytes(self.meeting))
-        self.http.side_effect = [requests.Timeout(), response(catalog(self.index))]
+        self.http.side_effect = [requests.Timeout(), requests.Timeout(), response(catalog(self.index))]
         failed, ok = self.scan()
         self.assertEqual(failed["status"], "failed")
         self.assertEqual(ok["status"], "checked")
         self.assertEqual(ok["ids"], [])
+        self.assertEqual(self.http.call_count, 3)
+
+    def test_check_all_lists_first_and_rotate_before_body_deadline(self):
+        self.setup_repo(self.city, dict(self.city, slug="other", tenant_id=22),
+                        dict(self.city, slug="none", tenant_id=23))
+        first = []
+        for day in [12, 13]:
+            self.output = self.output.parent / str(day)
+            self.http.reset_mock()
+            self.http.side_effect = [
+                response(catalog([*self.index, self.meeting])),
+                response(catalog([*self.index, self.meeting])),
+                response(catalog(self.index)),
+                response({"council_schedules": []}),
+            ]
+            # 一覧3件の後、1議会の日程を取得した時点で上限が来る。
+            with patch.object(fetch.time, "monotonic",
+                              side_effect=lambda: 3000 if self.http.call_count >= 4 else 30):
+                rows = self.scan(TODAY.replace(day=day))
+            calls = self.http.call_args_list
+            self.assertEqual(len(calls), 4)
+            self.assertTrue(all(c.args[1].endswith("/councils/index") for c in calls[:3]))
+            self.assertTrue(calls[3].args[1].endswith("/minutes/get_schedule"))
+            first.append(calls[3].kwargs["json"]["tenant_id"])
+            self.assertEqual([r["status"] for r in rows], ["failed", "failed", "checked"])
+            self.assertIn("取得時間の上限に到達", [r["detail"] for r in rows])
+            self.assertEqual(list(self.output.iterdir()), [self.output / "report.json"])
+        self.assertEqual(sorted(first), [22, 452])
+
+    def test_transient_timeout_is_retried_once_with_delay(self):
+        self.http.side_effect = [requests.Timeout(), response(catalog(self.index))]
+        row, = self.scan()
+        self.assertEqual(row["status"], "checked")
         self.assertEqual(self.http.call_count, 2)
+        self.assertTrue(any(c.args[0] >= 3.5 for c in self.delay.call_args_list))
+
+    def test_prevent_retry_after_budget_and_clear_cookies(self):
+        with requests.Session() as session:
+            network = fetch.Network(session)
+            session.cookies.set("tenant", "sensitive")
+            network.calls = 799
+            self.http.side_effect = [requests.Timeout()]
+            with self.assertRaisesRegex(fetch.CheckError, "取得回数の上限"):
+                network.post("councils/index", {})
+            self.assertFalse(session.cookies)
+            self.assertEqual(self.http.call_count, 1)
+
+    def test_public_log_contains_only_diagnostic_category(self):
+        self.http.side_effect = requests.exceptions.SSLError("private-value")
+        with patch("sys.stdout", new_callable=io.StringIO) as stream:
+            row, = self.scan()
+            fetch.print_summary({"rows": [row]})
+        self.assertEqual(self.http.call_count, 1)
+        self.assertEqual(row["status"], "failed")
+        self.assertIn("chitose（一覧）", stream.getvalue())
+        self.assertIn("SSLError", stream.getvalue())
+        self.assertNotIn("private-value", stream.getvalue() + str(row))
+
+    def test_do_not_retry_rate_limit(self):
+        limited = response("private-value")
+        limited.status_code = 429
+        self.http.side_effect = [limited]
+        row, = self.scan()
+        self.assertEqual(row["detail"], "公式サイト応答 429")
+        self.assertEqual(self.http.call_count, 1)
 
     def test_access_rules(self):
         self.setup_repo(self.city, dict(self.city, slug="other", tenant_id=11, minutes_access="restricted"),

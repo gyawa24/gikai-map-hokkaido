@@ -77,6 +77,7 @@ jobs:
             (.added[] | "- \(.slug) 会議 \(.id)（\(.records)記録）"),
             (.skipped[] | "- 保留 \(.slug)")' "$file" >> "$GITHUB_STEP_SUMMARY"
           if jq -e '.skipped | length > 0' "$file" >/dev/null; then
+            jq -r '.rows[] | select(.status == "failed") | "::warning::保留 \(.slug)（\(.phase)） \(.detail)"' "$RUNNER_TEMP/minutes/report.json"
             echo "::warning::一部の議会が保留です。公式取得のログを確認してください。"
           fi
           echo "count=$(jq '.added | length' "$file")" >> "$GITHUB_OUTPUT"

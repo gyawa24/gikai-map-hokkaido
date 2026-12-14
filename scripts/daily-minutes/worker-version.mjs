@@ -24,7 +24,7 @@ function previewVersion(file) {
   const records = readFileSync(file, "utf8").trim().split(/\r?\n/).map(parse)
     .filter(record => record?.type !== "wrangler-session");
   const [upload] = records;
-  if (records.length !== 1 || upload?.type !== "version-upload" || upload.version !== 1 ||
+  if (records.length !== 1 || !["version-upload", "version-lookup"].includes(upload?.type) || upload.version !== 1 ||
       upload.worker_name !== workerName) {
     throw Error("対象 Worker のアップロード記録を1件に特定できません。");
   }

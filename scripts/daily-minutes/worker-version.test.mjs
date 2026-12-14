@@ -40,6 +40,7 @@ test("preview は検証済みの固有 URL に対応するアップロード1件
     return run(["preview", file], "", cwd);
   }
   check(preview([session, session, upload, session]), true);
+  check(preview([{ ...upload, type: "version-lookup" }]), true);
   for (const records of [
     [], [session], [upload, upload], [upload, "broken"], [upload, { type: "command-failed" }],
     [{ ...upload, worker_name: "other" }], [{ ...upload, version_id: id + "@100%" }],
