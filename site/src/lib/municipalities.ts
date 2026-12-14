@@ -13,6 +13,7 @@ export type Municipality = {
   gijiroku_subdomain?: string;
   minutes_status?: "available" | "unavailable";
   minutes_status_note?: string;
+  minutes_status_url?: string;
   minutes_verified_at?: string;
   minutes_access?: "restricted";
   minutes_access_note?: string;

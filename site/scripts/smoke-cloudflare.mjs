@@ -128,6 +128,18 @@ const smokeCases = [
     },
   },
   {
+    label: "topic lists original wording variants and links to the speakers",
+    path: "/chitose/minutes/topics/childrens-cafeteria",
+    status: 200,
+    bodyCheck(body) {
+      const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+      for (const part of ["子ども食堂", "こども食堂", "子供食堂", "/records/", "#minute-"]) {
+        assert(html.includes(part), "Missing original topic spelling or record link " + part);
+      }
+      assert(/<mark\b[^>]*>(子ども|こども|子供)食堂<\/mark>/u.test(html), "Missing highlighted original");
+    },
+  },
+  {
     label: "speaker and source in rendered HTML",
     path: "/chitose/minutes/578/records/5",
     status: 200,

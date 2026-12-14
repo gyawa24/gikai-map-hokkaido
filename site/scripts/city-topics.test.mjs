@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { recordPages } from "../src/lib/recordPages.mjs";
 import { CHUNK_SIZE, PAGE_SIZE, topicPage } from "../src/lib/topicPagination.mjs";
+import { validateSearchQueryLimits } from "../src/lib/searchQueryLimits.mjs";
+import { topicTerms } from "../src/lib/topicTerms.mjs";
 import { addMeeting, excerpt } from "./city-topics.mjs";
 
 const site = fileURLToPath(new URL("../", import.meta.url));
@@ -30,6 +32,37 @@ test("掲載対象は発言本文のみで、同じ発言の同じ語は1回だ�
   }
 });
 
+test("話題の識別子・表記は一意で、引用の強調に使える文字だけを使う", () => {
+  const ids = new Set(), all = new Set();
+  for (const {group, key, term, forms} of topicTerms) {
+    assert.ok(group && !ids.has(key));
+    ids.add(key);
+    assert.equal(forms[0], term);
+    assert.equal(validateSearchQueryLimits(forms.join(" ")).ok, true, term);
+    for (const form of forms) {
+      assert.match(form, /^[\p{L}\p{N}ー・、]+$/u);
+      assert.ok(!all.has(form), form);
+      all.add(form);
+    }
+  }
+});
+
+test("表記が違っても最初の原文を1回引用し、重なる別の話題を取りこぼさない", () => {
+  const buckets = new Map();
+  const text = "こども食堂の質問です。" + "中略。".repeat(50) +
+    "子供食堂と子ども食堂、学校給食費、移住・定住、生成AI、除排雪。";
+  addMeeting(buckets, {council_id:2, name:"会議", year:"2026"}, [{
+    schedule:{name:"03月10日－01号", schedule_id:1},
+    items:[{minute_type:"◆質問", title:"議員", text, minute_id:5}]
+  }]);
+  assert.deepEqual([...buckets.keys()].sort(),
+    ["子ども食堂","学校給食","給食費","移住定住","生成ＡＩ","除排雪"].sort());
+  assert.equal(buckets.get("子ども食堂").length, 1);
+  assert.match(buckets.get("子ども食堂")[0].quote, /^こども食堂/u);
+  assert.ok(!buckets.get("子ども食堂")[0].quote.includes("子供食堂"));
+  assert.ok(!buckets.has("除雪"));
+});
+
 test("自治体・キーワード別の全発言とページ境界が公開原文に一致する", t => {
   const catalog = read(data, "_city-topics.json");
   const {cities} = read(data, "_city-capabilities.json");
@@ -47,6 +80,9 @@ test("自治体・キーワード別の全発言とページ境界が公開原�
     const sessions = new Map(read(dir, "index.json").map(e => [e.council_id, e.file]));
     const files = new Set(), terms = new Set(), pending = new Map();
     for (const {key, term, count, meetings} of catalog[city]) {
+      const definition = topicTerms.find(t => t.key === key);
+      assert.equal(definition?.term, term);
+      const forms = definition.forms;
       assert.match(key, /^[a-z0-9-]+$/);
       assert.ok(term.trim() && !terms.has(term));
       terms.add(term);
@@ -82,7 +118,7 @@ test("自治体・キーワード別の全発言とページ境界が公開原�
           seen.add(anchor);
           ids.add(id);
           if (!pending.has(id)) pending.set(id, []);
-          pending.get(id).push({row, term});
+          pending.get(id).push({row, term, forms});
         }
       }
       assert.equal(seen.size, count);
@@ -96,7 +132,7 @@ test("自治体・キーワード別の全発言とページ境界が公開原�
       const session = read(dir, sessions.get(id));
       assert.equal(session.council_id, id);
       const pages = recordPages(session);
-      for (const {row, term} of refs) {
+      for (const {row, term, forms} of refs) {
         const label = [city, id, row.part, row.schedule, row.minute, term].join("/");
         const page = pages[row.part - 1];
         assert.ok(page && Number.isSafeInteger(row.part), label);
@@ -111,7 +147,9 @@ test("自治体・キーワード別の全発言とページ境界が公開原�
         assert.ok(["◆質問", "◎答弁"].includes(item.minute_type), label);
         assert.equal(item.minute_type.slice(1), row.kind, label);
         const quote = row.quote.replace(/^…|…$/gu, "");
-        assert.ok(quote.includes(term) && item.text.includes(quote), label);
+        assert.ok(forms.some(form => quote.includes(form)) && item.text.includes(quote), label);
+        const first = Math.min(...forms.map(form => item.text.indexOf(form)).filter(n => n >= 0));
+        assert.ok(first >= item.text.indexOf(quote) && first < item.text.indexOf(quote) + quote.length, label);
       }
     }
   }

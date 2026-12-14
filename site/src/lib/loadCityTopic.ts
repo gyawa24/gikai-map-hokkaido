@@ -47,7 +47,7 @@ export const loadCityTopic = cache(async (city: string, key: string, rawPage?: s
     const record = getRecordCatalog(city, String(row.id));
     if (!record || !Number.isSafeInteger(row.part) || row.part < 1 || row.part > record.count ||
         !Number.isSafeInteger(row.minute) || !Number.isSafeInteger(row.schedule) ||
-        !row.quote.includes(topic.term) || !row.speaker || !["質問","答弁"].includes(row.kind)) {
+        !topic.forms.some(form => row.quote.includes(form)) || !row.speaker || !["質問","答弁"].includes(row.kind)) {
       throw new Error("発言と原文の対応を確認できません");
     }
   }

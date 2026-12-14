@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatJaDate, getSearchIndexGeneratedAt } from "@/lib/dataFreshness";
 import { hasCityCapability } from "@/lib/cityCapabilities";
-import { getMinutesCatalogSource } from "@/lib/minutesSource";
+import { getMinutesCatalogSource, getMinutesStatusSource } from "@/lib/minutesSource";
 import type { Municipality } from "@/lib/municipalities";
 import MinutesSourceLink from "./MinutesSourceLink";
 
@@ -9,7 +9,7 @@ export default function CityDataStatus({ municipality }: { municipality: Municip
   const searchDate = formatJaDate(getSearchIndexGeneratedAt());
   const restricted = municipality.minutes_access === "restricted";
   const missing = !hasCityCapability(municipality.slug, "minutes");
-  const source = getMinutesCatalogSource(municipality);
+  const source = getMinutesCatalogSource(municipality) ?? (missing ? getMinutesStatusSource(municipality) : null);
   return (
     <div className="mt-2 border-t border-[#E2E8F0] pt-1 text-sm text-[#4A5568]">
       {(restricted || missing) && (

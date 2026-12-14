@@ -19,8 +19,15 @@ export function safeMinutesSourceUrl(value: unknown): string | null {
   }
 }
 
+// 閲覧方法・配信の案内は、発言を引用するための会議録原典には使わない。
+export function getMinutesStatusSource(municipality: Municipality): Pick<MinutesSource, "url" | "label"> | null {
+  if (municipality.minutes_status !== "unavailable") return null;
+  const url = safeMinutesSourceUrl(municipality.minutes_status_url);
+  return url ? { url, label: "議会の公式案内" } : null;
+}
+
 export function getMinutesCatalogSource(municipality: Municipality | null): MinutesSource | null {
-  if (!municipality) return null;
+  if (!municipality || municipality.minutes_status === "unavailable") return null;
   let url = safeMinutesSourceUrl(municipality.minutes_official_url);
   if (!url && municipality.system === "dnp" && municipality.tenant_id != null) {
     url = `https://ssp.kaigiroku.net/tenant/${municipality.slug}/MinuteBrowse.html`;

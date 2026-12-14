@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { searchTopicCounts, searchTopicLink } from "../../site/src/lib/searchTopic.mjs";
 
 import {
   appendSearchQueryToHref,
@@ -18,6 +19,31 @@ const cities = [
   { slug: "chitose", name: "千歳市", council: "千歳市議会" },
   { slug: "eniwa", name: "恵庭市", council: "恵庭市議会" },
 ];
+
+test("公開された語句の件数を議会ごとに区別し、表記ゆれは同じ発言一覧に案内する", () => {
+  const available = [
+    { ...cities[0], ...searchTopicCounts([{ key: "multiculturalism", count: 16 }, { key: "childrens-cafeteria", count: 44 }]) },
+    { ...cities[1], ...searchTopicCounts([{ key: "childrens-cafeteria", count: 8 }]) },
+  ];
+  const options = { q: "子ども食堂", city: "chitose", tab: "sessions", source: "all", year: "all", op: "and" };
+  const expected = {
+    href: "/chitose/minutes/topics/childrens-cafeteria", council: "千歳市議会", term: "子ども食堂", count: 44,
+  };
+  for (const query of [
+    {}, { q: "こども食堂", source: "minutes" }, { q: "子供食堂" },
+    { q: "千歳市　子ども食堂", city: "all" }, { q: "子ども食堂 千歳市議会", city: "all" },
+  ]) assert.deepEqual(searchTopicLink({ ...options, ...query }, available), expected);
+  assert.equal(searchTopicLink({ ...options, city: "eniwa" }, available).count, 8);
+  assert.equal(searchTopicLink({ ...options, q: "多文化共生" }, available).count, 16);
+  assert.deepEqual(searchTopicCounts([]), {});
+  assert.equal(searchTopicLink(options, cities), null);
+  for (const query of [
+    { tab: "members" }, { source: "decision" }, { source: "session" }, { year: "2026" }, { op: "or" },
+    { city: "all" }, { city: "unknown" }, { q: "多文化共生", city: "eniwa" },
+    { q: "食堂" }, { q: "子ども食堂の運営" }, { q: "子ども食堂 助成" }, { q: "千歳市 子ども食堂 助成" },
+    { q: "千歳 子ども食堂" }, { q: "恵庭市 子ども食堂" }, { q: "恵庭市 千歳市 子ども食堂" },
+  ]) assert.equal(searchTopicLink({ ...options, ...query }, available), null, JSON.stringify(query));
+});
 
 test("自治体名と検索語は順序・全角空白・議会名・略称によらず一意な議会だけ候補にする", () => {
   for (const input of ["千歳市　分科調整", "分科調整 千歳市議会", "千歳 分科調整"]) {

@@ -194,6 +194,7 @@ export default async function CityMinutesPage({
   };
 
   const topics = getCityTopics(city);
+  const groups = [...new Set(topics.map(t => t.group))];
   return (
     <div className="mx-auto w-full max-w-3xl">
       <JsonLd data={[breadcrumb, collectionPage]} />
@@ -216,18 +217,30 @@ export default async function CityMinutesPage({
       </section>
 
       {topics.length > 0 && (
-        <details id="topics" className="mb-5 scroll-mt-20 rounded-xl border border-[#CBD5E0] bg-white px-4 py-1">
+        // #topics へ戻るとブラウザが描画直後に open を付けるため、ネイティブの開閉状態を尊重する。
+        <details suppressHydrationWarning className="mb-5 rounded-xl border border-[#CBD5E0] bg-white px-4 py-1">
           <summary className="cursor-pointer py-3 font-bold text-[#1B3A6B]">話題から質問・答弁を探す
-            <span className="ml-2 text-sm font-normal text-[#4A5568]">{topics.length}語</span>
+            <span className="ml-2 text-sm font-normal text-[#4A5568]">{groups.length}分野・{topics.length}テーマ</span>
           </summary>
-          <p className="mb-2 text-sm text-[#4A5568]">質問・答弁の本文にその語を含む発言が、2日以上にわたって3件以上ある話題です。数字は発言の件数です。</p>
-          <ul className="mb-3 grid gap-x-5 sm:grid-cols-2">
-            {topics.map(t => <li key={t.key} className="border-t border-[#E2E8F0]">
-              <a href={`/${city}/minutes/topics/${t.key}`} className="flex min-h-11 items-center justify-between gap-2 text-[#2A5298] hover:underline">
-                {t.term}<span className="text-sm tabular-nums text-[#4A5568]">{t.count.toLocaleString("ja-JP")}件　›</span>
-              </a>
-            </li>)}
-          </ul>
+          <div id="topics" className="scroll-mt-32">
+            <nav aria-label="話題の分野" className="mb-2 flex flex-wrap gap-x-4 text-sm">
+              {groups.map((group,i) => <a key={group} href={`#topic-group-${i}`}
+                className="inline-flex min-h-11 items-center font-semibold text-[#2A5298] underline underline-offset-4">{group}</a>)}
+            </nav>
+            <p className="mb-4 text-sm text-[#4A5568]">2日以上にわたって3件以上の質問・答弁がある話題です。数字は発言の件数です。</p>
+            {groups.map((group,i) => (
+              <section key={group} id={`topic-group-${i}`} className="mb-5 scroll-mt-24">
+                <h2 className="mb-1 bg-[#E8EEF7] px-2 py-2 font-bold text-[#1B3A6B]">{group}</h2>
+                <ul className="grid gap-x-5 sm:grid-cols-2">
+                  {topics.filter(t => t.group === group).map(t => <li key={t.key} className="border-b border-[#E2E8F0]">
+                    <a href={`/${city}/minutes/topics/${t.key}`} className="flex min-h-11 items-center justify-between gap-2 px-2 text-[#2A5298] hover:underline">
+                      {t.term}<span className="shrink-0 text-sm tabular-nums text-[#4A5568]">{t.count.toLocaleString("ja-JP")}件　›</span>
+                    </a>
+                  </li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
         </details>
       )}
 

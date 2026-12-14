@@ -45,6 +45,7 @@ import {
 } from "@/lib/searchTransferBudget.mjs";
 import { buildSearchAssist, buildSearchQuery, createSearchTextEvaluator, excerptSearchText, normalizeSearchText as normalizeForSearch } from "@/lib/searchQuery";
 import { buildMultiTermSearchExcerpt } from "@/lib/searchExcerpts.mjs";
+import { searchTopicLink } from "@/lib/searchTopic.mjs";
 
 function Highlight({ text, tokens }: { text: string; tokens: string[] }) {
   if (!tokens.length) return <>{text}</>;
@@ -2377,6 +2378,7 @@ export default function SearchClient({ cities }: { cities: SearchCity[] }) {
   }
   const exactMatches = members.filter((m) => compactForSearch(m.name) === compactForSearch(q));
   const exactMember = exactMatches.length === 1 ? exactMatches[0] : null;
+  const topic = searchTopicLink(options, cities);
   const recordsTab = tab === "sessions";
   const unit = recordsTab ? "件" : "名";
   const available = recordsTab ? sessions.length : members.length;
@@ -2453,6 +2455,16 @@ export default function SearchClient({ cities }: { cities: SearchCity[] }) {
         </div>
       )}
 
+      {topic && (
+        <Link href={topic.href} prefetch={false}
+          className="mb-3 flex min-h-11 items-center justify-between gap-2 rounded-lg bg-[#E8EEF7] px-4 py-3 font-bold text-[#1B3A6B] hover:underline">
+          <span>
+            {topic.council}の「{topic.term}」の発言を読む
+            <span className="whitespace-nowrap tabular-nums">（{topic.count.toLocaleString("ja-JP")}件）</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      )}
       <div role="status" className="text-sm text-[#4A5568]">
         {pending && <p className="py-3">「{q}」を検索しています…</p>}
         {data && (

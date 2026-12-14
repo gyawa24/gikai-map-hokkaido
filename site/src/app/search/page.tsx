@@ -1,6 +1,8 @@
 import { buildPageMetadata } from "@/lib/metadata";
 import { getMunicipalities } from "@/lib/municipalities";
 import { hasCityCapability } from "@/lib/cityCapabilities";
+import { getCityTopics } from "@/lib/cityTopics";
+import { searchTopicCounts } from "@/lib/searchTopic.mjs";
 import { buildBreadcrumbList } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
 import SearchClientLoader from "@/components/SearchClientLoader";
@@ -26,6 +28,7 @@ export default function SearchPage() {
       name,
       council: council_name,
       hasMinutes: hasCityCapability(slug, "minutes"),
+      ...searchTopicCounts(getCityTopics(slug)),
     }));
 
   return (

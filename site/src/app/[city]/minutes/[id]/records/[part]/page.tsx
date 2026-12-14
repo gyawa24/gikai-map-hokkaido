@@ -32,12 +32,18 @@ const getPage = cache(async (city:string, id:string, part:string) => {
   // 発言の境目をまたぐ語や、議長の進行だけに現れる語を見出しにしない。
   const text = items.filter(item => item.minute_type === "◆質問" || item.minute_type === "◎答弁")
     .map(item => item.text).join("\n");
-  const matches = getCityTopics(city).flatMap(({key, term}) => {
-    const first = term ? text.indexOf(term) : -1;
-    if (first < 0) return [];
-    let count = 0;
-    for (let i = first; i >= 0; i = text.indexOf(term, i + term.length)) count++;
-    return [{key, term, count, first}];
+  const matches = getCityTopics(city).flatMap(({key, forms}) => {
+    let first = Infinity, count = 0, term = "";
+    for (const form of forms) {
+      const at = text.indexOf(form);
+      if (at < 0) continue;
+      if (at < first) {
+        first = at;
+        term = form;
+      }
+      for (let i = at; i >= 0; i = text.indexOf(form, i + form.length)) count++;
+    }
+    return count ? [{key, term, count, first}] : [];
   });
   const topics = matches.sort((a, b) => b.count - a.count || a.first - b.first).slice(0, 4);
   return {m,catalog,session:data.session,items,schedule,date,base,path,topics};

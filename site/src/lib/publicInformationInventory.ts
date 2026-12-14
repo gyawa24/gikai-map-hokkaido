@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { getAvailableCityCapabilityKeys, getCityCapability } from "@/lib/cityCapabilities";
-import { getMinutesCatalogSource } from "@/lib/minutesSource";
+import { getMinutesCatalogSource, getMinutesStatusSource } from "@/lib/minutesSource";
 import type { Municipality } from "@/lib/municipalities";
 import { getMunicipalities } from "@/lib/municipalities";
 
@@ -134,6 +134,10 @@ function sourceFor(entry: Municipality, hasMinutes: boolean): {
   href: string | null;
   note: string;
 } {
+  const status = !hasMinutes && getMinutesStatusSource(entry);
+  if (status) {
+    return { label: status.label, href: status.url, note: entry.minutes_status_note ?? "" };
+  }
   if (entry.system === "dnp" && entry.tenant_id != null) {
     return {
       label: "公式会議録検索",

@@ -3,7 +3,7 @@ import { appendSearchQueryToHref, joinedQuerySuggestion, validateSearchQueryLimi
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { findMinutes, hasFollowingReply, locateMinute, minuteAnchor, readingRange, searchTerms } from "../src/components/MinutesNavigation.ts";
-import { buildMinutesCitation, getMinutesCatalogSource, getMinutesSource } from "../src/lib/minutesSource.ts";
+import { buildMinutesCitation, getMinutesCatalogSource, getMinutesSource, getMinutesStatusSource } from "../src/lib/minutesSource.ts";
 import { latestKnownMeetingDate, minutesDateLabel } from "../src/lib/minutesIndexPresentation.ts";
 
 function read(city, id) {
@@ -171,4 +171,28 @@ test("日高町の出典は北海道日高町が案内する会議録検索へ�
   const catalog = JSON.parse(readFileSync(new URL("../data/municipalities.json", import.meta.url), "utf8"));
   const row = catalog.find(entry => entry.slug === "hidaka");
   assert.equal(getMinutesCatalogSource(row).url, "https://ssp.kaigiroku.net/tenant/hidakahokkaido/pg/index.html");
+});
+
+test("会議録の公開を確認できない町は同名の別議会へ誘導せず、公式の閲覧・配信案内を原典と区別する", () => {
+  const catalogs = ["../../data/", "../data/"].map(prefix =>
+    JSON.parse(readFileSync(new URL(prefix + "municipalities.json", import.meta.url), "utf8")));
+  const towns = {
+    kamikawa: "www.town.hokkaido-kamikawa.lg.jp",
+    ikeda: "www.town.hokkaido-ikeda.lg.jp",
+    nakagawa: "www.town.nakagawa.hokkaido.jp",
+  };
+  for (const [slug, host] of Object.entries(towns)) {
+    const [source, row] = catalogs.map(entries => entries.find(entry => entry.slug === slug));
+    assert.deepEqual(row, source);
+    assert.equal(row.minutes_status, "unavailable");
+    assert.equal(row.tenant_id, undefined);
+    assert.notEqual(row.system, "dnp");
+    assert.equal(getMinutesCatalogSource(row), null);
+    assert.equal(getMinutesCatalogSource({ ...row, system: "dnp", tenant_id: 1 }), null);
+    const status = getMinutesStatusSource(row);
+    assert.equal(status.label, "議会の公式案内");
+    assert.equal(new URL(status.url).origin, "https://" + host);
+    assert.equal(getMinutesStatusSource({ ...row, minutes_status: "available" }), null);
+    assert.equal(getMinutesStatusSource({ ...row, minutes_status_url: "javascript:void(0)" }), null);
+  }
 });

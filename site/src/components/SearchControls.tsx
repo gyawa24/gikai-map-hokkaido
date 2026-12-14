@@ -10,6 +10,7 @@ export type SearchCity = {
   name: string;
   council: string;
   hasMinutes: boolean;
+  topicCounts?: number[];
 };
 
 export type SearchOptions = {
