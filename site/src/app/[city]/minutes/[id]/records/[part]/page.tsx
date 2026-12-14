@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import JsonLd from "@/components/JsonLd";
 import MinutesSourceLink from "@/components/MinutesSourceLink";
 import { minuteAnchor } from "@/components/MinutesNavigation";
+import { getCityTopics } from "@/lib/cityTopics";
 import { getMunicipality } from "@/lib/municipalities";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getMinutesCatalogSource, getMinutesSource } from "@/lib/minutesSource";
@@ -15,7 +17,7 @@ type Route = {city:string; id:string; part:string};
 type Props = {params:Promise<Route>};
 const link = "inline-flex min-h-11 items-center text-sm font-semibold text-[#2A5298] underline underline-offset-4";
 
-async function getPage({city,id,part}:Route) {
+const getPage = cache(async (city:string, id:string, part:string) => {
   const m = getMunicipality(city);
   const catalog = getRecordCatalog(city, id);
   if (!m || !catalog || !/^[1-9]\d{0,5}$/.test(part) || Number(part) > catalog.count) notFound();
@@ -27,32 +29,44 @@ async function getPage({city,id,part}:Route) {
   const path = base + "/records/" + part;
   const day = schedule.name.replace(/^0?(\d+)月0?(\d+)日[－-]0?(\d+)号$/, "$1月$2日（第$3号）");
   const date = /^\d+月/.test(day) ? data.session.year + "年" + day : day;
-  return {m,catalog,session:data.session,items,schedule,date,base,path};
-}
+  // 発言の境目をまたぐ語や、議長の進行だけに現れる語を見出しにしない。
+  const text = items.filter(item => item.minute_type === "◆質問" || item.minute_type === "◎答弁")
+    .map(item => item.text).join("\n");
+  const matches = getCityTopics(city).flatMap(({key, term}) => {
+    const first = term ? text.indexOf(term) : -1;
+    if (first < 0) return [];
+    let count = 0;
+    for (let i = first; i >= 0; i = text.indexOf(term, i + term.length)) count++;
+    return [{key, term, count, first}];
+  });
+  const topics = matches.sort((a, b) => b.count - a.count || a.first - b.first).slice(0, 4);
+  return {m,catalog,session:data.session,items,schedule,date,base,path,topics};
+});
 
 export async function generateMetadata({params}:Props):Promise<Metadata> {
   const route = await params;
-  const page = await getPage(route);
+  const page = await getPage(route.city, route.id, route.part);
   if (!page) return {title:"発言記録の読み込みに失敗しました", robots:{index:false}};
-  const {m,session,items,date,path,catalog} = page;
+  const {m,session,items,date,path,catalog,topics} = page;
+  const terms = topics.slice(0, 2).map(topic => topic.term);
   const names = [...new Set(items.filter(item => item.minute_type !== "○議長").map(item => item.title))];
   const speakers = names.slice(0, 4).join("、") || items[0].title;
   const number = route.part;
   return buildPageMetadata({
-    title: `${m.council_name} ${date} ${session.name}の発言（${number}/${catalog.count}）`,
-    description: `${m.council_name}の${session.name}、${date}の発言原文。${speakers}${names.length > 4 ? "ほか" : ""}の発言と会議録の出典を確認できます。`,
+    title: `${m.council_name} ${terms.length ? terms.join("・") + "｜" : ""}${date} ${session.name}の発言（${number}/${catalog.count}）`,
+    description: `${m.council_name}の${session.name}、${date}の発言原文。${terms.length ? "「" + terms.join("」「") + "」を含みます。" : ""}${speakers}${names.length > 4 ? "ほか" : ""}の発言と会議録の出典を確認できます。`,
     path,
   });
 }
 
 export default async function RecordsPage({params}:Props) {
   const route = await params;
-  const page = await getPage(route);
+  const page = await getPage(route.city, route.id, route.part);
   if (!page) return <section className="mx-auto max-w-3xl bg-white p-5">
     <h1 className="font-bold">発言記録を取得できませんでした</h1>
     <a className={link} href={`/${route.city}/minutes/${route.id}`}>会議のページに戻る</a>
   </section>;
-  const {m,catalog,session,items,schedule,date,base,path} = page;
+  const {m,catalog,session,items,schedule,date,base,path,topics} = page;
   const number = Number(route.part);
   const source = getMinutesSource({session,schedule,fallback:getMinutesCatalogSource(m)});
   const crumbs = [
@@ -75,6 +89,15 @@ export default async function RecordsPage({params}:Props) {
     <p className="mt-2 text-lg font-semibold">{date}の発言</p>
     <p className="mt-1 text-sm text-[#4A5568]">会議録の表記と発言順を保ち、質問・答弁・議長の発言を掲載しています。議題や名簿は会議のページで確認できます。</p>
     <MinutesSourceLink source={source} />
+    {topics.length > 0 && (
+      <nav aria-label="このページのキーワード" className="flex flex-wrap items-center gap-x-4 text-sm text-[#4A5568]">
+        <span>同じ議会で探す</span>
+        {topics.map(({key, term}) => (
+          <a key={key} href={`/${m.slug}/minutes/topics/${key}`}
+            className={`${link} min-w-11 justify-center hover:text-[#1B3A6B] focus-visible:ring-2 focus-visible:ring-[#2A5298]`}>{term}</a>
+        ))}
+      </nav>
+    )}
     {navigation}
     <div className="divide-y divide-[#E2E8F0] rounded-xl border border-[#CBD5E0] bg-white">
       {items.map(item => {

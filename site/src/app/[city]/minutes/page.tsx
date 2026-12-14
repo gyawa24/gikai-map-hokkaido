@@ -9,6 +9,7 @@ import MinutesIndexClient from "@/components/MinutesIndexClient";
 import MinutesSourceLink from "@/components/MinutesSourceLink";
 import { hasCityCapability } from "@/lib/cityCapabilities";
 import { getMunicipality } from "@/lib/municipalities";
+import { getCityTopics } from "@/lib/cityTopics";
 import { absoluteUrl, buildPageMetadata } from "@/lib/metadata";
 import { claimsMinutesBodyIsMissing } from "@/lib/minutesPresentation";
 import { latestKnownMeetingDate } from "@/lib/minutesIndexPresentation";
@@ -192,6 +193,7 @@ export default async function CityMinutesPage({
     },
   };
 
+  const topics = getCityTopics(city);
   return (
     <div className="mx-auto w-full max-w-3xl">
       <JsonLd data={[breadcrumb, collectionPage]} />
@@ -212,6 +214,22 @@ export default async function CityMinutesPage({
         {lastMeeting && <p className="my-1 text-sm text-[#4A5568]">一覧で確認できる直近の開催日　{lastMeeting}</p>}
         <MinutesSourceLink source={officialSource} />
       </section>
+
+      {topics.length > 0 && (
+        <details id="topics" className="mb-5 scroll-mt-20 rounded-xl border border-[#CBD5E0] bg-white px-4 py-1">
+          <summary className="cursor-pointer py-3 font-bold text-[#1B3A6B]">話題から質問・答弁を探す
+            <span className="ml-2 text-sm font-normal text-[#4A5568]">{topics.length}語</span>
+          </summary>
+          <p className="mb-2 text-sm text-[#4A5568]">質問・答弁の本文にその語を含む発言が、2日以上にわたって3件以上ある話題です。数字は発言の件数です。</p>
+          <ul className="mb-3 grid gap-x-5 sm:grid-cols-2">
+            {topics.map(t => <li key={t.key} className="border-t border-[#E2E8F0]">
+              <a href={`/${city}/minutes/topics/${t.key}`} className="flex min-h-11 items-center justify-between gap-2 text-[#2A5298] hover:underline">
+                {t.term}<span className="text-sm tabular-nums text-[#4A5568]">{t.count.toLocaleString("ja-JP")}件　›</span>
+              </a>
+            </li>)}
+          </ul>
+        </details>
+      )}
 
       {restricted && (
         <div className="theme-alert mb-5 px-4 py-3">

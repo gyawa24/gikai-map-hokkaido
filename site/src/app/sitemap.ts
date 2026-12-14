@@ -3,6 +3,7 @@ import path from "node:path";
 import type { MetadataRoute } from "next";
 import { getMunicipalities } from "@/lib/municipalities";
 import { getRecordCatalog } from "@/lib/recordCatalog";
+import { getCityTopics } from "@/lib/cityTopics";
 import { getCityCapability } from "@/lib/cityCapabilities";
 import { getCitizenTopics } from "@/lib/topics";
 import { slugForTag } from "@/lib/topicAliases";
@@ -84,6 +85,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (capabilities.minutes) {
       entries.push(toEntry(`/${city}/minutes`, "weekly", 0.8));
       if (municipality.minutes_access !== "restricted") {
+        for (const topic of getCityTopics(city)) {
+          entries.push(toEntry(`/${city}/minutes/topics/${topic.key}`, "weekly", 0.7));
+        }
         for (const minutes of readMinutesIndex(city)) {
           const base = `/${city}/minutes/${minutes.council_id}`;
           entries.push(toEntry(base, "monthly", 0.6));

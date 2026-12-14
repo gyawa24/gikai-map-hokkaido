@@ -116,6 +116,18 @@ const smokeCases = [
     bodyIncludes: "6,江川 あや,えがわ あや,無所属,民主・市民連合,",
   },
   {
+    label: "city topic contains attributed quotes and links to exact records in rendered HTML",
+    path: "/chitose/minutes/topics/multiculturalism",
+    status: 200,
+    bodyCheck(body) {
+      const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+      for (const part of ["千歳市議会", "多文化共生", "ssp.kaigiroku.net", "/chitose/minutes/", "#minute-", "<blockquote", "原文で読む"]) {
+        assert(html.includes(part), "Topic page is missing " + part);
+      }
+      assert(!html.includes("NEXT_HTTP_ERROR_FALLBACK;404"), "Topic page missing");
+    },
+  },
+  {
     label: "speaker and source in rendered HTML",
     path: "/chitose/minutes/578/records/5",
     status: 200,
