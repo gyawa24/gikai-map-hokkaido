@@ -1,0 +1,784 @@
+[
+  {
+    "id": "atsuma-450-1-001",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "町長（宮坂尚市朗君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "本日ご提案申し上げる案件は、議案９件であります。\n　議案第１号　株式会社つぎてへの出資に関する条例の制定について。\n　企業と町との共同出資により設立しようとするまちづくり会社へ、町が出資することに関し、必要な事項を定めるため、株式会社つぎてへの出資に関する条例を制定しようとするものであります。\n　議案第２号　コ・クリエーションハウス施設整備事業請負契約の締結について。\n　議案第３号　マルチハビテーションフラット整備事業請負契約の締結について。\n　以上２件は、公募型プロポーザルの結果に基づき、設計・施工一括請負契約を締結することについて、地方自治法及び厚真町議会に付すべき契約等に関する条例に基づき、議会の議決をいただこうとするものであります。\n　議案第４号　町道高丘本線奥高橋架替工事請負契約の締結について。\n　議案第５号　町道浜厚真本線臨港大橋塗装塗替工事請負契約の締結について。\n　議案第６号　町道鹿沼上沢線道路側溝補修工事請負契約の締結について。\n　議案第７号　林業専用道（規格相当）宇隆１号線開設工事請負契約の締結について。\n　議案第８号　環境保全林拠点施設新築工事請負契約の締結について。\n　以上５件は、入札の結果に基づき、工事請負契約を締結することについて、地方自治法及び厚真町議会に付すべき契約等に関する条例に基づき、議会の議決をいただこうとするものであります。\n　議案第９号　令和８年度厚真町一般会計補正予算（第４号）について。\n　今回の補正は、歳入歳出予算の総額に歳入歳出それぞれ1,950万円を追加し、歳入歳出予算の総額を歳入歳出それぞれ148億9,330万2,000円とするものであります。\n　歳出における補正の内容について、総務費ではＩＲＵ事業の追加、農林水産業費では、環境保全林整備事業の追加、土木費では、町道管理事業及び公園等管理事業における修繕料の追加であります。\n　この補正の財源として、特定財源を諸収入の補償費165万円、普通交付税及び繰越金の一般財源で1,785万円と見積り、収支のバランスをとったところであります。\n　以上が、本日ご提案申し上げております議案の提案理由であります。\n　よろしくご審議の上、ご決定賜りますようお願い申し上げます。\n－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－",
+    "text_length": 983,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        17
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-002",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        20
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-003",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（菅原文子君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "説明資料の２ページ目、３番の出資企業についてお伺いいたします。\n　この３社の役割をどのようにお考えなのかお伺いいたします。",
+    "text_length": 61,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-004",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今回、出資をしていただく企業につきましては、町内で、すでに事業実績がある企業となってございます。株式会社さとゆめについては、現在まで、まちづくり会社設立のために、各種準備に協力をいただいている、そういった企業になります。\n　また、株式会社のやすべにつきましては、地元の農業法人として事業を展開しておりますし、今後、事業を展開する中で、各種体験メニューの提供に際しては、農業が主になるのですけれども、農業体験等のメニューを提供していただく、そういったかたちで協力をしていただこうと考えております。\n　また、株式会社クーバル、こちらについても、すでに町内で、まちなか交流館、あるいは、ホテル三の経営をされている企業になります。こういった施設につきましても、二地域居住を進めていく中では重要なニーズとなるという観点で、この３社と町が出資をして、今回、会社を立ち上げようとするものであります。\n　以上です。",
+    "text_length": 399,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        24
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-005",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（菅原文子君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "株式会社のやすべさんなのですけれども、今、子どもさんたちを厚真町に来てもらって、農業体験、主に森林の方の体験されていると思うのですけれども、その方々でよろしいのでしょうか。",
+    "text_length": 86,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        26
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-006",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "森林体験につきましては、ＡＴＳＵＭＡＮＯＫＩ96という法人があるのですけれども、そちらの方がメインになって、今、事業展開していただいています。それで、のやすべについては、農業ということになるので、昨年実施したモニターツアーのときには、実際にのやすべのある豊丘地区にツアー参加者が行っていただいて、農業を体験するという、そういったことに協力をいただいていますし、今後、厚真町が二地域居住者に提供できるメニューとしては、やっぱり農業が基幹産業の町なので、非常に農業というのは重要になってくるというふうに理解していますので、そういう部分で、さらに協力をしていただこうというふうに考えています。\n　以上です。",
+    "text_length": 300,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        28
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-007",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（澤口千里君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "私からも３点お伺いします。\n　この株式会社つぎてさんの代表取締役を含む役員の構成と、町が推進をする二地域居住の事業にふさわしいと判断をされたその方々の経歴や経験についてお聞かせいただければなというふうに思います。\n　また、町の株主としての役割についてですが、事業継続が、株式会社つぎてさんの方で困難になった場合の株式の取り扱いについて。\n　また、追加出資が必要になった場合の取り扱いについて、何か検討しているものがあればお伺いします。",
+    "text_length": 217,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        30
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-008",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "今回出資いただく会社の、まず経歴については先ほど菅原議員の質問のときにもお答えさせていただいたように、すでに二地域居住に関わるような事業を常に町内で展開していただいている、具体的には、例えばと言いますか、まずさとゆめは、そういう趣旨ではなかったでしたっけ、失礼しました、それで、役員構成については、まず出資していただく企業３社の代表……。",
+    "text_length": 169,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        32
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-009",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（澤口千里君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "出資する三つの企業のことをお伺いしているのではなくて、今回、町が出資しようとしている株式会社つぎてさんの構成についてお伺いします。",
+    "text_length": 65,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        34
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-010",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "それで株式会社つぎての構成についてですけれども、基本的に出資企業３社については、役員、取締役というかたちで就任していただく予定となっております。それで、２分の１を出資する予定のさとゆめが代表取締役、さとゆめの社長が代表取締役に就任していただくということで、今、最終的な調整を進めております。町につきましては、監事の立場で、今、就任しようということで、こちらについてもまだ調整中、ちょっといろいろと整理しなくてはいけない部分があるので調整中ではあるのですけれども、そういった役員構成で会社運営を進めていきたいというふうに考えています。\n　それと、あと株式、経営状態が悪化したときの町の対応ということなのですけれども、基本的には、２分の１以上出資するさとゆめが主体となってということで、基本的にはそちらの方に対応をしていただくということで、追加を含めた出資については、町としては、現時点では考えておりません。それで、ただ、当然株主を増やしていくということは、会社として進めていこうというふうに考えておりますので、それは特定支援法人、二地域居住を進める、他の特定支援法人等に声かけをしながら資本金を増やしていく。あるいは、会社を、会社の基盤をきちっと強固なものにしていく、そういった方針で進めていこうというふうに考えております。\n　以上です。",
+    "text_length": 568,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        40
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-011",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        47
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-012",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（菅原文子君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "コ・クリエーション施設整備、それと、また、次に出てくるハビテーションの関係なのですけれども、このハビテーションとこのコ・クリエーション施設ですと、どのように違うのか。それと、二つとも、どのような条件の方が入れるのか、マルチハビテーションの方はまた後ほど出てきますので、このコ・クリエーションについてお伺いしたいのですけれども、どのような方が入る条件があるのか。それと、ひと月あたりと言いますか、滞在施設と言いますか、その金額についてお伺いいたします。",
+    "text_length": 225,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        49
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-013",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "コ・クリエーション施設につきましては、基本的には二地域居住者の方に利用していただく施設ということになります。ただ、こちらの施設は、居住のみではなくて、地域の方とコミュニティを形成できるような、そういった集会施設的な機能と言いますか、部屋も一室設けて、働く方と地域の方が一緒に地域づくりをできる、そういった施設となっております。\n　それで、これから整備をして、その整備費に基づいて、使用料を計算していくことにしておりますので、現時点でまだ利用料いくらというところの計算はしてございません。\n　以上です。",
+    "text_length": 250,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        51
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-014",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（菅原文子君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "二地域居住ということでお話がありましたけれども、その次に出てきますマルチハビテーションと、このコ・クリエーション施設という棲み分けと言うのですか、同じ二地域居住使われると思うのですが、ここのところで、地域の方とコミュニケーションをとる、そのところにあるコミュニティスペース、これがあるかないかだけの違いでよろしいのでしょうか。",
+    "text_length": 163,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        53
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-015",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "基本的にはそういう解釈をしていただいて構わないのですけれども、実は、それぞれの施設が、施設整備に活用している交付金自体が、別の交付金を活用しております。それで、コ・クリエーション住宅につきましては、空き家対策関連の補助金を活用しておりますし、失礼しました、コ・クリエーション住宅につきましては、地方移住促進テレワーク拠点施設整備事業という交付金を活用していますし、後ほど説明させていただくマルチハビテーションの方については、空き家対策の方の交付金を活用しているということで、似たような施設ではあるのですけれども、名称を使い分けさせていただいておる、そういう理由になっています。",
+    "text_length": 288,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        55
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-016",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（菅原文子君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "最後の質問になりますけれども、地域の方とコミュニケーションをとるというお話されましたけれども、この地域というのは自治会のことを当てはめているのか、それとも広い意味での地域と捉えていいのか、それと今、そこの自治区の方の自治会長と言うのですか、その方々にもうすでにお話、説明をされているのか、あと地域の方々へのご説明をどのようにするのかだけお伺いいたします。",
+    "text_length": 177,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        57
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-017",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "まず、地域の方の説明については、これから工事に入っていくので、その段階で説明させていただきたいと思っています。\n　それと、どういった人とコミュニティをとるのかということなのですけれども、こちらについては、基本はやはり地域、本郷団地の方が中心になるとは思うのですけれども、決してその地域に限定するものではなくて、例えば、小学生、中学生、そういった子どもたちもこの施設に集まって地域の人たちとコミュニティを図れるような、そういった活用をしていきたいというふうに考えていますので、広くは町民の方に集まっていただけるよう、使っていただけるような、ちょっと狭い部分で言うと、本郷団地自治会内にあるということで、地元の自治会の人と交流を深めていけるような、そういった活用を図っていきたいというふうに考えています。",
+    "text_length": 350,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        59
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-018",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        66
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-019",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（澤口千里君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "ちょっと先ほどの質疑の中で聞き漏らしてしまった部分もあるので、重複して申し訳ないのですが教えていただければと思います。\n　マルチハビテーションフラットとコ・クリエーション施設の、それぞれの町のコンセプトがあると思うのでそれをお伺いしたいのと、本郷地区、本郷団地地区の中にはもうすでに、皆さんの居場所として使われているであろう生活困窮者支援の事業所もありますよね。今年度また公営塾の拠点施設というのも町の方で整備をされていくと思うのですが、それぞれちょっと重なる部分があるのかなと思うのですが、それのコンセプトというのを明確にちょっと理解をしたいので教えていただきたいというのが１点と、先ほど空き家対策の補助金が入りますというような説明があったと思うのですが、この二施設整備の事業の中で、どういう点が空き家対策として、名目上ご説明できるのかお伺いします。",
+    "text_length": 376,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        68
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-020",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "地方創生担当理事（大坪秀幸君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "施設のコンセプトにつきましては、町が、先ほどまちづくり会社の設立についてもご同意いただいたのですけれども、町が今、進めている二地域居住を進めていく上で必要な施設であるということで、そういったコンセプトで整備を行っているということになります。\n　それと空き家対策事業についての質問だったのですけれども、こちらについてはご存知のように、この施設自体は元々は公営住宅として利用されていた施設になります。公営住宅だったのですけれども、公営住宅としての用途をすでにこの建物については廃止をして、いわゆる一般の空き家と同じようなかたちと言うのでしょうか、にして、この補助金を活用しているということになります。ですから、例えばですけれども、既存の公営住宅にこの空き家対策のその補助金を入れて整備できるかというと、そうではなくて、あくまでも、用途廃止をして、そして、もう少し細かく言うと、１年間以上空いている状況にあるということが確認されて初めてこの補助金が使えるという、そういうような制度となってございます。",
+    "text_length": 447,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        70
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-021",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        77
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-022",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        84
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-023",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        92
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-024",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        99
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-025",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        106
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-026",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（澤口千里君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "平面図確認させていただきますと、授乳室であったり、多機能トイレというのも設置をする予定でありますので、利用者を幅広く想定しているという町のメッセージなのかなというふうに思うのですが、その利用者が施設に到達するまで、同じような水準を保つべきというふうに思っておりますが、例えば、舗装であるとか、ここの施設に辿り着く、リーチするまでの勾配であるとか、どのような配慮をされる予定かお伺いします。",
+    "text_length": 194,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        108
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-027",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "産業経済課林業・森林再生推進担当参事（山岡克年君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "アクセス道なのですけれども、今現在、砂利道になっていまして、緊急車両とか、もうちょっと幅を広くすることを想定していまして、今のままだと車がすれ違えないようなかたちになっていますので、部分的に待避所を設けて、アクセスしやすいかたちにはする予定です。舗装にする予定は現在のところはありません。",
+    "text_length": 144,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        110
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-028",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（澤口千里君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "この施設のコンセプトとして、自然に触れるのであるから多少の不便はしょうがないよねというようなコンセプトであるのか。それとも、多機能トイレを利用するような、例えば高齢者のような方々であっても入れるような、例えばトイレに手すりをつけるなら入り口にもとか、この段差のところにもとか、そういうような配慮というのは考えていらっしゃるのでしょうか。",
+    "text_length": 168,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        112
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-029",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "産業経済課林業・森林再生推進担当参事（山岡克年君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "トイレについては手すりをつける予定となっております。",
+    "text_length": 26,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        114
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-030",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "（澤口千里君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "トイレで手すりが必要な方々が、その施設までリーチするまでの同じような水準の配慮を検討されているか、それを工事の設計、施工に含む余地はあるのかお伺いします。",
+    "text_length": 77,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        116
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-031",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "建設課都市施設担当参事（江川允典君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "工事は都市施設グループで担当させていただきますので、私からご回答させていただきます。\n　議員ご質問の、中にはそういった施設入っておりますが、外部の例えば、道路からその施設に入るところというのは、基本的に現地の地盤を改変する予定はございません。そのままというかたちですので、基本的なスタンスといたしましては、そういった方も利用できる状況ではありますが、やはり森林の中で、こういう結構歩いていくのも困難なようなところでございますので、やはりそういったところを自らやっぱり利用されたいという方が利用していただくような、そういった施設のコンセプトとなってございます。\n　説明は以上です。",
+    "text_length": 289,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        118
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-032",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書により説明）",
+    "text_length": 10,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        125
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-033",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "総務課デジタル推進担当参事（蛇池克広君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（資料により説明）",
+    "text_length": 9,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        127
+      ]
+    }
+  },
+  {
+    "id": "atsuma-450-1-034",
+    "municipality": "atsuma",
+    "council_id": 450,
+    "council_name": "令和 ８年  ７月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "07月31日－01号",
+    "date": "2026-07-31",
+    "speaker": "建設課都市施設担当参事（江川允典君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/450.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        129
+      ]
+    }
+  }
+]

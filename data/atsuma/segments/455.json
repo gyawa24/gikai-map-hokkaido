@@ -1,0 +1,232 @@
+[
+  {
+    "id": "atsuma-455-1-001",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "町長（宮坂尚市朗君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "本日ご提案申し上げる案件は、議案４件、承認１件であります。\n　議案第１号　豊沢地区大規模盛土造成地滑動崩落防止工事（その８）請負契約の締結について。\n　入札の結果に基づき、工事請負契約を締結することについて、地方自治法及び厚真町議会に付すべき契約等に関する条例に基づき、議会の議決をいただこうとするものであります。\n　議案第２号　青少年センター解体工事請負契約の変更について。\n　令和８年２月12日開催の第１回臨時会で議決をいただいた青少年センター解体工事請負契約について、工事施工中に設計変更が生じたため、地方自治法及び厚真町議会に付すべき契約等に関する条例の規定に基づき、議決をいただこうとするものであります。\n　議案第３号　町道福祉センター通り線道路改良舗装工事請負契約の変更について。\n　令和８年４月27日開催の第３回臨時会で議決をいただいた町道福祉センター通り線道路改良舗装工事請負契約について、工事施工中に設計変更が生じたため、地方自治法及び厚真町議会に付すべき契約等に関する条例の規定に基づき、議決をいただこうとするものであります。\n　議案第４号　令和８年度厚真町一般会計補正予算（第８号）について。\n　今回の補正は、歳入歳出予算の総額に歳入歳出それぞれ1,508万円を追加し、歳入歳出予算の総額を歳入歳出それぞれ150億9,100万8,000円とするものであります。\n　歳出における補正の内容について、災害復旧費で、８月25日の大雨被害に伴う、農業施設等災害復旧事業、林業施設災害復旧事業の追加であります。\n　この補正の財源として、地方債、基金繰入金の特定財源で319万円、地方特例交付金、財政調整基金繰入金の一般財源を1,189万円と見積り、収支のバランスをとったところであります。\n　承認第１号　専決処分の承認について。\n　令和８年度厚真町一般会計補正予算（第７号）について、地方自治法の規定により専決処分しましたので、同法の規定により、議会の承認をいただこうとするものであります。\n　以上が、本日ご提案申し上げております議案の提案理由であります。\n　よろしくご審議の上、ご決定賜りますようお願い申し上げます。\n－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－－",
+    "text_length": 955,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        17
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-002",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        20
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-003",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        27
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-004",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "（秋永徹君）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "説明資料の理由の３番目、埋設物の処理費の追加ということでありますけれども、どういう埋設物が入っていたのかお伺いします。",
+    "text_length": 59,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        29
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-005",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "建設課都市施設担当参事（江川允典君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "この３番目の埋設物でございますが、青少年センター本体を解体後に掘削して基礎ぐいを撤去しているときに、何か分からない相当古い物の、何かの基礎ですとか、あと、要は、解体設計時には見込めなかった管ですとか、そういった物が地中に埋まっていたという状況でございます。そちらを撤去したという状況になります。\n　以上です。",
+    "text_length": 154,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        31
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-006",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        38
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-007",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書により説明）",
+    "text_length": 10,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        45
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-008",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "総務課財政担当参事（中田倫子君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書により説明）",
+    "text_length": 10,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        52
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-009",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "産業経済課農業担当参事（大垣貴弘君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        54
+      ]
+    }
+  },
+  {
+    "id": "atsuma-455-1-010",
+    "municipality": "atsuma",
+    "council_id": 455,
+    "council_name": "令和 ８年 １０月 臨時会",
+    "schedule_id": 1,
+    "schedule_name": "10月23日－01号",
+    "date": "2026-10-23",
+    "speaker": "産業経済課林業・森林再生推進担当参事（山岡克年君）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "（議案書及び資料により説明）",
+    "text_length": 14,
+    "source": {
+      "minutes_file": "data/atsuma/minutes/455.json",
+      "schedule_id": 1,
+      "minute_ids": [
+        56
+      ]
+    }
+  }
+]
