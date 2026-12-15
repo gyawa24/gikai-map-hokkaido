@@ -1,0 +1,301 @@
+[
+  {
+    "id": "memuro-333-2-001",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "政策推進課長（有澤勝昭）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "議案第58号について御説明いたします。\n　歳出から御説明いたしますので、７ページをお開き願います。\n　４款２項１目塵芥処理費の事務事業、資源ごみ収集処理事業の10節需用費、細節21色付き指定ごみ袋購入費257万5,000円の追加は、中東情勢に起因するナフサの供給不安により資源ごみ袋の印刷に係る経費が上昇していることから、単価の増加に係る経費を追加するものであります。\n　５款１項３目農業振興費の事務事業、農業生産振興対策事業の18節、負担金補助及び交付金、細節37豆類施設設備導入事業補助金2,060万円の追加は、特定財源の割当て内示があったことから同額を追加するものであります。\n　６款１項６目めむろ駅前プラザ費の事務事業、めむろ駅前プラザ維持管理事業の10節需用費、細節５修繕費11万1,000円の追加は、施設内２階女子トイレの手洗い設備が故障したことから、修繕に係る経費を追加するものであります。\n　８ページ、９款３項１目学校管理費の事務事業、中学校管理運営事業の14節工事請負費、細節１中学校施設改修工事528万円の追加は、芽室中学校において来年度医療的ケア児の受入れに伴い、病弱学級を新設することから、学校施設の改修に係る経費を追加するものであります。\n　13款１項１目予備費796万6,000円の減額は収支調整を図るものであります。\n　２ページにお戻り願います。\n　第１表、歳入歳出予算補正でありますが、２ページから３ページにかけまして、歳入歳出ともに2,060万円を追加し、歳入歳出予算の総額を160億7,663万7,000円とするものであります。\n　以上で説明を終わります。",
+    "text_length": 696,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        4
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-002",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "委員（正村紀美子）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "正村 紀美子",
+    "member_faction": "",
+    "text": "７ページ、めむろ駅前プラザの修繕費で伺います。\n　女子トイレということですけれども、これは具体的にどういう形で修繕に至ったのかというところをお伺いしたいと思います。",
+    "text_length": 82,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        6
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-003",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "商工労政課長（西田昌樹）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "お答えします。\n　駅前プラザ２階の女子トイレ４基ほど洗面する場所がございまして、そのうち１基が壊れたということです。水道の出口が自動センサーで水が流れる機材でありまして、そこのセンサーが壊れたということで水も出ないというような状況でした。\n　以上です。",
+    "text_length": 126,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        8
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-004",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "委員（常通直人）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "常通 直人",
+    "member_faction": "",
+    "text": "８ページの学校教育費、中学校施設改修工事の件でお伺いしたいなというふうに思います。\n　説明の中では、病弱学級ということでございますけれども、具体的にどのような工事をすると、その病弱学級ということになるのか、それについてお伺いしたいなというふうに思います。",
+    "text_length": 127,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-005",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "教育推進課長（佐々木雅之）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "担当の教育総務係主査より答弁させます。",
+    "text_length": 19,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        12
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-006",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "教育総務係主査（坂口勝己）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "現在小学校に通っている、小学校でも病弱学級に通っております、バギーを常時乗車して移動する児童なんですけれども、体位の保持、また体温の管理が必要とされるということ、またベッドに横たわっての授業ですとか、そういった生徒に対する病弱学級ということで、具体的には経管栄養を必要とする児童でありまして、それに係る移動の容易性、そして教室の中での温度管理、そして体位の保持等がしやすいような教室をつくるということを目的としております。\n　以上です。",
+    "text_length": 218,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        14
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-007",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "委員（常通直人）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "常通 直人",
+    "member_faction": "",
+    "text": "分かりました。それで、その病弱学級については、今あるどこかの場所を使うのかなと思いますけれども、そういったスペースについては、現状何も使われていない場所なのか、それとも何か違う教室のものをそういったものにするのか、それについてお伺いしたいなというふうに思います。",
+    "text_length": 131,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        16
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-008",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "教育推進課長（佐々木雅之）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "担当の教育推進課長補佐より答弁させます。",
+    "text_length": 20,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        18
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-009",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "教育推進課長補佐（加藤伸啓）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "場所につきましてですけれども、現在芽室中学校の相談室を想定しております。その際、水回り等も必要ですので、そちらも確認した上で相談室を決定しているところであります。\n　以上です。",
+    "text_length": 88,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        20
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-010",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "委員（常通直人）",
+    "speaker_role": "質問",
+    "is_procedural": false,
+    "member_name": "常通 直人",
+    "member_faction": "",
+    "text": "分かりました。それで、今使われている相談室というのはどういったところにいくのか、その辺について移動先などを含めて、もう少し具体的にお伺いしたいなというふうに思います。",
+    "text_length": 83,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-011",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "教育推進課長（佐々木雅之）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "教育推進課長補佐より答弁させます。",
+    "text_length": 17,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        24
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-012",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "教育推進課長補佐（加藤伸啓）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "現在、相談室ですが、今の場所は使うことができなくなりますので、別室を想定しておりますが、その部屋もほかの生徒会室を今併用しておりますので、こちらをうまく併用しながら空き教室を活用していくというような形を取ろうと考えております。\n　以上です。",
+    "text_length": 120,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        26
+      ]
+    }
+  },
+  {
+    "id": "memuro-333-2-013",
+    "municipality": "memuro",
+    "council_id": 333,
+    "council_name": "令和 ８年 第８回 予算決算特別委員会",
+    "schedule_id": 2,
+    "schedule_name": "09月25日－08号",
+    "date": "2026-09-25",
+    "speaker": "公立芽室病院事務長（中田雅彦）",
+    "speaker_role": "答弁",
+    "is_procedural": false,
+    "member_name": null,
+    "member_faction": null,
+    "text": "１ページ、議案第59号について御説明いたします。\n　初めに、資本的支出から御説明いたしますので、３ページをお開きください。\n　１款１項１目有形固定資産購入費の80節器械及び備品購入費の細節12血液ガス分析装置55万円の追加は、装置が故障したことから診療への影響を避けるため、更新に係る経費を追加するものであります。\n　細節13薬局エアコン105万6,000円の追加は、薬局における医薬品の品質管理上必要なエアコンが故障したことから、更新に係る経費を追加するものであります。\n　以上、資本的支出補正額160万6,000円の追加に対し、２ページにお戻りいただき、資本的収入は一番下の行、過年度分損益勘定留保資金同額を補填いたします。\n　１ページにお戻りください。\n　第１条において総則を、第２条においては資本的収入及び支出を、記載のとおり改めようとするものであります。\n　以上で説明を終わります。",
+    "text_length": 396,
+    "source": {
+      "minutes_file": "data/memuro/minutes/333.json",
+      "schedule_id": 2,
+      "minute_ids": [
+        29
+      ]
+    }
+  }
+]

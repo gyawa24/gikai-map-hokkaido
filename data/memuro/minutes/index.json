@@ -1,5 +1,31 @@
 [
   {
+    "council_id": 334,
+    "name": "令和 ８年 第９回 予算決算特別委員会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 委員会 > 特別委員会 > 予算決算特別委員会",
+    "file": "334.json",
+    "schedule_count": 1,
+    "start_date": "2026-10-28",
+    "end_date": "2026-10-28",
+    "sort_date": "2026-10-28",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 335,
+    "name": "令和 ８年 １０月 臨時会議",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "335.json",
+    "schedule_count": 1,
+    "start_date": "2026-10-28",
+    "end_date": "2026-10-28",
+    "sort_date": "2026-10-28",
+    "date_precision": "day"
+  },
+  {
     "council_id": 331,
     "name": "令和 ８年  ９月 定例会議",
     "year": "2026",
@@ -8,6 +34,19 @@
     "file": "331.json",
     "schedule_count": 4,
     "start_date": "2026-09-02",
+    "end_date": "2026-09-25",
+    "sort_date": "2026-09-25",
+    "date_precision": "day"
+  },
+  {
+    "council_id": 333,
+    "name": "令和 ８年 第８回 予算決算特別委員会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 委員会 > 特別委員会 > 予算決算特別委員会",
+    "file": "333.json",
+    "schedule_count": 1,
+    "start_date": "2026-09-25",
     "end_date": "2026-09-25",
     "sort_date": "2026-09-25",
     "date_precision": "day"

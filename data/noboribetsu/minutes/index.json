@@ -1,5 +1,18 @@
 [
   {
+    "council_id": 424,
+    "name": "令和 ８年  第２回定例会",
+    "year": "2026",
+    "japanese_year": "令和8年",
+    "type_label": "全会議 > 本会議 > 定例会",
+    "file": "424.json",
+    "schedule_count": 6,
+    "start_date": "2026-06-12",
+    "end_date": "2026-06-26",
+    "sort_date": "2026-06-26",
+    "date_precision": "day"
+  },
+  {
     "council_id": 420,
     "name": "令和 ８年  第２回臨時会",
     "year": "2026",

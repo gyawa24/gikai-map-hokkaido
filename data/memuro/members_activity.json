@@ -15364,12 +15364,12 @@
   "正村紀美子": {
     "name": "正村紀美子",
     "classification_status": "classified",
-    "session_count": 31,
-    "official_session_count": 31,
+    "session_count": 32,
+    "official_session_count": 32,
     "preliminary_session_count": 0,
     "general_question_count": 16,
     "representative_question_count": 0,
-    "committee_question_count": 15,
+    "committee_question_count": 16,
     "plenary_question_count": 0,
     "other_question_count": 0,
     "themes": [
@@ -15461,6 +15461,7 @@
       "そこで、次の２点について",
       "そこで、以下の点について",
       "それでは、私から１項目について",
+      "７ページ、めむろ駅前プラザの修繕費で伺います。 女子トイレということですけれども",
       "それでは、通告に従い、私から１項目について",
       "第６期芽室町総合計画に位置付ける地域コミュニティのあり方について",
       "そこで、次の４点について",
@@ -15535,10 +15536,40 @@
       "た、もちろん施設ごとに特徴がありますので、その位置ですとか規模ですとか、整備手法について",
       "新しい計画もつくられるということでありますので、これまでは計画に基づいて地域の合",
       "同じところで伺います。 この事業は、令和７年度の当初予算のときから、民間委託を想",
-      "保育事業でお伺いいたします。成果の説明350ページで伺います。 認可保育所の保護",
-      "ここで個人の事情を聞くわけではないんですけれども、こうした長期化している滞納について"
+      "保育事業でお伺いいたします。成果の説明350ページで伺います。 認可保育所の保護"
     ],
     "sessions": [
+      {
+        "record_id": "memuro:official:333:committee_question:committee:正村紀美子",
+        "session": "令和 ８年 第８回 予算決算特別委員会",
+        "year": "2026",
+        "council_id": 333,
+        "date": "2026-09-25",
+        "dates": [
+          "2026-09-25"
+        ],
+        "question_kind": "committee_question",
+        "block_id": "committee",
+        "schedule_id": null,
+        "schedule_name": "",
+        "agenda_title": "令和 ８年 第８回 予算決算特別委員会",
+        "source_type": "official_minutes",
+        "source_status": "official",
+        "source_label": "公式会議録",
+        "source_url": "https://ssp.kaigiroku.net/tenant/memuro/MinuteBrowse.html",
+        "href": "/memuro/minutes/333#minute-2-6",
+        "topics": [
+          "７ページ、めむろ駅前プラザの修繕費で伺います。 女子トイレということですけれども"
+        ],
+        "summary_topics": [],
+        "topic_details": [],
+        "evidence_minute_ids": [
+          6
+        ],
+        "evidence_segment_ids": [
+          "memuro-333-2-002"
+        ]
+      },
       {
         "record_id": "memuro:official:331:general_question:s3-m104:正村紀美子",
         "session": "令和 ８年  ９月 定例会議",
@@ -18353,12 +18384,12 @@
   "常通直人": {
     "name": "常通直人",
     "classification_status": "classified",
-    "session_count": 14,
-    "official_session_count": 14,
+    "session_count": 15,
+    "official_session_count": 15,
     "preliminary_session_count": 0,
     "general_question_count": 3,
     "representative_question_count": 0,
-    "committee_question_count": 11,
+    "committee_question_count": 12,
     "plenary_question_count": 0,
     "other_question_count": 0,
     "themes": [
@@ -18407,6 +18438,11 @@
       "総合計画前期実施計画"
     ],
     "all_topics": [
+      "けれども、具体的にどのような工事をすると、その病弱学級ということになるのか、それについて",
+      "それで、その病弱学級について",
+      "は、今あるどこかの場所を使うのかなと思いますけれども、そういったスペースについて",
+      "れていない場所なのか、それとも何か違う教室のものをそういったものにするのか、それについて",
+      "それで、今使われている相談室というのはどういったところにいくのか、その辺について",
       "７款土木費の工事請負費、高圧受変電設備更新工事について",
       "もこの高圧受変電設備はどういった電気をどういったものに変換するものなのか、その辺について",
       "た意味では人工降雪機、１年間使えないということの理解でよかったのかどうか、その辺について",
@@ -18481,14 +18517,48 @@
       "等の協議も含めて、しっかりと整備をしていただきたいと思いますけれども、再度その辺について",
       "今回提案のあった新嵐山スカイパーク運営事業について",
       "14ページの消防費、災害対策費の中の地域防災対策費用委託料の防災倉庫移設委託料について",
-      "け見ると、倉庫自体が移設されるような書き方なんですけれども、その辺表現等々、内容について",
-      "説明のほう少し詳しくしていただけるといいのかなというふうに思いますけれども、それについて",
-      "386ページ中段にあります東工業団地環境整備事業の工事請負費について",
-      "体的に、この環境整備事業という工事は、どのような工事を想定されているのか、その辺について",
-      "ちょっと、どこで聞いたらいいか分からなかったんですけれども、公用車の維持管理事業について",
-      "に思いますけれども、そういうものをつけている公用車があるのかないのか、まずその辺について"
+      "け見ると、倉庫自体が移設されるような書き方なんですけれども、その辺表現等々、内容について"
     ],
     "sessions": [
+      {
+        "record_id": "memuro:official:333:committee_question:committee:常通直人",
+        "session": "令和 ８年 第８回 予算決算特別委員会",
+        "year": "2026",
+        "council_id": 333,
+        "date": "2026-09-25",
+        "dates": [
+          "2026-09-25"
+        ],
+        "question_kind": "committee_question",
+        "block_id": "committee",
+        "schedule_id": null,
+        "schedule_name": "",
+        "agenda_title": "令和 ８年 第８回 予算決算特別委員会",
+        "source_type": "official_minutes",
+        "source_status": "official",
+        "source_label": "公式会議録",
+        "source_url": "https://ssp.kaigiroku.net/tenant/memuro/MinuteBrowse.html",
+        "href": "/memuro/minutes/333#minute-2-10",
+        "topics": [
+          "けれども、具体的にどのような工事をすると、その病弱学級ということになるのか、それについて",
+          "それで、その病弱学級について",
+          "は、今あるどこかの場所を使うのかなと思いますけれども、そういったスペースについて",
+          "れていない場所なのか、それとも何か違う教室のものをそういったものにするのか、それについて",
+          "それで、今使われている相談室というのはどういったところにいくのか、その辺について"
+        ],
+        "summary_topics": [],
+        "topic_details": [],
+        "evidence_minute_ids": [
+          10,
+          16,
+          22
+        ],
+        "evidence_segment_ids": [
+          "memuro-333-2-004",
+          "memuro-333-2-007",
+          "memuro-333-2-010"
+        ]
+      },
       {
         "record_id": "memuro:official:322:committee_question:committee:常通直人",
         "session": "令和 ８年 第１回 予算決算特別委員会",
