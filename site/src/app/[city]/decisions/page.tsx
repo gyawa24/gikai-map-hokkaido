@@ -1,3 +1,4 @@
+import { ProgressLinks } from "@/components/PolicyProgress";
 import { MaterialHeading, SourceLink } from "@/components/CouncilMaterials";
 import { getDecisions } from "@/lib/cityData";
 import { notFound } from "next/navigation";
@@ -57,6 +58,7 @@ export default async function CityDecisionsPage({
       <MaterialHeading municipality={municipality} title="議決結果" directory="decisions">
         {decisions.length ? `掲載中の${decisions.length}会議。議案ごとの採決結果は公式資料で確認できます。` : "議決結果を準備しています。"}
       </MaterialHeading>
+      <ProgressLinks city={city} />
       {decisions.length > 0 && (
         <ul className="divide-y divide-[#E2E8F0] rounded-xl border border-[#CBD5E0] bg-white">
           {decisions.map((decision) => {
