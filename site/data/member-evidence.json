@@ -1,0 +1,198 @@
+{
+  "directories": [
+    {
+      "city": "abashiri",
+      "links": [
+        {
+          "label": "網走市議会の議員紹介",
+          "url": "https://www.city.abashiri.hokkaido.jp/site/gikai/1559.html"
+        },
+        {
+          "label": "網走市議会の本会議録",
+          "url": "https://www.city.abashiri.hokkaido.jp/site/gikai/25709.html"
+        },
+        {
+          "label": "網走市議会だより",
+          "url": "https://www.city.abashiri.hokkaido.jp/site/gikai/1558.html"
+        }
+      ]
+    },
+    {
+      "city": "naie",
+      "links": [
+        {
+          "label": "奈井江町議会の議員名簿",
+          "url": "https://www.town.naie.hokkaido.jp/gikai/g_meibo/"
+        },
+        {
+          "label": "奈井江町議会の会議録",
+          "url": "https://www.town.naie.hokkaido.jp/gikai/g_kaigiroku/"
+        }
+      ]
+    },
+    {
+      "city": "kyogoku",
+      "links": [
+        {
+          "label": "京極町議会の議会構成",
+          "url": "https://www.town-kyogoku.jp/page/1079.html"
+        },
+        {
+          "label": "京極町議会だより（令和8年）",
+          "url": "https://www.town-kyogoku.jp/page/3820.html"
+        },
+        {
+          "label": "京極町議会の開催日程（令和8年）",
+          "url": "https://www.town-kyogoku.jp/page/4157.html"
+        }
+      ]
+    },
+    {
+      "city": "chitose",
+      "links": [
+        {
+          "label": "千歳市議会の議員名簿",
+          "url": "https://www.city.chitose.lg.jp/c70/1002791/1002819/1002820/1003887.html"
+        }
+      ]
+    },
+    {
+      "city": "eniwa",
+      "links": [
+        {
+          "label": "恵庭市議会の議員名簿",
+          "url": "https://www.city.eniwa.hokkaido.jp/kurashi/shiseijoho/shigikai/giinnsyoukai/12049.html"
+        }
+      ]
+    }
+  ],
+  "notices": {
+    "checked": "2026-12-24",
+    "rows": [
+      {
+        "city": "abashiri",
+        "names": [
+          "栗田政男",
+          "澤谷淳子"
+        ]
+      },
+      {
+        "city": "naie",
+        "names": [
+          "根岸一志",
+          "篠田茂美"
+        ]
+      },
+      {
+        "city": "eniwa",
+        "names": [
+          "川股洋一"
+        ]
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "name": "栗田 政男",
+      "city": "abashiri",
+      "id": 5,
+      "records": [
+        {
+          "date": "2025-12-10",
+          "type": "一般質問",
+          "title": "市内のメガソーラーの設置状況",
+          "text": "市が把握している大規模太陽光発電施設の状況を質問。市民環境部長は、資源エネルギー庁の公表情報に基づき、市内には当時4か所あると答えました。",
+          "source": "網走市議会 令和7年第4回定例会 本会議第4日・会議録82頁",
+          "url": "https://www.city.abashiri.hokkaido.jp/uploaded/attachment/16399.pdf#page=87",
+          "page": 87
+        },
+        {
+          "date": "2025-12-10",
+          "type": "一般質問",
+          "title": "ふるさと納税で市が改善したこと",
+          "text": "寄附の増加に向けた工夫を質問。観光商工部長は、水産加工事業者の参画で返礼品を充実させ、検索で見つけやすくする対策や配送日数の短縮に取り組んだと説明しました。",
+          "source": "網走市議会 令和7年第4回定例会 本会議第4日・会議録85頁",
+          "url": "https://www.city.abashiri.hokkaido.jp/uploaded/attachment/16399.pdf#page=90",
+          "page": 90
+        },
+        {
+          "date": "2025-12-10",
+          "type": "一般質問",
+          "title": "食肉工場の火災が地元企業に及ぼす影響",
+          "text": "商工会議所や金融機関との連携の目的を質問。観光商工部長は、火災のあった工場の取引先への影響を把握するために情報を共有すると説明しました。",
+          "source": "網走市議会 令和7年第4回定例会 本会議第4日・会議録86〜87頁",
+          "url": "https://www.city.abashiri.hokkaido.jp/uploaded/attachment/16399.pdf#page=91",
+          "page": 91
+        }
+      ]
+    },
+    {
+      "name": "渡邊 昭",
+      "city": "kyogoku",
+      "id": 6,
+      "records": [
+        {
+          "date": "2026-03",
+          "type": "議会だより・総括質疑",
+          "title": "児童生徒の減少と小中学校の統廃合",
+          "text": "人口が減る中での学校のあり方を質問。教育長は既存校舎を使って小中学校の併設を進め、今後の校舎や学校の形を5年を目安に検討したいと答えました。",
+          "source": "京極町議会だより 第194号（2026年5月26日発行）12〜13頁",
+          "url": "https://www.town-kyogoku.jp/uploaded/attachment/2816.pdf#page=12",
+          "page": 12
+        },
+        {
+          "date": "2026-03",
+          "type": "議会だより・総括質疑",
+          "title": "観光地域づくり法人と観光協会の関係",
+          "text": "観光地域づくり法人の設立に当たって、観光協会の法人化をどう考えるか質問。町長は、組織が自ら運営し、行動できる体制をつくりたいと答えました。",
+          "source": "京極町議会だより 第194号（2026年5月26日発行）13頁",
+          "url": "https://www.town-kyogoku.jp/uploaded/attachment/2816.pdf#page=13",
+          "page": 13
+        },
+        {
+          "date": "2026-03",
+          "type": "議会だより・委員会質疑",
+          "title": "京極温泉の休業時に利用できる代替施設と交通手段",
+          "text": "温泉修繕中の入浴先と、土日祝日にデマンドタクシーが使えない点を質問。商工観光課長は町内の温泉施設に打診していることや、路線バスでの移動が可能なことを説明しました。",
+          "source": "京極町議会だより 第194号（2026年5月26日発行）5〜6頁",
+          "url": "https://www.town-kyogoku.jp/uploaded/attachment/2816.pdf#page=5",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "name": "篠田茂美",
+      "city": "naie",
+      "id": 4,
+      "records": [
+        {
+          "date": "2026-03-09",
+          "type": "総括質問",
+          "title": "診療所の閉院後に町立国保病院が担う役割",
+          "text": "患者の受け入れと学校医などの体制について質問。町長は受診希望者を受け入れる考えを示し、学校保健などの体制は関係者と協議中と答えました。",
+          "source": "奈井江町議会 令和8年第1回定例会 3月9日会議録33〜34頁",
+          "url": "https://www.town.naie.hokkaido.jp/file/contents/371/27306/8nenn1.pdf#page=99",
+          "page": 99
+        },
+        {
+          "date": "2026-03-09",
+          "type": "総括質問",
+          "title": "中学校の部活動を地域に移す時期",
+          "text": "部活動の地域移行について質問。教育長は、2026年秋をめどに準備の整った種目から休日に始め、2028年度には平日に広げる計画を説明しました。",
+          "source": "奈井江町議会 令和8年第1回定例会 3月9日会議録35〜36頁",
+          "url": "https://www.town.naie.hokkaido.jp/file/contents/371/27306/8nenn1.pdf#page=101",
+          "page": 101
+        },
+        {
+          "date": "2025-09-05",
+          "type": "一般質問",
+          "title": "町内企業の経営と雇用の維持",
+          "text": "物価高騰などの影響を受ける企業の状況や雇用の維持に向けた対応を質問。町長は企業を定期的に訪問するなどして状況を把握し、人材確保を支援していると答えました。",
+          "source": "奈井江町議会 令和7年第3回定例会 9月5日会議録11〜13頁",
+          "url": "https://www.town.naie.hokkaido.jp/file/contents/371/25995/3kaigiroku.pdf#page=11",
+          "page": 11
+        }
+      ]
+    }
+  ]
+}
