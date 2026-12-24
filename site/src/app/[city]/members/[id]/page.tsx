@@ -1,3 +1,5 @@
+import MemberEvidence, { DirectoryNotice } from "@/components/MemberEvidence";
+import { needsReview } from "@/lib/memberEvidence";
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
@@ -142,6 +144,11 @@ async function loadProfile(city: string, id: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city, id } = await params;
   const { municipality, member, hasRecords } = await loadProfile(city, id);
+  if (needsReview(city, member.name)) return buildPageMetadata({
+    title: member.name + "の過去の記録 - " + municipality.council_name,
+    description: municipality.council_name + "での" + member.name + "の過去の記録です。現在の在籍状況は公式名簿をご確認ください。",
+    path: "/" + city + "/members/" + member.seat_number,
+  });
   const affiliation = member.party || factionName(member);
   return buildPageMetadata({
     title: `${member.name}${affiliation ? `（${affiliation}）` : ""} - ${municipality.council_name}`,
@@ -157,7 +164,8 @@ export default async function CityMemberDetailPage({ params }: Props) {
   const { municipality, member, hasRecords } = await loadProfile(city, id);
   const { council_name: councilName, name: cityName } = municipality;
   const activity = hasRecords ? await getActivity(city, member.seat_number, member.name) : null;
-  const affiliation = factionName(member);
+  const pending = needsReview(city, member.name);
+  const affiliation = pending ? "" : factionName(member);
   const { roles, committees } = rolesOf(member);
   const fields = [
     ["選挙区", member.district],
@@ -184,9 +192,9 @@ export default async function CityMemberDetailPage({ params }: Props) {
       "@type": "Person",
       name: member.name,
       alternateName: member.furigana || undefined,
-      image: member.photo_url || undefined,
-      jobTitle: `${councilName}議員`,
-      memberOf: { "@type": "GovernmentOrganization", name: councilName },
+      image: pending ? undefined : member.photo_url || undefined,
+      jobTitle: pending ? undefined : `${councilName}議員`,
+      memberOf: pending ? undefined : { "@type": "GovernmentOrganization", name: councilName },
       affiliation: affiliation ? { "@type": "Organization", name: affiliation } : undefined,
     },
   };
@@ -201,15 +209,16 @@ export default async function CityMemberDetailPage({ params }: Props) {
       </nav>
       <section id="profile" aria-labelledby="profile-name" className="scroll-mt-24 rounded-xl border border-[#CBD5E0] bg-white px-4 pt-4 pb-2 sm:px-6 sm:pt-6">
         <div className="flex items-start gap-4 sm:gap-6">
-          <MemberPortrait key={member.photo_url} member={{ name: member.name, photo_url: member.photo_url }} large />
+          {!pending && <MemberPortrait key={member.photo_url} member={{ name: member.name, photo_url: member.photo_url }} large />}
           <div className="min-w-0 grow">
-            <p className="text-sm tabular-nums text-[#4A5568]">{councilName}　議席 {member.seat_number}番</p>
+            <p className="text-sm tabular-nums text-[#4A5568]">{councilName}{pending ? "　過去の記録" : "　議席 " + member.seat_number + "番"}</p>
             <h1 id="profile-name" className="mt-1 text-2xl font-bold text-[#1B3A6B]">{member.name}</h1>
             {member.furigana && <p className="mt-1 text-sm text-[#4A5568]">{member.furigana}</p>}
-            {activity && <a href="#activity" className={textLink}>質問・質疑の記録へ ↓</a>}
+            <a href="#activity" className={textLink}>質問・発言の記録へ ↓</a>
           </div>
         </div>
-        {fields.length > 0 && (
+        {pending && <DirectoryNotice city={city} personal />}
+        {!pending && fields.length > 0 && (
           <dl className="mt-4 grid gap-2 border-t border-[#E2E8F0] pt-4">
             {fields.map(([label, value]) => (
               <div key={label} className="grid grid-cols-[4rem_1fr] items-baseline gap-x-3">
@@ -219,21 +228,22 @@ export default async function CityMemberDetailPage({ params }: Props) {
             ))}
           </dl>
         )}
-        {source && <a className={textLink} href={source} target="_blank" rel="noopener noreferrer">名簿の出典 ↗</a>}
+        {!pending && source && <a className={textLink} href={source} target="_blank" rel="noopener noreferrer">名簿の出典 ↗</a>}
         <div id="share" className="mt-4 flex scroll-mt-24 flex-wrap items-center justify-between gap-x-2 border-t border-[#E2E8F0] pt-2">
           <Link className={textLink} href={`/search?${memberSearch}`} prefetch={false}>議員名で検索</Link>
           <MemberShareButtons
             memberName={member.name}
             cityName={cityName}
-            factionLabel={affiliation || member.party}
+            factionLabel={pending ? undefined : affiliation || member.party}
             activitySummary={activity?.official_session_count != null ? `公式会議録の質問記録${activity.official_session_count}件（収録分）` : undefined}
             themes={canonicalThemes.slice(0, 3)}
           />
         </div>
       </section>
       <section id="activity" aria-labelledby="record-title" className="mt-6 scroll-mt-24">
-        <h2 id="record-title" className="mb-3 text-xl font-bold text-[#1B3A6B]">質問・質疑の記録</h2>
-        {activity ? (
+        <h2 id="record-title" className="mb-3 text-xl font-bold text-[#1B3A6B]">質問・発言の記録</h2>
+        <MemberEvidence municipality={municipality} member={member} classified={!!activity} />
+        {activity && (
           <MemberHistory
             city={city}
             cityName={cityName}
@@ -242,15 +252,9 @@ export default async function CityMemberDetailPage({ params }: Props) {
             canonicalThemes={canonicalThemes}
             leadership={roles.filter(role => /^(?:副)?議長$/u.test(role))}
           />
-        ) : (
-          <div className="rounded-lg border border-[#CBD5E0] bg-white px-4 py-3">
-            <p className="text-[#4A5568]">{municipality.minutes_access === "restricted"
-              ? "この議会の会議録本文は掲載条件を確認中です。"
-              : "この議員の質問・質疑はまだ整理されていません。質問の有無は判断できません。"}</p>
-            {hasCityCapability(city, "minutes") && (
-              <Link className={textLink} href={`/${city}/minutes`} prefetch={false}>{councilName}の会議一覧を見る →</Link>
-            )}
-          </div>
+        )}
+        {!activity && hasCityCapability(city, "minutes") && (
+          <Link className={textLink} href={`/${city}/minutes`} prefetch={false}>{councilName}の会議一覧を見る →</Link>
         )}
       </section>
     </div>
