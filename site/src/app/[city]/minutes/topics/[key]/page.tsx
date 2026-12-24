@@ -1,3 +1,4 @@
+import { PolicyProgress } from "@/components/PolicyProgress";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
@@ -42,7 +43,7 @@ function displayDate(iso:string) {
 }
 
 export default async function CityTopicPage(props: Props) {
-  const {municipality:m, topic, rows, page, total, url, source} = await readTopic(props);
+  const {municipality:m, topic, rows, page, total, url, source, today} = await readTopic(props);
   const base = "/" + m.slug + "/minutes";
   const search = "/search?" + new URLSearchParams({
     q:topic.forms.join(" "), city:m.slug, source:"minutes", ...(topic.forms.length > 1 ? {op:"or"} : {}),
@@ -78,8 +79,9 @@ export default async function CityTopicPage(props: Props) {
         <a href={search} className={link}>この議会の議事録を検索</a>
       </div>
     </header>
+    {page===1 && <PolicyProgress today={today} city={m.slug} topicKey={topic.key} rows={rows} />}
     {total > 1 && <p className="mb-2 text-right text-sm text-[#4A5568]">{page} / {total} ページ</p>}
-    <div className="space-y-5">
+    <div id="speeches" className="scroll-mt-24 space-y-5">
       {rows.map((r,i) => {
         const href = r.sourceUrl || base + "/" + r.id + "/records/" + r.part + "#minute-" + r.schedule + "-" + r.minute;
         const parts = r.quote.split(mark);
@@ -91,12 +93,16 @@ export default async function CityTopicPage(props: Props) {
           </h2>}
           <article className="rounded-xl border border-[#CBD5E0] bg-white px-4 pb-2 pt-4 sm:px-5">
             <h3 className="flex items-baseline gap-3 font-bold text-[#1B3A6B]">
-              <span className="shrink-0 rounded bg-[#E8EEF7] px-2 py-1 text-sm text-[#2A5298]">{r.kind}</span>
+              <span className="shrink-0 rounded bg-[#E8EEF7] px-2 py-1 text-sm text-[#2A5298]">{r.vote ? "提案説明" : r.kind}</span>
               {r.speaker}
             </h3>
             <blockquote cite={href} className="mt-3 whitespace-pre-wrap text-base leading-[1.85] text-[#1A202C] [overflow-wrap:anywhere]">
               {parts.map((part,j) => j % 2 ? <mark key={j} className="bg-[#FDEBAA] text-inherit">{part}</mark> : part)}
             </blockquote>
+            {r.vote && <div className="mt-3 rounded-lg bg-[#E8EEF7] px-3 pb-2">
+              <a className={link} href={base+"/"+r.id+"/records/"+r.vote.part+"#minute-"+r.schedule+"-"+r.vote.minute}>議案第{r.vote.number}号　{r.vote.result}　採決の原文へ →</a>
+              <p className="text-sm text-[#4A5568]">同じ日の議案番号から自動照合。議案全体の採決結果です。事業の実施状況は別途ご確認ください。</p>
+            </div>}
             <div className="mt-1 text-right">
               {source && r.sourceUrl ? (
                 <div className="flex flex-wrap justify-end gap-x-5">

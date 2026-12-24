@@ -1,3 +1,5 @@
+import { getDecisions, getMinutesIndex } from "@/lib/cityData";
+import { latestKnownMeetingDate } from "@/lib/minutesIndexPresentation";
 import Link from "next/link";
 import { formatJaDate, getSearchIndexGeneratedAt } from "@/lib/dataFreshness";
 import { hasCityCapability } from "@/lib/cityCapabilities";
@@ -9,9 +11,15 @@ export default function CityDataStatus({ municipality }: { municipality: Municip
   const searchDate = formatJaDate(getSearchIndexGeneratedAt());
   const restricted = municipality.minutes_access === "restricted";
   const missing = !hasCityCapability(municipality.slug, "minutes");
+  const last = missing || restricted ? null : latestKnownMeetingDate(getMinutesIndex(municipality.slug));
+  const decision = hasCityCapability(municipality.slug, "decisions") ? getDecisions(municipality.slug)[0]?.session : null;
   const source = getMinutesCatalogSource(municipality) ?? (missing ? getMinutesStatusSource(municipality) : null);
   return (
     <div className="mt-2 border-t border-[#E2E8F0] pt-1 text-sm text-[#4A5568]">
+      {(last || decision) && <div className="flex flex-wrap gap-x-5 pt-2">
+        {last && <span>議事録の直近開催日　{last}</span>}
+        {decision && <a className="font-medium text-[#2A5298] underline underline-offset-4" href={"/"+municipality.slug+"/decisions"}>掲載中の議決結果　{decision}</a>}
+      </div>}
       {(restricted || missing) && (
         <p className="pt-2">
           {restricted

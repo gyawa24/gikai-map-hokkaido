@@ -1,3 +1,6 @@
+import { directory } from "@/lib/memberEvidence";
+import { DirectoryNotice } from "@/components/MemberEvidence";
+import { ProgressLinks } from "@/components/PolicyProgress";
 import fs from "node:fs";
 import path from "node:path";
 import { notFound } from "next/navigation";
@@ -113,6 +116,7 @@ export default async function CityMembersPage({ params }: Props) {
         <CitySummaryCards municipality={municipality} memberCount={members.length} />
         <CityDataStatus municipality={municipality} />
       </section>
+      <ProgressLinks city={city} />
       <section id="members" aria-labelledby="roster-title" className="mt-6 scroll-mt-24">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4">
           <h2 id="roster-title" className="text-xl font-bold text-[#1B3A6B]">議員一覧</h2>
@@ -126,8 +130,9 @@ export default async function CityMembersPage({ params }: Props) {
             </a>
           )}
         </div>
+        <DirectoryNotice city={city} />
         {members.length > 0 ? (
-          <MemberList key={city} members={members} activity={activity} memberHrefBase={`/${city}/members`} />
+          <MemberList key={city} pending={directory(city).notices} members={members} activity={activity} memberHrefBase={`/${city}/members`} />
         ) : (
           <p className="rounded-lg border border-[#CBD5E0] bg-white p-5 text-[#4A5568]">この議会の名簿は準備中です。</p>
         )}

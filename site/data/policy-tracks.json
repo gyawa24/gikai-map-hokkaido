@@ -1,0 +1,27 @@
+[
+  {
+    "city":"eniwa","minutesThrough":"2026-10-16","key":"lunch-fees","checked":"2026-12-24",
+    "question":"学校給食費は誰が集める？",
+    "status":"条例案可決・徴収規定は施行前",
+    "answer":"2027年4月1日から、市が給食費を徴収する規定が施行される予定です。金額と納期限は別途、規則で定めます。",
+    "events":[
+      {"date":"2026-09-03","stage":"検討","text":"市が教職員の負担軽減などを見込み、給食費を市の会計に組み入れる仕組みを検討。","links":[["委員会資料 7","https://www.city.eniwa.hokkaido.jp/material/files/group/54/r8-9-3-soumubunkyou-no7.pdf"]]},
+      {"date":"2026-09-24","stage":"質問と答弁","text":"三上まどか議員が公会計化の検討状況を質問。教育長は、近隣自治体の導入状況や課題、効果を整理していると説明。","links":[["質問","/eniwa/minutes/272/records/19#minute-6-6"],["答弁","/eniwa/minutes/272/records/19#minute-6-12"]]},
+      {"date":"2026-10-16","stage":"補正予算を可決","text":"管理システムの導入委託などを含む一般会計補正予算（第6号）を原案どおり可決。","links":[["提案説明","/eniwa/minutes/272/records/25#minute-7-57"],["採決","/eniwa/minutes/272/records/26#minute-7-72"],["議決結果表 第14号","https://www.city.eniwa.hokkaido.jp/material/files/group/54/r8-3tei-giketkekkahyou.pdf"]]},
+      {"date":"2026-12-15","stage":"条例案を可決","text":"市長が学校給食費を徴収すると定めた条例案を原案どおり可決。","links":[["議決結果表 第2号","https://www.city.eniwa.hokkaido.jp/material/files/group/54/r8_4tei-giketkekkahyou.pdf"],["条例案 第4条・附則","https://www.city.eniwa.hokkaido.jp/material/files/group/54/r8-12-7-soumubunkyou-hutakuanken-gian2gou.pdf#page=2"]]}
+    ],
+    "reviewAfter":"2027-04-01"
+  },
+  {
+    "city":"chitose","minutesThrough":"2026-06-16","key":"lunch-fees","checked":"2026-12-24",
+    "question":"小学校と中学校の給食費はどうなった？",
+    "status":"2026年度の保護者負担",
+    "answer":"千歳市が公表した給食費は、小学生は0円、中学生は1食343円です。",
+    "events":[
+      {"date":"2026-03-02","stage":"方針説明","text":"市長が新年度から小学校の給食費を無償化する方針を説明。中学校の食材費高騰分についても公費負担を継続。","links":[["市長の発言","/chitose/minutes/578/records/1#minute-2-20"]]},
+      {"date":"2026-03-11","stage":"答弁","text":"教育長は当時、中学校の給食費を市単独で無償化する考えはないと答弁。","links":[["教育長の答弁","/chitose/minutes/578/records/10#minute-5-26"]]},
+      {"date":"2026-04","stage":"2026年度の制度","text":"小学校では国・道の交付金で足りない分を市が補てん。中学校は1食あたり食材費434円のうち市が91円を負担。","links":[["市の案内","https://www.city.chitose.lg.jp/c20/1002623/1002633/1006644.html"],["給食費の内訳","https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/006/644/gakkoukyuusyokuhi.pdf"]]}
+    ],
+    "reviewAfter":"2027-04-01"
+  }
+]
