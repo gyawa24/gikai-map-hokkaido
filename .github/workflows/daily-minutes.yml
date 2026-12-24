@@ -51,6 +51,8 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check requests==2.33.1
           python -B -m unittest discover -s scripts/daily-minutes -p 'test_*.py'
+          node --test scripts/council-updates/*.test.mjs site/scripts/{motion-links,build-member-evidence}.test.mjs
+          node scripts/council-updates/sync.mjs --check
           node --test scripts/daily-minutes/*.test.mjs scripts/tests/dnp-question-blocks.test.mjs
           node site/scripts/build-city-capabilities.mjs
           git diff --exit-code --stat
@@ -87,11 +89,19 @@ jobs:
       - name: 会議録・発言・議員別活動の照合と更新範囲の検査
         if: steps.plan.outputs.count != '0'
         run: node scripts/daily-minutes/prepare.mjs --input "$RUNNER_TEMP/minutes"
+      - name: 名簿・収録の空白・政策の続報を点検し、公式の議決結果表を同期
+        id: councils
+        run: |
+          node scripts/council-updates/roster.mjs
+          node scripts/council-updates/coverage.mjs
+          node scripts/council-updates/sync.mjs --refresh
+          node scripts/council-updates/sync.mjs --check
+          git add -- scripts/council-updates/decisions.json data/{chitose,eniwa}/decisions.json site/data/{chitose,eniwa}/decisions.json
       - name: 本番接続に問題があれば切り替えを禁止
         if: env.MODE != 'check' && steps.auth.outcome != 'success'
         run: exit 1
-      - name: 検証済みの会議録を候補ブランチに保存
-        if: steps.plan.outputs.publish == 'yes'
+      - name: 検証済みの更新を候補ブランチに保存
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -100,14 +110,14 @@ jobs:
           gh auth setup-git --hostname github.com
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
           if ! git diff --cached --quiet; then
-            git commit -m '公式サイトで二重照合した会議録、発言と議員活動を追加'
+            git commit -m '公式資料と照合した会議録・議決結果などを更新'
             branch="automation/minutes-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
             git push origin "HEAD:refs/heads/$branch"
             echo "CANDIDATE_BRANCH=$branch" >> "$GITHUB_ENV"
           fi
           echo "GIKAI_REPO_BRANCH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: 検索・全会議録・ローカル版の検証と公開予行
-        if: steps.plan.outputs.publish == 'yes'
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes')
         run: |
           npm ci --prefix site --no-fund --no-audit
           node site/scripts/build-city-capabilities.mjs
@@ -116,7 +126,7 @@ jobs:
           npm --prefix site run cf:preflight
           git diff --exit-code --stat
       - name: 固定プレビューの検査と本番の切り替え
-        if: steps.plan.outputs.publish == 'yes'
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes')
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
