@@ -12,6 +12,7 @@ import { getRecordCatalog } from "./recordCatalog";
 import { CHUNK_SIZE, topicPage } from "./topicPagination.mjs";
 
 export type QuotedRecord = {
+  vote?: {number:number; result:'可決'|'否決'; part:number; minute:number};
   date: string; id: number; meeting: string; schedule: number;
   part?: number; minute: number; speaker: string; kind: "質問" | "答弁" | "発言"; quote: string; sourceUrl?:string;
 };
@@ -58,9 +59,15 @@ export const loadCityTopic = cache(async (city: string, key: string, rawPage?: s
       row.sourceUrl = day.url;
     } else {
       const record = getRecordCatalog(city, String(row.id));
+      if (row.vote && (!record || row.kind !== "答弁" || !Number.isSafeInteger(row.vote.number) || row.vote.number < 1 ||
+          !["可決","否決"].includes(row.vote.result) || !Number.isSafeInteger(row.vote.minute) ||
+          !Number.isSafeInteger(row.vote.part) || row.vote.part < (row.part ?? 1) || row.vote.part > record.count)) {
+        throw Error("議案と採決の対応が不明です");
+      }
       if (!record || !row.part || !Number.isSafeInteger(row.part) || row.part < 1 || row.part > record.count ||
           row.sourceUrl || !["質問","答弁"].includes(row.kind)) throw Error("発言と原文の対応を確認できません");
     }
   }
-  return { municipality, topic, page, total, rows, source:finder?.source, url:topicHref(city, key, page) };
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  return { municipality, topic, page, total, rows, today, source:finder?.source, url:topicHref(city, key, page) };
 });
