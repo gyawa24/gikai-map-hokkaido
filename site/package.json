@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/build-city-capabilities.mjs && node scripts/build-record-catalog.mjs && node scripts/build-search-index.mjs --if-stale && node scripts/verify-member-activity-shards.mjs && node scripts/build-public-open-data.mjs",
+    "predev": "node scripts/build-city-capabilities.mjs && node scripts/build-record-catalog.mjs && node scripts/build-member-evidence.mjs && node scripts/build-search-index.mjs --if-stale && node scripts/verify-member-activity-shards.mjs && node scripts/build-public-open-data.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/build-city-capabilities.mjs && node scripts/build-record-catalog.mjs && node scripts/build-search-index.mjs --if-stale && node scripts/verify-search-index-shards.mjs && node scripts/check-search-bigram-quality.mjs && node scripts/verify-member-activity-shards.mjs && node scripts/build-public-open-data.mjs",
+    "prebuild": "node scripts/build-city-capabilities.mjs && node scripts/build-record-catalog.mjs && node scripts/build-member-evidence.mjs && node scripts/build-search-index.mjs --if-stale && node scripts/verify-search-index-shards.mjs && node scripts/check-search-bigram-quality.mjs && node scripts/verify-member-activity-shards.mjs && node scripts/build-public-open-data.mjs",
     "build": "next build",
     "build-search-index": "node scripts/build-search-index.mjs",
     "build-city-capabilities": "node scripts/build-city-capabilities.mjs",
