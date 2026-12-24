@@ -12,7 +12,8 @@ function labels(values: (string | undefined)[]) {
   return [...new Set(values.filter((item): item is string => !!item))].sort((a, b) => a.localeCompare(b, "ja"));
 }
 
-function RosterEntry({ member, href, hasActivity }: {
+function RosterEntry({ member, href, hasActivity, pending }: {
+  pending: boolean;
   member: RosterMember;
   href: string | null;
   hasActivity: boolean;
@@ -21,20 +22,20 @@ function RosterEntry({ member, href, hasActivity }: {
   const affiliation = factionName(member);
   const bio = (
     <>
-      <MemberPortrait member={member} />
+      {!pending && <MemberPortrait member={member} />}
       <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         <div className="flex flex-wrap items-baseline gap-x-2 text-[#1B3A6B]">
           <h3 className="text-lg font-bold">{member.name}</h3>
-          <span className="text-sm tabular-nums text-[#4A5568]">{href ? `${member.seat_number}番` : "議席番号未確認"}</span>
+          <span className="text-sm tabular-nums text-[#4A5568]">{pending ? "過去の記録" : href ? `${member.seat_number}番` : "議席番号未確認"}</span>
         </div>
         {member.furigana && <p className="text-sm text-[#4A5568]">{member.furigana}</p>}
-        <div className="mt-1 space-y-0.5 text-sm leading-relaxed text-[#4A5568]">
+        {!pending && <div className="mt-1 space-y-0.5 text-sm leading-relaxed text-[#4A5568]">
           {member.district && <p>選挙区　{member.district}</p>}
           {affiliation && <p>会派　{affiliation}</p>}
           {member.party && member.party !== affiliation && <p>政党　{member.party}</p>}
           {roles.length > 0 && <p>役職　{roles.join("、")}</p>}
           {committees.length > 0 && <p>委員会　{committees.join("、")}</p>}
-        </div>
+        </div>}
       </div>
       {href && <span className="self-center text-lg text-[#2A5298]" aria-hidden="true">›</span>}
     </>
@@ -56,7 +57,8 @@ function RosterEntry({ member, href, hasActivity }: {
   );
 }
 
-export default function MemberList({ members, activity, memberHrefBase }: {
+export default function MemberList({ members, activity, memberHrefBase, pending = [] }: {
+  pending?: string[];
   members: RosterMember[];
   activity: string[];
   memberHrefBase: string;
@@ -117,6 +119,7 @@ export default function MemberList({ members, activity, memberHrefBase }: {
           {filtered.map(member => (
             <RosterEntry key={`${member.seat_number}-${member.name}`} member={member}
               href={uniqueSeat(members, member.seat_number) ? `${memberHrefBase}/${member.seat_number}` : null}
+              pending={pending.includes(member.name.replace(/\s/g, ""))}
               hasActivity={activity.includes(member.name.replace(/\s/g, ""))} />
           ))}
         </ul>
