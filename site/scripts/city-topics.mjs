@@ -1,3 +1,4 @@
+import { motionLinks } from "./motion-links.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { CHUNK_SIZE } from "../src/lib/topicPagination.mjs";
@@ -25,6 +26,7 @@ export function excerpt(text, at, length) {
 }
 
 export function addMeeting(buckets, session, pages) {
+  const links = motionLinks(pages);
   pages.forEach(({schedule,items}, index) => {
     const day = /^(\d{1,2})月(\d{1,2})日/u.exec(schedule.name);
     if (!day) return;
@@ -32,6 +34,7 @@ export function addMeeting(buckets, session, pages) {
     for (const item of items) {
       if (!["◆質問","◎答弁"].includes(item.minute_type)) continue;
       addSpeech(buckets, item.text, {
+        ...(links.has(item) ? {vote:links.get(item)} : {}),
         date, id:session.council_id, meeting:session.name, schedule:schedule.schedule_id,
         part:index + 1, minute:item.minute_id, speaker:item.title, kind:item.minute_type.slice(1),
       });
