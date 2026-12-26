@@ -92,9 +92,14 @@ main {overflow-wrap:anywhere}
   .foot-inner nav:last-child h2 {grid-column:1/-1}
   .site-foot {margin-top:1rem}
 }
-@media (max-width:370px) {
+@media (max-width:425px) {
   .mast-status {display:none}
-  .mast-logo {font-size:16px}
+  .mast-logo {font-size:clamp(14px,4.3vw,16px)}
+}
+@media (max-width:350px) {
+  .mast-inner {padding-inline:10px}
+  .mast-logo svg {width:22px}
+  .mast-mobile summary {font-size:12px;gap:2px}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { SITE_DISPLAY_NAME } from "@/lib/metadata";
 import LogoIcon from "./LogoIcon";
 import type { CityNavConfig, CitySection } from "./CityHeaderServer";
 
@@ -53,9 +54,9 @@ export default function CityHeader({ allCityNavs }: { allCityNavs: Record<string
     }}>
       <div className="mast-inner">
         <Link href="/" prefetch={false} onClick={close} className="mast-logo"
-          aria-label="地方議会ドットコム（γ） トップページへ">
+          aria-label={`${SITE_DISPLAY_NAME} トップページへ`}>
           <LogoIcon decorative className="size-8" />
-          <span>地方議会ドットコム</span>
+          <span>{SITE_DISPLAY_NAME}</span>
         </Link>
         <span className="mast-status">非公式</span>
         <nav className="mast-links" aria-label="グローバルナビゲーション">{navigation.map(navLink)}</nav>

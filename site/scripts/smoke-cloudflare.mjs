@@ -191,10 +191,32 @@ const smokeCases = [
     },
   },
   {
+    label: "budget projects, comparisons and related records",
+    path: "/chitose/budgets",
+    status: 200,
+    bodyCheck(body) {
+      const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+      for (const label of ['id="projects"', 'id="project-2026-school-center"', "事業から探す",
+        "給食センター費", "10億6,059万3,000円", "6,417万円増", "1食分の食材費", "予算書の原本を読む",
+        "地方議会ドットコム（冬）", "2026-03.pdf#page=21"]) {
+        assert(html.includes(label), "千歳市の予算表示を確認できません " + label);
+      }
+      assert(/href="\/chitose\/minutes\/\d+\/records\/\d+#minute-\d+-\d+"/u.test(html), "関連発言へのリンクがありません");
+      assert(!html.includes("地方議会ドットコム（γ）"), "旧版の名称が残っています");
+    },
+  },
+  {
+    label: "cities without project data retain their budget reader",
+    path: "/eniwa/budgets",
+    status: 200,
+    bodyIncludes: ["恵庭市の予算書", "/eniwa/budgets/2026"],
+    bodyExcludes: ['id="projects"', "project-2026-school-center"],
+  },
+  {
     label: "budget page with remote images",
     path: "/chitose/budgets/2026",
     status: 200,
-    bodyIncludes: expectedRawUrl("public/budgets/chitose/2026/"),
+    bodyIncludes: [expectedRawUrl("public/budgets/chitose/2026/"), "/chitose/budgets#projects"],
   },
   ...(process.env.MODE === "shimizu" ? [{
     label: "清水町の開催情報は本文へのリンクと分離して表示",

@@ -1,0 +1,17 @@
+{
+  "city": "chitose",
+  "year": 2026,
+  "projectId": "school-center",
+  "title": "1食分の食材費を誰が負担する？",
+  "unit": "円",
+  "groups": [
+    { "name": "小1〜3年", "total": 356, "parent": 0, "grant": [304, 313], "municipal": [43, 52] },
+    { "name": "小4〜6年", "total": 383, "parent": 0, "grant": [303, 306], "municipal": [77, 80] },
+    { "name": "中学生", "total": 434, "parent": 343, "grant": [0], "municipal": [91] }
+  ],
+  "note": "小学校では国・道の交付金で足りない分を市が補います。中学校では牛乳等を除く場合に保護者負担が変わります。",
+  "sources": [
+    { "label": "給食費の内訳（PDF 1ページ）", "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/006/644/gakkoukyuusyokuhi.pdf#page=1" },
+    { "label": "給食費の案内", "url": "https://www.city.chitose.lg.jp/c20/1002623/1002633/1006644.html" }
+  ]
+}

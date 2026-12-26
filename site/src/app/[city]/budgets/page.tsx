@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { MaterialHeading } from "@/components/CouncilMaterials";
+import BudgetProjects from "@/components/BudgetProjects";
 import JsonLd from "@/components/JsonLd";
 import { getBudgetDocuments } from "@/lib/budgets";
+import { getBudgetProjects } from "@/lib/budget-projects";
 import { hasCityCapability } from "@/lib/cityCapabilities";
 import { getMunicipality } from "@/lib/municipalities";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -28,7 +30,9 @@ export async function generateMetadata({
   const cityName = municipality?.name ?? city;
   return buildPageMetadata({
     title: `${cityName}の予算書`,
-    description: `${cityName}の予算書をページ単位で検索・閲覧できます。`,
+    description: getBudgetProjects(city)
+      ? `${cityName}の主な事業の当初予算、前年度からの増減、関連する議会の質問と答弁を探せます。予算書の原本も検索できます。`
+      : `${cityName}の予算書をページ単位で検索・閲覧できます。`,
     path: `/${city}/budgets`,
   });
 }
@@ -44,6 +48,7 @@ export default async function BudgetsPage({
   const councilName = municipality?.council_name ?? `${cityName}議会`;
   if (!municipality || !hasCityCapability(city, "budgets")) notFound();
   const documents = getBudgetDocuments(city).sort((a, b) => Number(b.year) - Number(a.year));
+  const collection = getBudgetProjects(city);
   const breadcrumb = buildBreadcrumbList([
     { name: "地方議会ドットコム", path: "/" },
     { name: councilName, path: `/${city}` },
@@ -51,11 +56,17 @@ export default async function BudgetsPage({
   ]);
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className={collection ? "mx-auto max-w-5xl" : "mx-auto max-w-3xl"}>
       <JsonLd data={breadcrumb} />
       <MaterialHeading municipality={municipality} title={`${cityName}の予算書`}>
-        年度を選ぶと、予算書の中を検索し、原本画像を読めます。
+        {collection ? "主な事業の当初予算、前年度からの増減、議会での質問や答弁を調べられます。" : "年度を選ぶと、予算書の中を検索し、原本画像を読めます。"}
       </MaterialHeading>
+      {collection && (
+        <>
+          <BudgetProjects collection={collection} />
+          <h2 id="originals" className="mb-3 scroll-mt-4 text-xl font-bold text-[#1B3A6B]">予算書の原本を読む</h2>
+        </>
+      )}
       {documents.length === 0 ? (
         <p className="text-[#4A5568]">予算書を準備しています。</p>
       ) : (

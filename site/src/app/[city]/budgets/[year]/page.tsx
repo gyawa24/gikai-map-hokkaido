@@ -5,6 +5,7 @@ import BudgetDocumentClient from "@/components/BudgetDocumentClient";
 import { SourceLink } from "@/components/CouncilMaterials";
 import JsonLd from "@/components/JsonLd";
 import { getBudgetDocument, getBudgetSource, getBudgetStaticParams } from "@/lib/budgets";
+import { getBudgetProjects } from "@/lib/budget-projects";
 import { getBudgetPages } from "@/lib/budgetPages";
 import { getMunicipality } from "@/lib/municipalities";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -63,6 +64,9 @@ export default async function BudgetDocumentPage({
           <Link href={`/${city}`} className="inline-flex min-h-11 items-center hover:underline">{councilName}</Link>
           <span aria-hidden="true">›</span>
           <Link href={`/${city}/budgets`} className="inline-flex min-h-11 items-center hover:underline">予算書一覧</Link>
+          {getBudgetProjects(city)?.year === Number(year) && (
+            <Link href={`/${city}/budgets#projects`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">事業から探す</Link>
+          )}
         </nav>
         {source?.source_href && <SourceLink href={source.source_href}>公式資料で確認する</SourceLink>}
       </div>

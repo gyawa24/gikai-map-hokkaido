@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://chihougikai.com";
 export const SITE_NAME = "地方議会ドットコム";
-export const SITE_DISPLAY_NAME = "地方議会ドットコム（γ）";
+export const SITE_DISPLAY_NAME = `${SITE_NAME}（冬）`;
 export const SITE_X_URL = "https://x.com/chihougikai";
 export const OWNER_X_URL = "https://x.com/yoheiogawa_DPFP";
 export const DEFAULT_DESCRIPTION =

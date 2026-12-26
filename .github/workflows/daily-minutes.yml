@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: auto は検証済み新着を公開、check は照合のみ、rebuild は新着なしでも再構築、shimizu は清水町開催情報の初回公開のみ
+        description: auto は検証済み新着を公開、check は照合のみ、rebuild は新着なしでも再構築、shimizu は清水町開催情報の初回公開のみ、budget は千歳市の事業別予算の初回公開のみ
         type: choice
-        options: [auto, check, rebuild, shimizu]
+        options: [auto, check, rebuild, shimizu, budget]
         default: auto
         required: true
 
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          fetch-depth: ${{ inputs.mode == 'shimizu' && 2 || 1 }}
+          fetch-depth: ${{ (inputs.mode == 'shimizu' || inputs.mode == 'budget') && 2 || 1 }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.14.0'
@@ -57,6 +57,56 @@ jobs:
           node --test scripts/daily-minutes/*.test.mjs scripts/tests/dnp-question-blocks.test.mjs
           node site/scripts/build-city-capabilities.mjs
           git diff --exit-code --stat
+          python -B -m unittest discover -s scripts/budget-projects -p 'test_*.py'
+          node --test scripts/budget-projects/*.test.mjs
+          node scripts/budget-projects/link-minutes.mjs chitose 2026 --check
+          for part in 2026 2026-fees 2026-minutes; do
+            cmp "data/chitose/budget-projects/$part.json" "site/data/chitose/budget-projects/$part.json"
+          done
+      - name: 千歳市の事業別予算と冬の版名に初回公開の対象を限定
+        id: budget
+        if: env.MODE == 'budget'
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$(git rev-parse HEAD^1)" = b71109fc3617d82d9057917bb96dc05e0839c442
+          git diff --exit-code --stat HEAD --
+          git diff --name-only --no-renames HEAD^1 HEAD -- > "$RUNNER_TEMP/budget.list"
+          diff -u - "$RUNNER_TEMP/budget.list" <<'FILES'
+          .github/workflows/daily-minutes.yml
+          DESIGN.md
+          data/chitose/budget-projects/2026-fees.json
+          data/chitose/budget-projects/2026-minutes.json
+          data/chitose/budget-projects/2026.json
+          scripts/budget-projects/extract.py
+          scripts/budget-projects/link-minutes.mjs
+          scripts/budget-projects/link-minutes.test.mjs
+          scripts/budget-projects/reviewed.py
+          scripts/budget-projects/test_extract.py
+          scripts/budget-projects/test_watch.py
+          scripts/budget-projects/watch.py
+          scripts/daily-minutes/README.md
+          scripts/sync-site-data.mjs
+          site/data/chitose/budget-projects/2026-fees.json
+          site/data/chitose/budget-projects/2026-minutes.json
+          site/data/chitose/budget-projects/2026.json
+          site/data/news.json
+          site/scripts/smoke-cloudflare.mjs
+          site/src/app/[city]/budgets/[year]/page.tsx
+          site/src/app/[city]/budgets/page.tsx
+          site/src/app/globals.css
+          site/src/components/BudgetProjects.tsx
+          site/src/components/BudgetProjectsItem.tsx
+          site/src/components/CityHeader.tsx
+          site/src/lib/budget-projects.ts
+          site/src/lib/metadata.ts
+          FILES
+          while IFS= read -r path; do
+            [[ -f "$path" && ! -L "$path" ]] || exit 1
+          done < "$RUNNER_TEMP/budget.list"
+          git show HEAD^1:site/data/news.json > "$RUNNER_TEMP/news-before.json"
+          jq -e --slurpfile before "$RUNNER_TEMP/news-before.json" \
+            '.[1:] == $before[0] and (.[0].title | contains("千歳市"))' site/data/news.json >/dev/null
+          echo "千歳市の予算事業、関連発言、共通の版名のみ。他の議会の取得・同期を省略。" >> "$GITHUB_STEP_SUMMARY"
       - name: 清水町の開催情報だけを公開するため配信元と差分を限定
         id: shimizu
         if: env.MODE == 'shimizu'
@@ -95,14 +145,23 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/daily-minutes/production.mjs
+      - name: 千歳市の予算資料の差し替えと翌年度の公開を点検
+        if: github.event_name == 'schedule' || env.MODE == 'check'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          python -B scripts/budget-projects/watch.py
       - name: 公式一覧・新着の二重取得と照合
         id: fetch
-        if: env.MODE != 'shimizu'
+        if: env.MODE != 'shimizu' && env.MODE != 'budget'
         run: |
           python -B scripts/daily-minutes/fetch.py --output "$RUNNER_TEMP/minutes"
           node scripts/daily-minutes/ingest.mjs --input "$RUNNER_TEMP/minutes"
       - name: 件数と保留した議会の記録
-        if: always() && env.MODE != 'shimizu' && steps.fetch.outcome != 'skipped'
+        if: always() && env.MODE != 'shimizu' && env.MODE != 'budget' && steps.fetch.outcome != 'skipped'
         id: plan
         run: |
           file="$RUNNER_TEMP/minutes/changes.json"
@@ -119,11 +178,22 @@ jobs:
             echo "publish=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: 会議録・発言・議員別活動の照合と更新範囲の検査
-        if: env.MODE != 'shimizu' && steps.plan.outputs.count != '0'
+        if: env.MODE != 'shimizu' && env.MODE != 'budget' && steps.plan.outputs.count != '0'
         run: node scripts/daily-minutes/prepare.mjs --input "$RUNNER_TEMP/minutes"
+      - name: 千歳市の新着を予算事業の質問・答弁に反映
+        if: steps.plan.outputs.count != '' && steps.plan.outputs.count != '0'
+        run: |
+          if jq -e '.added | any(.slug == "chitose")' "$RUNNER_TEMP/minutes/changes.json" >/dev/null; then
+            output=chitose/budget-projects/2026-minutes.json
+            node scripts/budget-projects/link-minutes.mjs chitose 2026
+            node scripts/budget-projects/link-minutes.mjs chitose 2026 --minutes-dir data/chitose/minutes --check
+            cp "site/data/$output" "data/$output"
+            cmp "data/$output" "site/data/$output"
+            git add -- "data/$output" "site/data/$output"
+          fi
       - name: 名簿・収録の空白・政策の続報を点検し、公式の議決結果表を同期
         id: councils
-        if: env.MODE != 'shimizu'
+        if: env.MODE != 'shimizu' && env.MODE != 'budget'
         run: |
           node scripts/council-updates/roster.mjs
           node scripts/council-updates/coverage.mjs
@@ -139,7 +209,7 @@ jobs:
         if: env.MODE != 'check' && steps.auth.outcome != 'success'
         run: exit 1
       - name: 検証済みの更新を候補ブランチに保存
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -155,7 +225,7 @@ jobs:
           fi
           echo "GIKAI_REPO_BRANCH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: 検索・全会議録・ローカル版の検証と公開予行
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success')
         run: |
           npm ci --prefix site --no-fund --no-audit
           node site/scripts/build-city-capabilities.mjs
@@ -164,7 +234,7 @@ jobs:
           npm --prefix site run cf:preflight
           git diff --exit-code --stat
       - name: 固定プレビューの検査と本番の切り替え
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success')
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

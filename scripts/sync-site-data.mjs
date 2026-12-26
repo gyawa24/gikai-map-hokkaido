@@ -30,6 +30,7 @@ const SYNC_ENTRIES = [
   "plan_activity.json",
   "vocabulary.json",
   "budgets",
+  "budget-projects",
   "publications",
 ];
 

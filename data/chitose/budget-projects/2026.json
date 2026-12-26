@@ -1,0 +1,3904 @@
+{
+  "city": "chitose",
+  "year": 2026,
+  "projects": [
+    {
+      "id": "school-center",
+      "name": "給食センター費",
+      "category": "教育",
+      "description": "学校給食を提供する費用と、施設管理、給食費の取り扱い、新センター整備の4事業の合計。",
+      "amount": 1060593,
+      "previous": 996423,
+      "reason": "食材費が7,239万5千円増、食材以外は差し引き822万5千円減。全体で6,417万円増。",
+      "scope": "目",
+      "keywords": [
+        "学校給食",
+        "給食センター",
+        "給食費",
+        "保護者負担",
+        "給食費無償化",
+        "小学生",
+        "中学生"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算書 2/3 PDF 151頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/reiwa8nendoyosansyo2-3.pdf#page=151"
+        },
+        {
+          "label": "令和8年度予算書 2/3 PDF 152頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/reiwa8nendoyosansyo2-3.pdf#page=152"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "school-food",
+      "name": "賄材料費（給食提供業務経費）",
+      "category": "教育",
+      "description": "給食提供業務経費のうち、学校給食に使う食材の購入費。保護者の負担額とは異なる。",
+      "amount": 611948,
+      "previous": 539553,
+      "reason": "市は給食に使う食材の値上がりを見込んで増額した。",
+      "scope": "内訳",
+      "keywords": [
+        "学校給食",
+        "給食費",
+        "給食食材",
+        "食材費",
+        "給食無償化"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        },
+        {
+          "label": "令和8年度予算書 2/3 PDF 152頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/reiwa8nendoyosansyo2-3.pdf#page=152"
+        }
+      ]
+    },
+    {
+      "id": "school-facilities",
+      "name": "給食センター施設管理業務経費",
+      "category": "教育",
+      "description": "給食センター費のうち、建物・設備の維持管理、修繕、除排雪などに充てる費用。",
+      "amount": 6981,
+      "previous": 11197,
+      "reason": "施設の維持補修費が766万8千円から352万3千円に減少した。",
+      "scope": "事業",
+      "keywords": [
+        "給食センター",
+        "学校給食"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算書 2/3 PDF 152頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/reiwa8nendoyosansyo2-3.pdf#page=152"
+        },
+        {
+          "label": "令和7年度予算書 PDF 336頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=336"
+        }
+      ]
+    },
+    {
+      "id": "school-fee",
+      "name": "給食費取扱業務経費",
+      "category": "教育",
+      "description": "給食センター費のうち、給食費の収納に伴う手数料や印刷・通信などに使う費用。",
+      "amount": 2894,
+      "previous": 7134,
+      "reason": "前年度に369万5千円を計上したシステム運用等の委託料は、今年度のこの事業の内訳に見当たらない。",
+      "scope": "事業",
+      "keywords": [
+        "給食費",
+        "学校給食"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算書 2/3 PDF 152頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/reiwa8nendoyosansyo2-3.pdf#page=152"
+        },
+        {
+          "label": "令和7年度予算書 PDF 336頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=336"
+        },
+        {
+          "label": "令和7年度予算書 PDF 338頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=338"
+        }
+      ]
+    },
+    {
+      "id": "school-lunch",
+      "name": "給食提供業務経費",
+      "category": "教育",
+      "description": "給食センター費のうち、食材の購入、調理・配膳、配送などを行う費用。",
+      "amount": 1031125,
+      "previous": 954624,
+      "reason": "主な増加分は原材料の価格上昇に伴う食材費の増額で、食材費だけで7,239万5千円増。",
+      "scope": "事業",
+      "keywords": [
+        "学校給食",
+        "給食費",
+        "給食センター"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算書 2/3 PDF 152頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/reiwa8nendoyosansyo2-3.pdf#page=152"
+        },
+        {
+          "label": "令和7年度予算書 PDF 336頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=336"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "school-kitchen",
+      "name": "新学校給食センター整備事業費",
+      "category": "教育",
+      "description": "給食センター費に含まれる新施設の整備費。将来年度の運営費等は含まない。",
+      "amount": 19593,
+      "previous": 23468,
+      "reason": "前年度は要求水準書の作成など。今年度は事業に対する助言や、事業を点検する業務の委託を計上。",
+      "scope": "事業",
+      "keywords": [
+        "新学校給食センター",
+        "給食センター",
+        "学校給食"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算書 2/3 PDF 152頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/reiwa8nendoyosansyo2-3.pdf#page=152"
+        },
+        {
+          "label": "令和7年度予算書 PDF 338頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=338"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=35"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "id": "osatsu",
+      "name": "長都駅前遊びと学びの複合施設整備事業費",
+      "category": "子育て",
+      "description": "長都駅前に子どもの屋内遊び場と図書館分館を整備する。",
+      "amount": 340593,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "長都駅前",
+        "ちとせモール",
+        "図書館分館",
+        "屋内型こどもの遊び場"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "care-workers",
+      "name": "介護人材確保・育成・定着促進事業費",
+      "category": "福祉",
+      "description": "介護の仕事を担う人の確保や研修、定着を支援する。",
+      "amount": 11464,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "介護人材",
+        "介護福祉士"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 14頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=14"
+        }
+      ]
+    },
+    {
+      "id": "shukubai-care",
+      "name": "祝梅在宅福祉センター施設修繕事業費",
+      "category": "福祉",
+      "description": "祝梅在宅福祉センターを修繕する。",
+      "amount": 7370,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "祝梅在宅福祉センター"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "disability",
+      "name": "自立支援給付事業費",
+      "category": "福祉",
+      "description": "障がいのある人が暮らしに必要なサービスを利用する費用を給付する。",
+      "amount": 3643095,
+      "previous": 3321967,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "自立支援給付",
+        "障がい福祉",
+        "障害福祉"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "welfare-center",
+      "name": "総合福祉センター環境改善事業費",
+      "category": "福祉",
+      "description": "総合福祉センターの利用環境を改善する。",
+      "amount": 59200,
+      "previous": 7392,
+      "reason": "前年度は外壁の調査と2階事務室の修繕、今年度は外壁の改修を計上。",
+      "scope": "事業",
+      "keywords": [
+        "総合福祉センター"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算書 PDF 206頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=206"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "disability-child",
+      "name": "障害児給付事業費",
+      "category": "福祉",
+      "description": "障がいのある子どもの通所支援などを給付する。",
+      "amount": 914063,
+      "previous": 868856,
+      "reason": "増額の大部分は通所支援の給付分で、4,509万2千円増。利用人数などの内訳はこの資料では確認できない。",
+      "scope": "事業",
+      "keywords": [
+        "障害児通所支援",
+        "障がい児",
+        "障害児"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "child-health",
+      "name": "子ども医療費助成事業費",
+      "category": "子育て",
+      "description": "子どもの医療費について世帯の自己負担を軽くする。",
+      "amount": 412263,
+      "previous": 369563,
+      "reason": "高校生世代までの助成拡大を12か月分計上。子ども医療分の扶助費は5,145万4千円増。",
+      "scope": "事業",
+      "keywords": [
+        "子ども医療費",
+        "こども医療費",
+        "医療費助成"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "nursery-staff",
+      "name": "保育士等確保支援事業費",
+      "category": "子育て",
+      "description": "保育を担う人材の確保を支援する。",
+      "amount": 40367,
+      "previous": 31761,
+      "reason": "保育士の負担を軽くするため、保育補助者の雇用に対する補助を797万7千円増やす。",
+      "scope": "事業",
+      "keywords": [
+        "保育士",
+        "保育補助者"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "nursery",
+      "name": "特定教育・保育施設給付事業費",
+      "category": "子育て",
+      "description": "教育・保育施設の運営に必要な給付を行う。",
+      "amount": 3575944,
+      "previous": 3302460,
+      "reason": "9月から0～2歳の第2子の保育料無償化にかかる所得・きょうだいの年齢制限を撤廃。地域型保育と合わせた施策で、単独の増額分は未確認。",
+      "scope": "事業",
+      "keywords": [
+        "特定教育・保育施設",
+        "保育料",
+        "認定こども園"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "after-school",
+      "name": "学童クラブ事業費",
+      "category": "子育て",
+      "description": "小学生が放課後に過ごす学童クラブを運営する。",
+      "amount": 254201,
+      "previous": 252612,
+      "reason": "医療的ケアが必要な子どもを受け入れるため、学童クラブに看護師を置く事業に新たに262万2千円を計上。",
+      "scope": "事業",
+      "keywords": [
+        "学童クラブ",
+        "放課後児童",
+        "医療的ケア児"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算書 PDF 218頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=218"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "local-care",
+      "name": "地域型保育施設給付事業費",
+      "category": "子育て",
+      "description": "地域型保育施設に対して給付を行う。",
+      "amount": 485555,
+      "previous": 454007,
+      "reason": "9月から0～2歳の第2子の保育料無償化を拡大。特定教育・保育施設分と合わせた施策で、個別の影響額は不明。",
+      "scope": "事業",
+      "keywords": [
+        "地域型保育",
+        "小規模保育",
+        "保育料"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算書 PDF 218頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=218"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "open-care",
+      "name": "こども誰でも通園制度実施支援事業費",
+      "category": "子育て",
+      "description": "未就園の乳幼児が保護者の就労にかかわらず通える施設を支援する。",
+      "amount": 17394,
+      "previous": 15207,
+      "reason": "未就園の乳幼児を受け入れる施設の運営を補助するための増額。利用人数による影響は未確認。",
+      "scope": "事業",
+      "keywords": [
+        "こども誰でも通園",
+        "誰でも通園"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "nursery-security",
+      "name": "保育所等防犯対策強化整備事業費",
+      "category": "子育て",
+      "description": "教育・保育施設における防犯設備の整備を支援する。",
+      "amount": 17331,
+      "previous": 4528,
+      "reason": "防犯フェンスを設ける施設に対し、国の制度を活用して補助する。",
+      "scope": "事業",
+      "keywords": [
+        "防犯フェンス",
+        "保育所等防犯対策"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "himawari",
+      "name": "認定こども園ひまわり修繕事業費",
+      "category": "子育て",
+      "description": "認定こども園ひまわりを修繕する。",
+      "amount": 18316,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "認定こども園ひまわり"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "izumisawa",
+      "name": "いずみさわ児童館改修事業費",
+      "category": "子育て",
+      "description": "いずみさわ児童館を改修する。",
+      "amount": 11297,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "いずみさわ児童館"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "assistance",
+      "name": "生活保護事業費",
+      "category": "福祉",
+      "description": "最低限度の生活の保障や自立のために必要な支援を行う。",
+      "amount": 2797443,
+      "previous": 2692875,
+      "reason": "増額のうち1億455万2千円は生活保護扶助費。世帯数や単価の影響はこの資料では確認できない。",
+      "scope": "事業",
+      "keywords": [
+        "生活保護",
+        "生活保護扶助"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "vaccine",
+      "name": "予防接種推進事業費",
+      "category": "保健・医療",
+      "description": "市の予防接種事業を行う。",
+      "amount": 462359,
+      "previous": 479742,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "予防接種",
+        "ワクチン"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "checkup",
+      "name": "市民健康診査事業費",
+      "category": "保健・医療",
+      "description": "市民を対象とした健康診査などを実施する。",
+      "amount": 130338,
+      "previous": 111504,
+      "reason": "がん治療による外見の変化を補うウィッグなどの購入助成に、新たに229万円を計上。",
+      "scope": "事業",
+      "keywords": [
+        "市民健康診査",
+        "健診",
+        "検診"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算書 PDF 232頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=232"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "perinatal",
+      "name": "産前・産後ケア事業費",
+      "category": "子育て",
+      "description": "出産前後の家庭を支えるケアを提供する。",
+      "amount": 22137,
+      "previous": 13440,
+      "reason": "宿泊型と生後4か月以降の受け入れ加算の新設に伴い、産後ケアの委託料が869万7千円増。",
+      "scope": "事業",
+      "keywords": [
+        "産前・産後ケア",
+        "産後ケア"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算書 PDF 234頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=234"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "postpartum-facility",
+      "name": "産後ケア施設改修費補助事業費",
+      "category": "子育て",
+      "description": "産後ケアを提供する施設の改修を補助する。",
+      "amount": 22786,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "産後ケア施設",
+        "産後ケア"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "bibi-survey",
+      "name": "千歳美々ワールド周辺環境影響調査事業費",
+      "category": "環境",
+      "description": "工場立地に伴う周辺環境への影響を調べる。",
+      "amount": 34011,
+      "previous": 32168,
+      "reason": "千歳川に調査地点を追加。水質調査の委託費は191万4千円増。",
+      "scope": "事業",
+      "keywords": [
+        "美々ワールド",
+        "美々川",
+        "水質調査",
+        "半導体"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "reception",
+      "name": "共同受信施設設置事業費",
+      "category": "暮らし",
+      "description": "共同受信に用いる設備を整える。",
+      "amount": 261138,
+      "previous": 171595,
+      "reason": "今年度は桂木の315戸を対象とする工事などに加え、新星・蘭越地区で設置工事を行う。",
+      "scope": "事業",
+      "keywords": [
+        "共同受信施設"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=25"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "recycling",
+      "name": "資源回収事業費",
+      "category": "環境",
+      "description": "再利用できる資源の回収を進める。",
+      "amount": 55852,
+      "previous": 52982,
+      "reason": "物価上昇を受け、町内会などの集団資源回収に対する奨励金単価を1キログラム4円から6円に引き上げる。",
+      "scope": "事業",
+      "keywords": [
+        "資源回収",
+        "集団資源回収",
+        "リサイクル"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算書 PDF 238頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=238"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "waste-union",
+      "name": "道央廃棄物処理組合経費",
+      "category": "環境",
+      "description": "広域で廃棄物を処理する組合にかかる費用。",
+      "amount": 419660,
+      "previous": 343348,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "道央廃棄物処理組合"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "landfill",
+      "name": "道央廃棄物処理組合最終処分場建設事業費",
+      "category": "環境",
+      "description": "道央廃棄物処理組合の最終処分場建設にかかる費用。",
+      "amount": 14658,
+      "previous": 4937,
+      "reason": "最終処分場の建設地選定について、組合への負担金を増額する。",
+      "scope": "事業",
+      "keywords": [
+        "最終処分場",
+        "道央廃棄物処理組合"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "collection",
+      "name": "塵芥収集運搬業務経費",
+      "category": "環境",
+      "description": "ごみを収集し、処理施設などへ運ぶ。",
+      "amount": 437229,
+      "previous": 404640,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "ごみ収集",
+        "家庭ごみ",
+        "塵芥収集"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算書 PDF 240頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=240"
+        }
+      ]
+    },
+    {
+      "id": "chimney",
+      "name": "焼却処理場煙突撤去事業費",
+      "category": "環境",
+      "description": "焼却処理場の煙突を撤去する。",
+      "amount": 159589,
+      "previous": 106400,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "焼却処理場",
+        "煙突撤去"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "name": "環境センター屋上防水整備事業費",
+      "category": "環境",
+      "description": "環境センターの屋上に防水工事を行う。",
+      "amount": 38731,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "環境センター"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "community-safety",
+      "name": "自主防災組織育成事業費",
+      "category": "防災・消防",
+      "description": "自主防災組織による地域での備えを支援する。",
+      "amount": 2677,
+      "previous": 77,
+      "reason": "自主防災組織などが地域で活動する際の経費を助成するため、新たに141万5千円を計上。",
+      "scope": "事業",
+      "keywords": [
+        "自主防災組織"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算書 PDF 304頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=304"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 20頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=20"
+        }
+      ]
+    },
+    {
+      "id": "water-safety",
+      "name": "重要給水施設耐震化事業費",
+      "category": "防災・消防",
+      "description": "重要な給水施設の耐震化にかかる費用。",
+      "amount": 32274,
+      "previous": 20350,
+      "reason": "前年度は富丘中学校、今年度は信濃小学校の給水装置の耐震化を計上。",
+      "scope": "事業",
+      "keywords": [
+        "重要給水施設",
+        "耐震化"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "j-alert",
+      "name": "Jアラート受信機更新事業費",
+      "category": "防災・消防",
+      "description": "国からの緊急情報を受ける機器を更新する。",
+      "amount": 13123,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "Jアラート",
+        "全国瞬時警報システム"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "emergency",
+      "name": "救急情報システム整備事業費",
+      "category": "防災・消防",
+      "description": "救急隊と医療機関が情報を共有する仕組みを整備する。",
+      "amount": 12755,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "救急情報システム"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 20頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=20"
+        }
+      ]
+    },
+    {
+      "id": "koyodai-fire",
+      "name": "向陽台出張所改修事業費",
+      "category": "防災・消防",
+      "description": "向陽台の消防出張所を改修する。",
+      "amount": 42256,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "向陽台出張所"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "west-fire",
+      "name": "西出張所改修事業費",
+      "category": "防災・消防",
+      "description": "西出張所を改修する。",
+      "amount": 55660,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "西出張所"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "shukubai-fire",
+      "name": "祝梅出張所改修事業費",
+      "category": "防災・消防",
+      "description": "祝梅の消防出張所を改修する。",
+      "amount": 28996,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "祝梅出張所"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 10頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "ainu",
+      "name": "アイヌ政策推進関連予算",
+      "category": "文化・スポーツ",
+      "description": "文化継承や発信、資料保存など複数の事業にまたがる関連予算。",
+      "amount": 26006,
+      "previous": 34748,
+      "reason": "令和7年度の内訳にあった聞き取りと国際交流の2項目は令和8年度の内訳に見当たらない。共通6項目のみの比較では77万8千円減。",
+      "scope": "項目",
+      "keywords": [
+        "アイヌ政策",
+        "アイヌ文化"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "school-ict",
+      "name": "小中学校ICT機器等整備事業費",
+      "category": "教育",
+      "description": "小中学校の情報通信機器などを整える。",
+      "amount": 807889,
+      "previous": 297031,
+      "reason": "両年度とも電子黒板や学習者向け端末などを更新。今年度は教員用端末の更新も計上する。",
+      "scope": "項目",
+      "keywords": [
+        "ICT機器",
+        "学習用端末",
+        "タブレット"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "school-cooling",
+      "name": "中学校冷房設備整備事業費",
+      "category": "教育",
+      "description": "中学校の冷房設備を整える。",
+      "amount": 146326,
+      "previous": 120572,
+      "reason": "千歳・青葉・富丘の3中学校で、前年度の設計と工事に続き、今年度も整備工事を行う。",
+      "scope": "事業",
+      "keywords": [
+        "中学校冷房",
+        "冷房設備",
+        "エアコン"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 34頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=34"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=35"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "id": "yuma",
+      "name": "勇舞中学校校舎増築事業費",
+      "category": "教育",
+      "description": "勇舞中学校の教室を増やす。",
+      "amount": 562082,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "勇舞中学校",
+        "35人学級"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "culture-center",
+      "name": "市民文化センター設備改修事業費",
+      "category": "文化・スポーツ",
+      "description": "市民文化センターの設備を改修する。",
+      "amount": 75644,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "市民文化センター"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "青葉公園庭球場改修事業費",
+      "category": "文化・スポーツ",
+      "description": "青葉公園のテニスコートを改修する。",
+      "amount": 54400,
+      "previous": 36950,
+      "reason": "両年度とも人工芝の張り替えを計上。施工面積や契約単価の変化は本資料で確認できない。",
+      "scope": "事業",
+      "keywords": [
+        "青葉公園庭球場",
+        "テニスコート"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=35"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "id": "pool",
+      "name": "温水プール改修事業費",
+      "category": "文化・スポーツ",
+      "description": "温水プールの改修にかかる費用。",
+      "amount": 663604,
+      "previous": 24816,
+      "reason": "前年度は実施設計、今年度は改修工事を計上する。",
+      "scope": "事業",
+      "keywords": [
+        "温水プール"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=35"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "id": "baseball",
+      "name": "市民球場改修事業費",
+      "category": "文化・スポーツ",
+      "description": "市民球場を改修する。",
+      "amount": 51000,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "市民球場"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "bibi",
+      "name": "千歳美々ワールド整備事業費",
+      "category": "産業・観光",
+      "description": "千歳美々ワールド内の基盤を整備する。",
+      "amount": 94416,
+      "previous": 161797,
+      "reason": "前年度は美々東通の基本設計など。今年度は公園管理用通路の造成工事や給水管の整備負担金などを計上。",
+      "scope": "事業",
+      "keywords": [
+        "千歳美々ワールド",
+        "半導体"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=25"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "semiconductor",
+      "name": "次世代半導体拠点推進事業費",
+      "category": "産業・観光",
+      "description": "半導体関連産業の集積に向けた調査などを進める。",
+      "amount": 18632,
+      "previous": 18125,
+      "reason": "半導体関連企業の立地ニーズを調べる委託費が32万5千円増。事業全体の増額分の一部にあたる。",
+      "scope": "事業",
+      "keywords": [
+        "次世代半導体",
+        "半導体関連産業",
+        "ラピダス"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 12頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "exchange",
+      "name": "国際交流事業費",
+      "category": "暮らし",
+      "description": "国際交流や外国人住民の生活支援にかかる費用。",
+      "amount": 19686,
+      "previous": 23560,
+      "reason": "総額は減少。多言語の相談窓口や日本語学習の場などを支える補助金は334万3千円増で、減額の主因は未確認。",
+      "scope": "事業",
+      "keywords": [
+        "国際交流",
+        "多文化共生",
+        "外国人住民"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算書 PDF 162頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=162"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "employment",
+      "name": "地元就職・人材確保支援事業費",
+      "category": "産業・観光",
+      "description": "市内企業への就職や働き手の確保を支援する。",
+      "amount": 25621,
+      "previous": 17403,
+      "reason": "高校生等への支援に加え、専門家の継続支援、短時間の仕事に関する支援、外国人材の採用・定着支援を計上。",
+      "scope": "事業",
+      "keywords": [
+        "地元就職",
+        "人材確保",
+        "スポットワーク"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "name": "経営安定化対策事業費",
+      "category": "農業",
+      "description": "農業者や農業団体の経営の安定を支援する。",
+      "amount": 22323,
+      "previous": 16005,
+      "reason": "電気牧柵の設置などを支援する農業振興条例補助金が637万8千円増。",
+      "scope": "事業",
+      "keywords": [
+        "農業振興条例",
+        "農業経営"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算書 PDF 252頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=252"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "bears",
+      "name": "クマ防除経費",
+      "category": "防災・消防",
+      "description": "クマによる被害を防ぐための経費。関係部署の対策予算全体とは範囲が異なる。",
+      "amount": 9200,
+      "previous": 3864,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "クマ防除",
+        "ヒグマ",
+        "熊対策"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "name": "立地企業振興事業費",
+      "category": "産業・観光",
+      "description": "市内に施設を新設・増設する企業などを支援する。",
+      "amount": 279939,
+      "previous": 408511,
+      "reason": "工場の新増設などに関する工業等振興条例補助金が1億2,877万7千円減。補助対象件数などの変化は未確認。",
+      "scope": "事業",
+      "keywords": [
+        "立地企業",
+        "工業等振興条例"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 18頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "id": "sme",
+      "name": "中小企業対策支援事業費",
+      "category": "産業・観光",
+      "description": "市内の中小企業の資金調達などを支援する。",
+      "amount": 588598,
+      "previous": 577401,
+      "reason": "中小企業振興融資の利用増に伴い信用保証料への補助を800万円増やす。",
+      "scope": "事業",
+      "keywords": [
+        "中小企業",
+        "信用保証料"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算書 PDF 266頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=266"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 19頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "name": "商業等活性化事業費",
+      "category": "産業・観光",
+      "description": "起業支援などを通じて商業の活性化を図る。",
+      "amount": 14301,
+      "previous": 13973,
+      "reason": "起業時の初期費用や試験出店の利用料を対象に新しい補助を設ける。",
+      "scope": "事業",
+      "keywords": [
+        "商業活性化",
+        "起業支援",
+        "チャレンジショップ"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算書 PDF 268頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=268"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 19頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "name": "イベント支援事業費",
+      "category": "産業・観光",
+      "description": "まつりや観光イベントの開催を支援する。",
+      "amount": 18887,
+      "previous": 12984,
+      "reason": "閑散期に支笏湖を訪れる人を増やすため、新たにイルミネーション事業も補助する。",
+      "scope": "事業",
+      "keywords": [
+        "イベント支援",
+        "花火大会",
+        "支笏湖イルミネーション"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算書 PDF 272頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=272"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 19頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "bus",
+      "name": "バス路線確保対策補助事業費",
+      "category": "交通",
+      "description": "運転手の確保や車両購入などを補助し、市内の路線を維持する。",
+      "amount": 194884,
+      "previous": 173856,
+      "reason": "市内のバス事業者に就職する人への支援を始め、美々空港線新設に必要な車両・備品の購入も補助する。",
+      "scope": "事業",
+      "keywords": [
+        "バス路線",
+        "路線バス",
+        "美々空港線"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 12頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "autonomous-bus",
+      "name": "自動運転社会実装推進事業費",
+      "category": "交通",
+      "description": "運転を自動化した大型バスの運行に向けて実証する。",
+      "amount": 183480,
+      "previous": 114631,
+      "reason": "冬を含む約3か月の実証と、レベル4の許認可に向けた検証を行う。",
+      "scope": "事業",
+      "keywords": [
+        "自動運転バス",
+        "自動運転"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 12頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "downtown",
+      "name": "千歳市まちなか再構築プロジェクト事務経費",
+      "category": "都市・住宅",
+      "description": "官民で中心市街地の将来像や開発の方向性を決める。",
+      "amount": 3127,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "まちなか再構築",
+        "まちなかグランドデザイン"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 12頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "name": "若年世帯・子育て世帯定住促進事業費",
+      "category": "都市・住宅",
+      "description": "若者や子育て世帯の住宅取得を支援する。",
+      "amount": 25359,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "若年世帯",
+        "定住促進",
+        "フラット35"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "airport",
+      "name": "2026ちとせ・空港開港100年記念事業費",
+      "category": "産業・観光",
+      "description": "空港開港100年を記念する式典や市民参加の行事などを行う。",
+      "amount": 109183,
+      "previous": 53930,
+      "reason": "開港100年に合わせ、式典や市民パレードのほか、市庁舎での歴史展示も計画する。",
+      "scope": "事業",
+      "keywords": [
+        "空港開港100年",
+        "空港開港100周年"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "roads",
+      "name": "市道整備事業費",
+      "category": "都市・住宅",
+      "description": "市が管理する道路を整える。",
+      "amount": 700193,
+      "previous": 782200,
+      "reason": "改良舗装の対象延長や設計内容が変わる。当初予算同士の比較で、前年度からの繰越分は含まない。",
+      "scope": "事業",
+      "keywords": [
+        "市道整備"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "name": "新土地利用調整業務経費",
+      "category": "都市・住宅",
+      "description": "土地利用の拡大に対応するための調査などを行う。",
+      "amount": 65832,
+      "previous": 5664,
+      "reason": "産業集積に伴う水需要の増加を見込み、水源確保に向けた検討委託費を6,014万4千円増やす。",
+      "scope": "事業",
+      "keywords": [
+        "新土地利用",
+        "水源確保"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 19頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "parks",
+      "name": "市内公園整備事業費",
+      "category": "都市・住宅",
+      "description": "市内の公園を整える。",
+      "amount": 118020,
+      "previous": 107350,
+      "reason": "今年度はうぐいす公園の整備や、あずさ5号・6号公園の設計などを計上。",
+      "scope": "事業",
+      "keywords": [
+        "市内公園整備",
+        "公園整備"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "zero-carbon",
+      "name": "ちとせ住まいのゼロカーボン化推進事業費",
+      "category": "環境",
+      "description": "住宅の省エネルギー化を支援する。",
+      "amount": 7066,
+      "previous": 3579,
+      "reason": "住宅の省エネ化などを支援する補助金を350万円から700万円に増やす。事業全体の金額には補助金以外の経費も含む。",
+      "scope": "事業",
+      "keywords": [
+        "住まいのゼロカーボン",
+        "住宅の省エネ"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算書 PDF 290頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=290"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 62頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=62"
+        }
+      ]
+    },
+    {
+      "id": "shinonome",
+      "name": "東雲団地用途廃止事業費",
+      "category": "都市・住宅",
+      "description": "東雲団地の用途廃止に向けた事業。",
+      "amount": 224351,
+      "previous": 23041,
+      "reason": "前年度は入居者移転など。今年度は2・3・5号棟の解体工事を計上する。",
+      "scope": "事業",
+      "keywords": [
+        "東雲団地"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "tomigaoka",
+      "name": "公営住宅建替事業費(富丘団地)",
+      "category": "都市・住宅",
+      "description": "富丘団地の公営住宅を建て替える。",
+      "amount": 52217,
+      "previous": 102747,
+      "reason": "前年度は基本計画の策定など。今年度は移転の支援に加えて建材分析や公募の支援などを計上。",
+      "scope": "事業",
+      "keywords": [
+        "富丘団地",
+        "公営住宅建替"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "本庁舎修繕事業費",
+      "category": "市政・地域",
+      "description": "市役所本庁舎を修繕する。",
+      "amount": 251923,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "本庁舎修繕"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "nekoshi",
+      "name": "根志越市有地売払い事業費",
+      "category": "市政・地域",
+      "description": "根志越の市有地売払いに関する歳出。市の事業内容欄には土地の取得を記載。",
+      "amount": 382097,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "根志越",
+        "市有地売払い"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "donation",
+      "name": "ふるさと千歳応援事業費",
+      "category": "市政・地域",
+      "description": "寄附の受け付けや市の魅力の発信などにかかる歳出。寄附の受入額とは異なる。",
+      "amount": 3739773,
+      "previous": 3726515,
+      "reason": "寄附見込み70億円に対応する経費、観光情報の発信、企業と事業のマッチング手数料を計上。",
+      "scope": "事業",
+      "keywords": [
+        "ふるさと千歳応援",
+        "ふるさと納税"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 12頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "yamato",
+      "name": "(仮称)大和地区コミュニティセンター整備事業費",
+      "category": "市政・地域",
+      "description": "大和地区で地域活動に使う施設を整備する。",
+      "amount": 387440,
+      "previous": 79419,
+      "reason": "前年度の実施設計に続き、建設工事と外構の設計を計上。",
+      "scope": "事業",
+      "keywords": [
+        "大和地区コミュニティセンター"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=25"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "name": "千歳市ポータルアプリ導入事業費",
+      "category": "市政・地域",
+      "description": "市のポータルアプリを導入する。",
+      "amount": 38830,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "ポータルアプリ",
+        "市民アプリ"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "neighborhood",
+      "name": "町内会育成事業費",
+      "category": "市政・地域",
+      "description": "町内会活動を支援する。",
+      "amount": 40159,
+      "previous": 27488,
+      "reason": "世帯当たりの補助単価を290円から500円に上げ、1町内会当たり3万円の定額補助も新設。",
+      "scope": "事業",
+      "keywords": [
+        "町内会連合会",
+        "町内会育成"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和7年度予算書 PDF 188頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/____.pdf#page=188"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 14頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=14"
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "name": "町内会備品等整備事業費",
+      "category": "市政・地域",
+      "description": "町内会が使う備品などの整備を支援する。",
+      "amount": 10114,
+      "previous": null,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "町内会備品",
+        "町内会活動"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 11頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=11"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 14頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=14"
+        }
+      ]
+    },
+    {
+      "id": "council",
+      "name": "議場設備更新事業費",
+      "category": "市政・地域",
+      "description": "議場で使用する放送機器などのリース料を支払う。",
+      "amount": 620,
+      "previous": 1487,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "議場設備",
+        "議場カメラ"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 24頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=24"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 24頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=24"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "tax-ocr",
+      "name": "収納OCRシステム更新事業費",
+      "category": "市政・地域",
+      "description": "市の収納事務に使う読取システムを更新する。",
+      "amount": 6465,
+      "previous": 6706,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "収納OCR"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 24頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=24"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 24頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=24"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "name": "情報化推進事業費",
+      "category": "市政・地域",
+      "description": "市役所のネットワークやサーバ、業務用端末を更新する。",
+      "amount": 414410,
+      "previous": 216544,
+      "reason": "サーバ・通信機器に加えて、今年度は業務用端末も更新する。",
+      "scope": "事業",
+      "keywords": [
+        "情報化推進",
+        "サーバ更新"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 24頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=24"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 24頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=24"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=25"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 25頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "name": "戸籍総合システム更新事業費",
+      "category": "市政・地域",
+      "description": "戸籍情報を扱うシステムをクラウド化する。",
+      "amount": 3797,
+      "previous": 3808,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "戸籍総合システム",
+        "戸籍システム"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 26頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=26"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 24頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=24"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "housing-access",
+      "name": "障害者住宅改修資金助成事業費",
+      "category": "福祉",
+      "description": "障がいのある人の住宅改修に必要な費用を助成する。",
+      "amount": 300,
+      "previous": 300,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "障害者住宅改修",
+        "バリアフリー"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 26頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=26"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 26頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=26"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "children-cooling",
+      "name": "児童館冷房設備整備事業費",
+      "category": "子育て",
+      "description": "市内児童館に冷房設備を整える。",
+      "amount": 4476,
+      "previous": 5255,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "児童館冷房",
+        "児童館",
+        "エアコン"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 26頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=26"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 26頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=26"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "funeral",
+      "name": "葬斎場改修事業費",
+      "category": "暮らし",
+      "description": "火葬炉などの設備を改修する。",
+      "amount": 12973,
+      "previous": 10461,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "葬斎場",
+        "火葬場"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 26頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=26"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 26頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=26"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "farm",
+      "name": "牧場(機械等)整備事業費",
+      "category": "農業",
+      "description": "牧場で使用する農業機械を整備する。",
+      "amount": 5445,
+      "previous": 8703,
+      "reason": "前年度はロールベーラを更新。今年度は堆肥などをまく機械を計上する。",
+      "scope": "事業",
+      "keywords": [
+        "牧場",
+        "ワイドスプレッダー"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 26頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=26"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 27頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=27"
+        }
+      ]
+    },
+    {
+      "id": "road-land",
+      "name": "道路用地確定・用地取得事業費",
+      "category": "都市・住宅",
+      "description": "道路用地を測量し、取得する。",
+      "amount": 3747,
+      "previous": 3655,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "道路用地"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "security-light",
+      "name": "防犯灯整備事業費",
+      "category": "防災・消防",
+      "description": "防犯灯の整備を補助する。",
+      "amount": 3011,
+      "previous": 2766,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "防犯灯"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "plow",
+      "name": "除雪車両等購入事業費",
+      "category": "除雪・道路",
+      "description": "歩道用のロータリー除雪車を購入する。",
+      "amount": 16577,
+      "previous": 99772,
+      "reason": "歩道用ロータリー除雪車の購入は前年度3台、今年度1台。前年度には車両センターの照明更新も含む。",
+      "scope": "事業",
+      "keywords": [
+        "除雪車",
+        "除雪",
+        "歩道ロータリー"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "snow-fence",
+      "name": "防雪柵整備事業費",
+      "category": "除雪・道路",
+      "description": "道路の吹きだまりなどを防ぐ柵を整える。",
+      "amount": 14200,
+      "previous": 80900,
+      "reason": "前年度は調査と東丘泉郷線の設置工事、今年度は協和幌加線の実施設計を計上。",
+      "scope": "事業",
+      "keywords": [
+        "防雪柵",
+        "協和幌加線",
+        "吹きだまり"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "road-maintenance",
+      "name": "道路維持整備事業費",
+      "category": "除雪・道路",
+      "description": "路面の区画線や交差点、生活道路の舗装などを補修する。",
+      "amount": 51000,
+      "previous": 49600,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "道路維持",
+        "生活道路"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "street-light",
+      "name": "街路灯維持整備事業費",
+      "category": "除雪・道路",
+      "description": "街路灯を塗装したり新たに設置したりする。",
+      "amount": 2200,
+      "previous": 1500,
+      "reason": "両年度とも10基の塗装を計上。今年度は新たに7灯の設置も行う。",
+      "scope": "事業",
+      "keywords": [
+        "街路灯"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "橋梁長寿命化対策事業費",
+      "category": "除雪・道路",
+      "description": "橋を長く使えるように修繕する。",
+      "amount": 25684,
+      "previous": 106623,
+      "reason": "前年度は4橋の修繕と4橋の設計。今年度の当初予算には東丘跨線橋の修繕を計上。",
+      "scope": "事業",
+      "keywords": [
+        "橋梁長寿命化",
+        "東丘跨線橋",
+        "橋りょう"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "street-29",
+      "name": "29号通整備事業費",
+      "category": "除雪・道路",
+      "description": "29号通を整備する。",
+      "amount": 48219,
+      "previous": 132960,
+      "reason": "前年度は舗装、照明灯設置、用地買収など。今年度は道路の詳細設計を計上。",
+      "scope": "事業",
+      "keywords": [
+        "29号通"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "street-led",
+      "name": "街路灯LED化整備事業費",
+      "category": "除雪・道路",
+      "description": "街路灯の灯具やランプを更新する。",
+      "amount": 129700,
+      "previous": 129700,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "街路灯LED",
+        "街路灯"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=28"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "route-c",
+      "name": "C経路舗装補修事業費",
+      "category": "除雪・道路",
+      "description": "跨線橋の修繕や舗装の補修などを行う。",
+      "amount": 203171,
+      "previous": 59151,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "C経路",
+        "東4線"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "name": "河川維持浚渫事業費",
+      "category": "環境",
+      "description": "川底の土砂などを取り除く。",
+      "amount": 17300,
+      "previous": 11700,
+      "reason": "前年度は幌加川、今年度はシーケヌフチ川も対象とし、土砂を取り除く量を1,620立方メートルから2,290立方メートルに増やす。",
+      "scope": "事業",
+      "keywords": [
+        "河川維持浚渫",
+        "幌加川",
+        "しゅんせつ"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 28頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=28"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 29頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=29"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "aoba",
+      "name": "青葉公園整備事業費",
+      "category": "都市・住宅",
+      "description": "青葉公園の設備を更新する。",
+      "amount": 28900,
+      "previous": 101200,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "青葉公園"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=30"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "river-park",
+      "name": "千歳川河川緑地整備事業費",
+      "category": "都市・住宅",
+      "description": "川沿いの緑地を整備する。",
+      "amount": 25700,
+      "previous": 8000,
+      "reason": "前年度のベンチや照明の整備に加え、今年度はハルニレ公園の実施設計も計上。",
+      "scope": "事業",
+      "keywords": [
+        "千歳川河川緑地",
+        "ハルニレ公園"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=30"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "park-light",
+      "name": "公園照明灯LED化整備事業費",
+      "category": "都市・住宅",
+      "description": "公園の照明を更新する。",
+      "amount": 39800,
+      "previous": 40400,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "公園照明灯"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=30"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "inclusive",
+      "name": "インクルーシブ遊具整備事業費",
+      "category": "子育て",
+      "description": "北光公園で障がいの有無にかかわらず遊べる遊具を整備する。",
+      "amount": 53000,
+      "previous": 54900,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "インクルーシブ遊具",
+        "北光公園"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=30"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "evacuation",
+      "name": "避難用車両等整備事業費",
+      "category": "防災・消防",
+      "description": "清流3丁目にバスシェルターを設置する。",
+      "amount": 18868,
+      "previous": 73415,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "バスシェルター",
+        "清流3丁目",
+        "避難用車両"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=30"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 31頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=31"
+        }
+      ]
+    },
+    {
+      "id": "hydrant",
+      "name": "消火栓更新事業費",
+      "category": "防災・消防",
+      "description": "消火栓28か所を更新する。",
+      "amount": 56334,
+      "previous": 43584,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "消火栓"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 30頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=30"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "firetruck",
+      "name": "消防車両等更新事業費",
+      "category": "防災・消防",
+      "description": "消防で使用する車両を更新する。",
+      "amount": 81329,
+      "previous": 209716,
+      "reason": "前年度は救急車と救助工作車を更新。今年度は水槽付き消防ポンプ自動車を1台更新する。",
+      "scope": "事業",
+      "keywords": [
+        "消防車両",
+        "消防ポンプ自動車"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "defibrillator",
+      "name": "半自動式除細動器更新事業費",
+      "category": "防災・消防",
+      "description": "半自動式除細動器を1台更新する。",
+      "amount": 4263,
+      "previous": 4398,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "除細動器"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "fire-tools",
+      "name": "消防備品等整備事業費",
+      "category": "防災・消防",
+      "description": "消防活動に使う機材を整える。",
+      "amount": 4661,
+      "previous": 11775,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "消防備品",
+        "空気呼吸器"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "fire-tel",
+      "name": "電話設備更新整備事業費",
+      "category": "防災・消防",
+      "description": "消防施設の電話設備を更新する。",
+      "amount": 1612,
+      "previous": 1017,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "消防施設",
+        "電話設備"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "primary-ict",
+      "name": "小学校ICT機器等整備事業費",
+      "category": "教育",
+      "description": "小中学校ICT機器等整備事業費のうち、小学校の電子黒板やコンピューター等の更新費。",
+      "amount": 399471,
+      "previous": 212477,
+      "reason": "今年度は児童用に加えて教員用端末の更新を計上。",
+      "scope": "内訳",
+      "keywords": [
+        "小学校ICT機器",
+        "電子黒板",
+        "学習用端末"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "primary-repair",
+      "name": "小学校営繕事業費",
+      "category": "教育",
+      "description": "小学校の校舎などの維持に必要な修繕を行う。",
+      "amount": 19495,
+      "previous": 19495,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "小学校営繕"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "primary-sound",
+      "name": "小学校防音機能復旧事業費",
+      "category": "教育",
+      "description": "小学校の防音機能を保つための設備を更新する。",
+      "amount": 70613,
+      "previous": 55417,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "小学校防音機能",
+        "温度保持設備"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "primary-work",
+      "name": "小学校改修事業費",
+      "category": "教育",
+      "description": "末広小学校と千歳第二小学校を改修する。",
+      "amount": 126108,
+      "previous": 138300,
+      "reason": "前年度は末広小学校の外部改修を設計。今年度は工事を行う。ほかの改修対象校も変わる。",
+      "scope": "事業",
+      "keywords": [
+        "小学校改修",
+        "末広小学校",
+        "千歳第二小学校"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "middle-ict",
+      "name": "中学校ICT機器等整備事業費",
+      "category": "教育",
+      "description": "小中学校ICT機器等整備事業費のうち、中学校の機器更新や通信環境整備にかかる費用。",
+      "amount": 408418,
+      "previous": 84554,
+      "reason": "今年度は教員用端末の更新や勇舞中学校の無線接続機器の追加も計上する。",
+      "scope": "内訳",
+      "keywords": [
+        "中学校ICT機器",
+        "電子黒板",
+        "学習用端末"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=32"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=33"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 33頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "middle-repair",
+      "name": "中学校営繕事業費",
+      "category": "教育",
+      "description": "中学校の校舎などの維持に必要な修繕を行う。",
+      "amount": 10295,
+      "previous": 10295,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "中学校営繕"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 34頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=34"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 32頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=32"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "id": "middle-work",
+      "name": "中学校改修事業費",
+      "category": "教育",
+      "description": "勇舞中学校の校舎内を改修する。校舎増築とは別の事業。",
+      "amount": 20300,
+      "previous": 75661,
+      "reason": "前年度は青葉中学校の受変電設備、今年度は勇舞中学校の校舎内が対象。",
+      "scope": "事業",
+      "keywords": [
+        "中学校改修",
+        "勇舞中学校"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 34頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=34"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 34頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=34"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=35"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "id": "university-equipment",
+      "name": "公立大学法人施設整備事業費",
+      "category": "教育",
+      "description": "公立大学法人の施設・設備の更新に補助する。",
+      "amount": 409151,
+      "previous": 218136,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "公立千歳科学技術大学",
+        "大学施設整備"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 34頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=34"
+        },
+        {
+          "label": "令和7年度予算編成説明資料 PDF 34頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/182/__7_________________.pdf#page=34"
+        },
+        {
+          "label": "令和8年度予算編成説明資料 PDF 35頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "id": "ibusuki",
+      "name": "姉妹都市(指宿市)職員交流派遣経費",
+      "category": "市政・地域",
+      "description": "姉妹都市の鹿児島県指宿市と職員交流を行う。",
+      "amount": 2459,
+      "previous": 1260,
+      "reason": null,
+      "scope": "事業",
+      "keywords": [
+        "指宿市",
+        "姉妹都市"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 12頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "transit-plan",
+      "name": "地域公共交通利用促進事業費",
+      "category": "交通",
+      "description": "公共交通の利用を促進する。",
+      "amount": 27463,
+      "previous": 14618,
+      "reason": "半導体工場の立地表明後の変化を反映するため、令和8年度に期限を迎える交通計画を改訂する。",
+      "scope": "事業",
+      "keywords": [
+        "地域公共交通計画"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 12頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "chip-survey",
+      "name": "半導体サプライチェーン動向調査業務委託料",
+      "category": "産業・観光",
+      "description": "次世代半導体拠点推進事業のうち、企業の用地ニーズや事業化の課題を調べる費用。",
+      "amount": 6745,
+      "previous": 6420,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "半導体サプライチェーン",
+        "産業用地"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 12頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "ainu-training",
+      "name": "アイヌ文化担い手育成",
+      "category": "文化・スポーツ",
+      "description": "アイヌ政策推進関連予算のうち、文化継承の講座を開く費用。",
+      "amount": 4198,
+      "previous": 4157,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "アイヌ文化",
+        "担い手育成"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "ainu-heritage",
+      "name": "アイヌ出土遺物保存処理",
+      "category": "文化・スポーツ",
+      "description": "アイヌ政策推進関連予算のうち、出土した木製品や漆器などの保存に使う費用。",
+      "amount": 2933,
+      "previous": 4963,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "アイヌ文化",
+        "出土遺物"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "exchange-grant",
+      "name": "千歳国際・友好都市交流協会補助金",
+      "category": "暮らし",
+      "description": "国際交流事業のうち、市の国際交流団体への補助金。",
+      "amount": 16419,
+      "previous": 13076,
+      "reason": "外国人住民の孤立や言葉の壁に対応するため、多言語の相談や日本語を学ぶ場を設ける。",
+      "scope": "内訳",
+      "keywords": [
+        "国際・友好都市交流協会",
+        "外国人住民",
+        "日本語"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "water-survey",
+      "name": "水質環境調査業務委託料",
+      "category": "環境",
+      "description": "千歳美々ワールド周辺環境影響調査のうち、河川や地下水の水質を調べる費用。",
+      "amount": 33990,
+      "previous": 32076,
+      "reason": "千歳川で水質を調べる地点を追加する。",
+      "scope": "内訳",
+      "keywords": [
+        "水質環境調査",
+        "美々川",
+        "千歳川"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 13頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "neighborhood-grant",
+      "name": "町内会連合会運営事業補助金",
+      "category": "市政・地域",
+      "description": "町内会育成事業のうち、町内会連合会を通じた活動支援の費用。",
+      "amount": 37622,
+      "previous": 24883,
+      "reason": "世帯当たりの補助単価を290円から500円に上げ、1町内会当たり3万円の定額補助も新設する。",
+      "scope": "内訳",
+      "keywords": [
+        "町内会連合会",
+        "町内会補助金"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 14頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=14"
+        }
+      ]
+    },
+    {
+      "id": "care-plan",
+      "name": "高齢者福祉計画・介護保険事業計画策定経費",
+      "category": "福祉",
+      "description": "高齢者福祉と介護保険の計画を作成する。",
+      "amount": 4915,
+      "previous": 1411,
+      "reason": "現行の計画期間が令和8年度で終わるため、次の計画を作る。",
+      "scope": "事業",
+      "keywords": [
+        "高齢者福祉計画",
+        "介護保険事業計画"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 14頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=14"
+        }
+      ]
+    },
+    {
+      "id": "sign-language",
+      "name": "意思疎通支援事業委託料",
+      "category": "福祉",
+      "description": "地域生活支援事業のうち、意思疎通を支える業務の委託費。",
+      "amount": 15893,
+      "previous": 11156,
+      "reason": "手話通訳の担い手を安定して確保するため、専従の通訳者を正職員とする。",
+      "scope": "内訳",
+      "keywords": [
+        "手話通訳",
+        "意思疎通支援"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "day-care",
+      "name": "障害児通所給付費",
+      "category": "福祉",
+      "description": "障害児給付事業のうち、児童の通所支援等を利用する際の給付。",
+      "amount": 912214,
+      "previous": 867122,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "障害児通所",
+        "障がい児通所"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "child-subsidy",
+      "name": "子ども医療扶助費(子ども医療分)",
+      "category": "子育て",
+      "description": "子ども医療費助成事業のうち、子ども医療分の扶助費。",
+      "amount": 392433,
+      "previous": 340979,
+      "reason": "高校生世代までの原則無料化を令和7年8月に拡大し、令和8年度は12か月分を見込む。",
+      "scope": "内訳",
+      "keywords": [
+        "子ども医療費",
+        "高校生世代"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "nursery-aid",
+      "name": "保育補助者雇上強化事業補助金",
+      "category": "子育て",
+      "description": "保育士等確保支援事業のうち、保育士を補助する人の雇用に対する支援。",
+      "amount": 37269,
+      "previous": 29292,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "保育補助者",
+        "子育て支援員"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 15頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "assistance-aid",
+      "name": "生活保護扶助費",
+      "category": "福祉",
+      "description": "生活保護事業のうち、暮らしに必要な費用を給付する分。",
+      "amount": 2792127,
+      "previous": 2687575,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "生活保護扶助費",
+        "生活保護"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "flu",
+      "name": "高齢者等インフルエンザワクチン予防接種委託料",
+      "category": "保健・医療",
+      "description": "予防接種推進事業のうち、高齢者等のインフルエンザ予防接種にかかる費用。",
+      "amount": 78573,
+      "previous": 54903,
+      "reason": "令和8年10月から75歳以上を対象に高用量ワクチンの定期接種を見込む。",
+      "scope": "内訳",
+      "keywords": [
+        "高用量インフルエンザ",
+        "インフルエンザワクチン"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "pneumonia",
+      "name": "高齢者肺炎球菌ワクチン予防接種委託料",
+      "category": "保健・医療",
+      "description": "予防接種推進事業のうち、高齢者の肺炎球菌予防接種にかかる費用。",
+      "amount": 4984,
+      "previous": 3893,
+      "reason": "接種に用いるワクチンを変更する。",
+      "scope": "内訳",
+      "keywords": [
+        "肺炎球菌ワクチン",
+        "高齢者肺炎球菌"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "postpartum",
+      "name": "産後ケア業務委託料",
+      "category": "子育て",
+      "description": "産前・産後ケア事業のうち、産後ケアの委託費。",
+      "amount": 22072,
+      "previous": 13375,
+      "reason": "宿泊型の導入と、生後4か月以降の乳児を受け入れる事業者への加算を見込む。",
+      "scope": "内訳",
+      "keywords": [
+        "産後ケア",
+        "宿泊型"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "compost",
+      "name": "生ごみ処理機等購入補助金",
+      "category": "環境",
+      "description": "ごみ減量・リサイクル化啓発事業のうち、生ごみ処理機などの購入支援に使う費用。",
+      "amount": 990,
+      "previous": 450,
+      "reason": "生ごみの減量と資源の再利用を進めるため補助を拡大する。",
+      "scope": "内訳",
+      "keywords": [
+        "生ごみ処理機",
+        "生ごみ減量"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 16頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "recycling-grant",
+      "name": "集団資源回収奨励金",
+      "category": "環境",
+      "description": "資源回収事業のうち、町内会などの回収量に応じた奨励金。",
+      "amount": 9900,
+      "previous": 7600,
+      "reason": "物価上昇を考慮し、1キログラム当たりの単価を4円から6円に上げる。",
+      "scope": "内訳",
+      "keywords": [
+        "集団資源回収",
+        "資源回収奨励金"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "name": "地元就職・人材確保支援業務委託料",
+      "category": "産業・観光",
+      "description": "地元就職・人材確保支援事業のうち、就職や定着を支援する業務の委託費。",
+      "amount": 18683,
+      "previous": 14792,
+      "reason": "合同企業説明会や高校生向けの支援に加え、専門家の継続的な支援を始める。",
+      "scope": "内訳",
+      "keywords": [
+        "地元就職",
+        "合同企業説明会"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "farm-grant",
+      "name": "農業振興条例補助金",
+      "category": "農業",
+      "description": "経営安定化対策事業のうち、農業者等の電気牧柵の設置などに対する補助。",
+      "amount": 22021,
+      "previous": 15643,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "農業振興条例",
+        "電気牧柵"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "deer",
+      "name": "有害鳥獣駆除事業補助金",
+      "category": "農業",
+      "description": "有害鳥獣等駆除事業のうち、エゾシカなどによる農業被害を防ぐための補助。",
+      "amount": 1710,
+      "previous": 925,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "有害鳥獣駆除",
+        "エゾシカ"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "new-farm-equipment",
+      "name": "経営発展支援事業補助金",
+      "category": "農業",
+      "description": "新規就農者育成総合対策事業のうち、若手就農者の機械や施設の導入を支援する費用。",
+      "amount": 9375,
+      "previous": 3750,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "新規就農者",
+        "経営発展支援"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "new-farm-capital",
+      "name": "経営開始資金支援金",
+      "category": "農業",
+      "description": "新規就農者育成総合対策事業のうち、新たに農業経営を始める人の資金を支援する費用。",
+      "amount": 7500,
+      "previous": 1500,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "新規就農者",
+        "経営開始資金"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "smart-farm",
+      "name": "スマート農業普及推進助成事業補助金",
+      "category": "農業",
+      "description": "スマート農業普及推進助成事業のうち、衛星を使う自動操舵システムの導入支援に使う費用。",
+      "amount": 6600,
+      "previous": 4800,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "スマート農業",
+        "自動操舵",
+        "GNSS"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 17頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "industry-grant",
+      "name": "工業等振興条例補助金",
+      "category": "産業・観光",
+      "description": "立地企業振興事業のうち、工場等の新増設に伴う投資や雇用への補助。",
+      "amount": 279412,
+      "previous": 408189,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "工業等振興条例",
+        "立地企業"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 18頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "id": "sme-grant",
+      "name": "中小企業対策補助金",
+      "category": "産業・観光",
+      "description": "中小企業対策支援事業のうち、融資の信用保証料を補助する費用。",
+      "amount": 28000,
+      "previous": 20000,
+      "reason": "中小企業振興融資の利用が増えている。",
+      "scope": "内訳",
+      "keywords": [
+        "中小企業対策補助金",
+        "信用保証料"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 19頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "festivals",
+      "name": "各種まつり事業補助金",
+      "category": "産業・観光",
+      "description": "イベント支援事業のうち、市内の祭りや花火大会などに対する補助。",
+      "amount": 18600,
+      "previous": 12800,
+      "reason": "閑散期の観光客を増やすため、支笏湖で行うイルミネーションも支援する。",
+      "scope": "内訳",
+      "keywords": [
+        "各種まつり",
+        "花火大会",
+        "イルミナヒストリア"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 19頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "water-use",
+      "name": "新土地利用可能性検討業務委託料",
+      "category": "都市・住宅",
+      "description": "新土地利用調整業務のうち、水源確保などの検討に使う費用。",
+      "amount": 65072,
+      "previous": 4928,
+      "reason": "半導体産業の集積に伴う水需要の増加を見込み、河川や地下水の利用を検討する。",
+      "scope": "内訳",
+      "keywords": [
+        "新土地利用",
+        "水源確保"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 19頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "japanese",
+      "name": "千歳市外国人児童生徒等就学日本語学習サポート謝礼",
+      "category": "教育",
+      "description": "学校活動支援事業のうち、日本語の学習を支えるボランティアへの謝礼。",
+      "amount": 3058,
+      "previous": 1936,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "外国人児童生徒",
+        "日本語学習",
+        "日本語指導"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 20頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=20"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "英語活動推進事業費",
+      "category": "教育",
+      "description": "小学生の英語の学びを支える。別枠の会計年度任用職員費を含まない。",
+      "amount": 682,
+      "previous": 621,
+      "reason": "小学5・6年生の外国語授業を年45コマから55コマに増やし、ALTを1人増やす計画。",
+      "scope": "事業",
+      "keywords": [
+        "英語活動",
+        "外国語授業",
+        "ALT"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "university",
+      "name": "公立千歳科学技術大学運営費交付金",
+      "category": "教育",
+      "description": "公立大学法人運営事業のうち、大学の運営経費の不足分を補う交付金。",
+      "amount": 1176000,
+      "previous": 1091782,
+      "reason": null,
+      "scope": "内訳",
+      "keywords": [
+        "公立千歳科学技術大学",
+        "大学運営費"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "university-aid",
+      "name": "公立大学法人修学支援事業費交付金",
+      "category": "教育",
+      "description": "公立大学法人修学支援事業のうち、入学金や授業料の減免に充てる交付金。",
+      "amount": 171156,
+      "previous": 75811,
+      "reason": "多子世帯について所得制限が撤廃され、修学支援の対象が広がる。",
+      "scope": "内訳",
+      "keywords": [
+        "大学修学支援",
+        "多子世帯",
+        "授業料減免"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "hospital",
+      "name": "病院事業繰出金",
+      "category": "保健・医療",
+      "description": "一般会計から病院事業への繰り出し。",
+      "amount": 1496364,
+      "previous": 1201507,
+      "reason": "借入金の元金返済や周産期医療にかかる費用などが増える。",
+      "scope": "事業",
+      "keywords": [
+        "病院事業繰出金",
+        "市民病院"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": "水道事業繰出金",
+      "category": "暮らし",
+      "description": "一般会計から水道事業への繰り出し。",
+      "amount": 97631,
+      "previous": 65271,
+      "reason": "美々地区外水道整備に伴う借入金の元金返済などが増える。",
+      "scope": "事業",
+      "keywords": [
+        "水道事業繰出金",
+        "美々地区"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "sewer",
+      "name": "下水道事業繰出金",
+      "category": "暮らし",
+      "description": "一般会計から下水道事業への繰り出し。",
+      "amount": 1140913,
+      "previous": 1064111,
+      "reason": "雨水処理に関する浄化センターの経費などが増える。",
+      "scope": "事業",
+      "keywords": [
+        "下水道事業繰出金",
+        "浄化センター"
+      ],
+      "sources": [
+        {
+          "label": "令和8年度予算編成説明資料 PDF 21頁",
+          "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/846/2026-03.pdf#page=21"
+        }
+      ]
+    }
+  ]
+}
