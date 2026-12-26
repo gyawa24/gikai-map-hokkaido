@@ -93,18 +93,11 @@ export function compare(local,remote) {
   // Never silently match or overwrite a variant. A seat may be reused after elections.
   return {onlyLocal,onlyOfficial,possible};
 }
+import {readOfficial} from './retry.mjs';
 async function read(url,pdf=false) {
-  const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(25000),
-    headers:{'User-Agent':'Chihougikai/1.0 (+https://chihougikai.com/about)'}});
-  requireData(res.ok && res.body,'公式資料を取得できません HTTP '+res.status);
-  const chunks=[];
-  let n=0;
-  for await(const chunk of res.body) {
-    n+=chunk.length;
-    requireData(n<=5*1024*1024,'公式資料の容量上限を超えました');
-    chunks.push(chunk);
-  }
-  return pdf ? Buffer.concat(chunks) : new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks));
+  const bytes=await readOfficial(url,{limit:5*1024*1024,timeout:25000,pace:0,
+    onRetry:({host,attempt,delay})=>console.warn(host+' 名簿を再取得 '+attempt+'回目 '+delay+'ms後')});
+  return pdf ? bytes : new TextDecoder('utf-8',{fatal:true}).decode(bytes);
 }
 export async function audit(city,local,load=read,previous=[]) {
   const [,url] = sources[city];

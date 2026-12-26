@@ -96,7 +96,7 @@ jobs:
           node scripts/council-updates/coverage.mjs
           node scripts/council-updates/sync.mjs --refresh
           node scripts/council-updates/sync.mjs --check
-          git add -- scripts/council-updates/decisions.json data/{chitose,eniwa}/decisions.json site/data/{chitose,eniwa}/decisions.json
+          git add -- scripts/council-updates/decisions.json data/{chitose,eniwa,kitahiroshima,hakodate,tomakomai}/decisions.json site/data/{chitose,eniwa,kitahiroshima,hakodate,tomakomai}/decisions.json
       - name: 本番接続に問題があれば切り替えを禁止
         if: env.MODE != 'check' && steps.auth.outcome != 'success'
         run: exit 1
