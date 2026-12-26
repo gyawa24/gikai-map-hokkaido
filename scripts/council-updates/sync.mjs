@@ -77,7 +77,10 @@ async function main(mode){
     retried=report.retries.length;
     logs.push("照合成功 "+Object.keys(report.status).length+"/"+Object.keys(indexes).length+"市、保留 "+held+"市、再取得 "+retried+"回");
     for(const {host,attempt,delay} of report.retries)logs.push(host+" 再取得 "+attempt+"回目、待機 "+delay+"ms");
-    for(const [city,s] of Object.entries(report.status))logs.push(city+" "+s.checked+"会議確認、直近 "+s.latest);
+    for(const [city,s] of Object.entries(report.status)) {
+      logs.push(city+" "+s.checked+"会議確認、直近 "+s.latest+
+        (s.awaiting?"（"+s.awaiting+"年分の初回掲載待ち）":""));
+    }
     for(const issue of report.issues){
       const clean=issue.replace(/[\r\n%]/g," ").slice(0,360);
       console.warn("::warning::"+clean);
