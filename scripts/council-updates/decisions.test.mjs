@@ -278,3 +278,133 @@ test('一時障害だけ再取得し、失敗した市は次の照合で復帰�
   assert.equal(recovered.rows.length,seed.length+next.length);
   assert.deepEqual((await refresh(recovered.rows,{...nextTime,transport})).rows,recovered.rows);
 });
+
+// 年明けの模擬ケース。公式サイトへのアクセス・掲載用ファイルの変更なし。
+test('日本時間の年越しで当年分未掲載の5市を区別し、前年の全25PDFを照合する',async t=>{
+  const {files,read}=mock(seed), checked=[];
+  // 空の年見出しだけを先に掲載する場合にも前年の結果を点検。
+  for(const root of Object.values(indexes))files.set(root,files.get(root)+'<h2>令和９年</h2>');
+  let when='2026-12-31T14:59:59.999Z';
+  t.mock.method(Date,'now',()=>Date.parse(when));
+  const end=await refresh(seed,{read});
+  assert.deepEqual(end.issues,[]);
+  assert.ok(Object.values(end.status).every(s=>!s.awaiting));
+  when='2026-12-31T15:00:00.000Z';
+  const start=await refresh(seed,{read:async(url,pdf)=>{
+    if(pdf)checked.push(url);
+    return read(url,pdf);
+  }});
+  assert.deepEqual(start.issues,[]);
+  assert.deepEqual(start.rows,seed);
+  assert.equal(Object.keys(start.status).length,5);
+  assert.ok(Object.values(start.status).every(s=>s.awaiting===2027));
+  assert.deepEqual(checked.sort(),seed.map(r=>r.url).sort());
+  assert.equal(checked.length,25);
+});
+test('公表順が異なっても最初の1市だけ1会議を追加し、前年を保持、再実行で重複なし',async()=>{
+  for (const city of Object.keys(indexes)) {
+    const first=next.find(r=>r.city===city);
+    const {read}=mock([first,...seed]);
+    const options={asOf:'2027-03-31',read};
+    const added=await refresh(seed,options);
+    assert.deepEqual(added.issues,[]);
+    assert.equal(added.status[city].awaiting,undefined);
+    assert.equal(Object.values(added.status).filter(s=>s.awaiting===2027).length,4);
+    assert.deepEqual(added.rows.filter(r=>r.year===2026),seed);
+    assert.deepEqual(added.rows.filter(r=>r.year===2027),[first]);
+    assert.deepEqual((await refresh(added.rows,options)).rows,added.rows);
+    const vanished=await refresh(added.rows,{asOf:'2027-03-31',read:mock(seed).read});
+    assert.equal(vanished.issues.length,1);
+    assert.ok(vanished.issues[0].startsWith(city+' '));
+    assert.match(vanished.issues[0],/消えました/);
+    assert.deepEqual(vanished.rows,added.rows);
+  }
+});
+test('前年の欠落、変更、PDFの消失を年初の掲載待ちとして通過させない',async()=>{
+  for(const city of Object.keys(indexes)) {
+    const item=seed.find(r=>r.city===city);
+    const missing=mock(seed.filter(r=>r!==item));
+    const pdf=mock(seed);
+    pdf.files.delete(item.url);
+    for(const {read} of [missing,pdf]) {
+      const r=await refresh(seed,{asOf:'2027-01-01',read});
+      assert.equal(r.issues.length,1);
+      assert.ok(r.issues[0].startsWith(city+' '));
+      assert.equal(r.status[city],undefined);
+      assert.deepEqual(r.rows,seed);
+    }
+  }
+  for(const city of ['chitose','eniwa']){
+    const item=seed.find(r=>r.city===city);
+    const {read}=mock(seed.map(r=>r===item?{...r,url:new URL('replacement.pdf',item.url).href}:r));
+    const r=await refresh(seed,{asOf:'2027-01-01',read});
+    assert.match(r.issues[0],/参照先/);
+    assert.deepEqual(r.rows,seed);
+  }
+});
+test('当年の見出し未リンク・初回のPDF欠落は前年度の確認成功で隠さない',async()=>{
+  for(const [city,text] of Object.entries({
+    chitose:'令和９年第１回臨時会', eniwa:'令和９年恵庭市議会定例会・臨時会の会議結果',
+    kitahiroshima:'令和９年第１回臨時会の結果', hakodate:'令和９年第１回臨時会',
+    tomakomai:'第22回臨時会 令和９年１月４日（月）'
+  })) {
+    const first=next.find(r=>r.city===city);
+    const noLink=mock(seed), root=indexes[city];
+    noLink.files.set(root,noLink.files.get(root)+'<li>'+text+'</li>');
+    const noPdf=mock([first,...seed]);
+    noPdf.files.delete(first.url);
+    for (const {read} of [noLink,noPdf]) {
+      const r=await refresh(seed,{asOf:'2027-03-31',read});
+      assert.equal(r.issues.length,1,city);
+      assert.ok(r.issues[0].startsWith(city+' '));
+      assert.equal(r.status[city],undefined);
+      assert.deepEqual(r.rows,seed);
+    }
+  }
+});
+test('3月末で掲載待ちを終了。4月以降も当年分が無い3市は従来どおり保留',async()=>{
+  const {read}=mock(seed);
+  const last=await refresh(seed,{asOf:'2027-03-31',read});
+  assert.deepEqual(last.issues,[]);
+  assert.ok(Object.values(last.status).every(s=>s.awaiting===2027));
+  const april=await refresh(seed,{asOf:'2027-04-01',read});
+  assert.deepEqual(april.issues.map(s=>s.split(' ')[0]),['kitahiroshima','hakodate','tomakomai']);
+  assert.ok(april.issues.every(s=>s.includes('当年')));
+  assert.deepEqual(april.rows,seed);
+  const stale=await refresh(seed,{asOf:'2028-01-01',read});
+  assert.equal(stale.issues.length,5);
+  assert.deepEqual(stale.rows,seed);
+});
+test('1月に臨時会が先行しても同じ年の第1回定例会と混ざらず、苫小牧は通算22→23',async()=>{
+  const extra=(row)=>({...row,number:1,kind:'臨時会',month:1,title:'令和9年第1回臨時会',
+    source:row.city==='eniwa'?row.source:row.source.replace('2027.html','special2027.html'),
+    url:row.url.replace('2027.pdf','special2027.pdf')});
+  const first=[extra(next[0]),extra(next[1]),next[2],{
+    ...futureHak,kind:'臨時会',month:1,title:'令和9年第1回臨時会',
+    source:futureHak.source.replace('202703','202701'),
+    url:futureHak.url.replaceAll('202703','202701')
+  },futureTom];
+  const regular=[next[0],next[1],next[3],futureHak,{
+    ...futureTom,kind:'定例会',number:23,month:3,title:'令和9年第23回定例会',
+    url:futureTom.url.replace('202701','202703')
+  }];
+  const jan=await refresh(seed,{asOf:'2027-01-31',read:mock([...first,...seed]).read});
+  assert.deepEqual(jan.issues,[]);
+  assert.equal(jan.rows.length,30);
+  const request={asOf:'2027-03-31',read:mock([...regular,...first,...seed]).read};
+  const march=await refresh(jan.rows,request);
+  assert.deepEqual(march.issues,[]);
+  assert.equal(march.rows.length,35);
+  for (const city of Object.keys(indexes)){
+    assert.deepEqual(march.rows.filter(r=>r.city===city && r.year===2027).map(r=>[r.kind,r.number]),
+      [['定例会',city==='tomakomai'?23:1],['臨時会',city==='tomakomai'?22:1]]);
+  }
+  assert.deepEqual((await refresh(march.rows,request)).rows,march.rows);
+});
+test('1月時点で3月会議の結果が見えた場合、月だけを表示する市でも掲載を保留',async()=>{
+  const {read}=mock([...next.slice(0,2),...seed]);
+  const r=await refresh(seed,{asOf:'2027-01-01',read});
+  assert.deepEqual(r.issues.map(i=>i.split(' ')[0]),['chitose','eniwa']);
+  assert.ok(r.issues.every(i=>i.includes('未来')));
+  assert.deepEqual(r.rows,seed);
+});

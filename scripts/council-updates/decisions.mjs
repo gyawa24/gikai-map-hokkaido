@@ -13,7 +13,25 @@ const key = r => [r.city, r.year, r.kind, r.number].join('/');
 const title = r => '令和' + (r.year - 2018) + '年第' + r.number + '回' + r.kind;
 const sort = (a,b) => a.city.localeCompare(b.city) || b.year-a.year || b.month-a.month ||
   b.number-a.number || a.kind.localeCompare(b.kind);
-const yearJST = () => new Date(Date.now() + 9 * 3600000).getUTCFullYear();
+const todayJST = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+
+// 当年の会議がまだない1〜3月も、前年分は掲載済みの会議とPDFを全件照合する。
+// 年だけの見出しは許容するが、当年の会議名を検出して取得できない場合は保留する。
+function openingQuarter(year,asOf) {
+  return year>START && asOf>=year+'-01-01' && asOf<=year+'-03-31';
+}
+function checkFirstListing(city,year,asOf,entries,html) {
+  if (entries.some(r=>r.year===year)) return;
+  if (!openingQuarter(year,asOf)) {
+    if (['chitose','eniwa'].includes(city)) return; // この2市は従来から前年のみの掲載も許容
+    throw Error('当年の議決結果を確認できません');
+  }
+  const label='(?:令和'+(year-2018)+'年|'+year+'年)';
+  const name='(?:定例会|臨時会)';
+  const meetingTitle=new RegExp(label+'(?:[(]'+year+'年[)])?(?:(?:千歳|恵庭|北広島|函館|苫小牧)市議会)?(?:第[0-9]+回?)?'+name+
+    '|第[0-9]+回'+name+label+'[0-9]+月');
+  ensure(!meetingTitle.test(pageText(html)), '当年の会議名に対応する資料が未取得');
+}
 
 function ensure(ok, msg) {
   if (!ok) throw new Error(msg);
@@ -103,8 +121,8 @@ async function scanHakodate(year,read,asOf) {
   for (const m of pageText(html).matchAll(/令和(\d+)年第\d+回(?:定例会|臨時会)/g)) {
     if (+m[1]+2018>=since) ensure(pages.has(m[0]),'函館市の結果ページ未取得');
   }
-  ensure(pages.size>0 && pages.size<=48 && [...pages.values()].some(r=>r.year===year),
-    '函館市の当年の議決結果を確認できません');
+  ensure(pages.size>0 && pages.size<=48,'函館市の公式一覧の件数異常');
+  checkFirstListing(city,year,asOf,[...pages.values()],html);
   const result=[];
   for (const [name,s] of pages) {
     const doc=await read(s.source);
@@ -167,8 +185,8 @@ async function scanTomakomai(year,read,asOf) {
     if (file && +file[1]>=since && label.includes('議決結果'))
       ensure(result.some(r=>r.url===official(city,href)), '苫小牧市の結果表に対応する会期が不明');
   }
-  ensure(result.length>0 && result.length<=48 && result.some(r=>r.year===year),
-    '苫小牧市の当年の議決結果を確認できません');
+  ensure(result.length>0 && result.length<=48,'苫小牧市の公式一覧の件数異常');
+  checkFirstListing(city,year,asOf,result,html);
   return result;
 }
 
@@ -258,8 +276,8 @@ async function scanKitahiroshima(year,read,asOf) {
   for (const m of pageText(html).matchAll(/令和(\d+)年第\d+回(?:定例会|臨時会)の結果/g)) {
     if (+m[1]+2018>=since) ensure(pages.has(m[0].slice(0,-3)),'北広島市の結果ページに未取得の会議があります');
   }
-  ensure(pages.size>0 && pages.size<=48 && [...pages.values()].some(r=>r.year===year),
-    '北広島市の当年の議決結果を確認できません');
+  ensure(pages.size>0 && pages.size<=48,'北広島市の公式一覧の件数異常');
+  checkFirstListing(city,year,asOf,[...pages.values()],html);
   const rows=[];
   for (const session of pages.values()) {
     const {source} = session;
@@ -294,7 +312,8 @@ async function scan(city, year, read, asOf) {
   const pages = new Map(), found = new Map();
   // Retain past years in the JSON even when an official site archives them.
   const since = Math.max(year-1,START);
-  for (const {href,label} of anchors(await read(root))) {
+  const html=await read(root);
+  for (const {href,label} of anchors(html)) {
     const session = city === 'chitose' ? meeting(label) : null;
     const en = city === 'eniwa' && label.match(/令和(\d{1,2})年.*(?:会議結果|定例会.*結果)/);
     if (!session && !en) continue;
@@ -314,17 +333,21 @@ async function scan(city, year, read, asOf) {
       ensure(parsed && parsed.year === y && (!session || key({...parsed,city}) === key({...session,city})),
         '会議番号または年を確認できません '+source);
       const r = {city,...(session || parsed)};
+      if (r.year===Number(asOf.slice(0,4))) {
+        ensure(r.month<=Number(asOf.slice(5,7)), '未来の会議の結果は保留 '+key(r));
+      }
       const item = {...r,title:title(r),source,url:official(city,href,source)};
       unique(found,key(r),item);
       count++;
     }
     ensure(count, '議決結果PDFなし '+source);
   }
-  return [...found.values()];
+  const rows=[...found.values()];
+  checkFirstListing(city,year,asOf,rows,html);
+  return rows;
 }
 
-export async function refresh(previous, {year = yearJST(), read, transport={},
-  asOf = new Date(Date.now()+9*3600000).toISOString().slice(0,10)} = {}) {
+export async function refresh(previous, {asOf=todayJST(), year=Number(asOf.slice(0,4)), read, transport={}} = {}) {
   validate(previous);
   const issues = [], status = {}, retries = [];
   read ??= (url,pdf)=>get(url,pdf,{...transport,onRetry:r=>retries.push(r)});
@@ -336,7 +359,9 @@ export async function refresh(previous, {year = yearJST(), read, transport={},
       const old = previous.filter(r=>r.city===city);
       const missing = old.filter(r => r.year >= year-1 && !current.has(key(r)));
       ensure(!missing.length, '公表済みの会議が一覧から消えました '+missing.map(key).join(', '));
-      if (['kitahiroshima','hakodate','tomakomai'].includes(city)) {
+      const waiting=openingQuarter(year,asOf) && !online.some(r=>r.year===year);
+      if (waiting) ensure(old.some(r=>r.year===year-1), '前年の台帳がないため照合できません');
+      if (waiting || ['kitahiroshima','hakodate','tomakomai'].includes(city)) {
         for (const r of old) {
           const candidate = current.get(key(r));
           if (candidate) ensure(candidate.month===r.month && candidate.source===r.source && candidate.url===r.url,
@@ -348,6 +373,7 @@ export async function refresh(previous, {year = yearJST(), read, transport={},
       for (const r of online) await read(r.url,true);
       rows = rows.filter(r=>r.city!==city).concat(merged);
       status[city] = {checked:online.length, count:merged.length, latest:merged.slice().sort(sort)[0].title};
+      if (waiting) status[city].awaiting=year;
     } catch (e) {
       issues.push(city+' 更新保留・既存分を維持 '+e.message);
     }
