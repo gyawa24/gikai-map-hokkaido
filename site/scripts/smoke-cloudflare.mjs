@@ -196,6 +196,21 @@ const smokeCases = [
     status: 200,
     bodyIncludes: expectedRawUrl("public/budgets/chitose/2026/"),
   },
+  ...(process.env.MODE === "shimizu" ? [{
+    label: "清水町の開催情報は本文へのリンクと分離して表示",
+    path: "/shimizu/minutes",
+    status: 200,
+    bodyCheck(body) {
+      const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+      const panel = html.match(/<details\b[^>]*\bid="meeting-facts"[^>]*>([\s\S]*?)<\/details>/u)?.[1] ?? "";
+      assert((panel.match(/<li\b/gu) ?? []).length === 14, "清水町の開催情報が14会議ではありません");
+      assert((panel.match(/<time\b/gu) ?? []).length === 27, "清水町の開催日が27日分ではありません");
+      for (const label of ["開催日のみ掲載している会議", "令和8年第8回臨時会", "2026年11月27日"]) {
+        assert(panel.includes(label), "清水町の開催情報に表示がありません " + label);
+      }
+      assert(!/<a\b|\bhref\s*=/iu.test(panel), "開催情報に意図しないリンクがあります");
+    },
+  }] : []),
   {
     label: "dynamic minutes list",
     path: "/chitose/minutes",
@@ -205,6 +220,7 @@ const smokeCases = [
       "<title>ページが見つかりません",
       "noindex, nofollow",
       "NEXT_HTTP_ERROR_FALLBACK;404",
+      ...(process.env.MODE === "shimizu" ? ['id="meeting-facts"'] : []),
     ],
   },
   {

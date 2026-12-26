@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: auto は検証済み新着を公開、check は照合のみ、rebuild は新着なしでも再構築
+        description: auto は検証済み新着を公開、check は照合のみ、rebuild は新着なしでも再構築、shimizu は清水町開催情報の初回公開のみ
         type: choice
-        options: [auto, check, rebuild]
+        options: [auto, check, rebuild, shimizu]
         default: auto
         required: true
 
@@ -40,6 +40,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: ${{ inputs.mode == 'shimizu' && 2 || 1 }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.14.0'
@@ -56,6 +57,36 @@ jobs:
           node --test scripts/daily-minutes/*.test.mjs scripts/tests/dnp-question-blocks.test.mjs
           node site/scripts/build-city-capabilities.mjs
           git diff --exit-code --stat
+      - name: 清水町の開催情報だけを公開するため配信元と差分を限定
+        id: shimizu
+        if: env.MODE == 'shimizu'
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          # 前回の本番配信と同じ site・data を持つ、今回の審査基準からの1変更だけを許可する。
+          test "$(git rev-parse HEAD^1)" = 1ba972c187529c8455e6c68f1d8155d1c7fba5a5
+          git diff --exit-code --stat HEAD --
+          git diff --name-only --no-renames HEAD^1 HEAD -- > "$RUNNER_TEMP/shimizu.list"
+          diff -u - "$RUNNER_TEMP/shimizu.list" <<'FILES'
+          .github/workflows/daily-minutes.yml
+          data/shimizu/meeting-facts.json
+          scripts/daily-minutes/README.md
+          scripts/daily-minutes/shimizu_facts.py
+          scripts/daily-minutes/test_shimizu_facts.py
+          site/data/news.json
+          site/data/shimizu/meeting-facts.json
+          site/scripts/smoke-cloudflare.mjs
+          site/src/app/[city]/minutes/page.tsx
+          site/src/components/MeetingFacts.tsx
+          FILES
+          while IFS= read -r path; do
+            [[ -f "$path" && ! -L "$path" ]] || exit 1
+          done < "$RUNNER_TEMP/shimizu.list"
+          cmp data/shimizu/meeting-facts.json site/data/shimizu/meeting-facts.json
+          test "$(git hash-object data/shimizu/meeting-facts.json)" = 7ae6577188cca996dfde935dd4085a79da979bff
+          git show HEAD^1:site/data/news.json > "$RUNNER_TEMP/news-before.json"
+          jq -e --slurpfile before "$RUNNER_TEMP/news-before.json" \
+            '.[1:] == $before[0] and (.[0].title | contains("清水町"))' site/data/news.json >/dev/null
+          echo "清水町の開催情報のみ（14会議）。他の議会の新着取得・同期を省略。" >> "$GITHUB_STEP_SUMMARY"
       - name: 本番への読み取りと配信中の版を確認
         id: auth
         if: env.MODE != 'check'
@@ -66,11 +97,12 @@ jobs:
         run: node scripts/daily-minutes/production.mjs
       - name: 公式一覧・新着の二重取得と照合
         id: fetch
+        if: env.MODE != 'shimizu'
         run: |
           python -B scripts/daily-minutes/fetch.py --output "$RUNNER_TEMP/minutes"
           node scripts/daily-minutes/ingest.mjs --input "$RUNNER_TEMP/minutes"
       - name: 件数と保留した議会の記録
-        if: always() && steps.fetch.outcome != 'skipped'
+        if: always() && env.MODE != 'shimizu' && steps.fetch.outcome != 'skipped'
         id: plan
         run: |
           file="$RUNNER_TEMP/minutes/changes.json"
@@ -87,21 +119,27 @@ jobs:
             echo "publish=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: 会議録・発言・議員別活動の照合と更新範囲の検査
-        if: steps.plan.outputs.count != '0'
+        if: env.MODE != 'shimizu' && steps.plan.outputs.count != '0'
         run: node scripts/daily-minutes/prepare.mjs --input "$RUNNER_TEMP/minutes"
       - name: 名簿・収録の空白・政策の続報を点検し、公式の議決結果表を同期
         id: councils
+        if: env.MODE != 'shimizu'
         run: |
           node scripts/council-updates/roster.mjs
           node scripts/council-updates/coverage.mjs
           node scripts/council-updates/sync.mjs --refresh
           node scripts/council-updates/sync.mjs --check
           git add -- scripts/council-updates/decisions.json data/{chitose,eniwa,kitahiroshima,hakodate,tomakomai}/decisions.json site/data/{chitose,eniwa,kitahiroshima,hakodate,tomakomai}/decisions.json
+      - name: 清水町の開催情報を二重照合（報告のみ）
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python -B scripts/daily-minutes/shimizu_facts.py
       - name: 本番接続に問題があれば切り替えを禁止
         if: env.MODE != 'check' && steps.auth.outcome != 'success'
         run: exit 1
       - name: 検証済みの更新を候補ブランチに保存
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -117,7 +155,7 @@ jobs:
           fi
           echo "GIKAI_REPO_BRANCH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: 検索・全会議録・ローカル版の検証と公開予行
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success')
         run: |
           npm ci --prefix site --no-fund --no-audit
           node site/scripts/build-city-capabilities.mjs
@@ -126,7 +164,7 @@ jobs:
           npm --prefix site run cf:preflight
           git diff --exit-code --stat
       - name: 固定プレビューの検査と本番の切り替え
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.shimizu.outcome == 'success')
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

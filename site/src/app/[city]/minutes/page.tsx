@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import type { MinutesIndexItem, MinutesEnriched } from "@/types/minutes";
 import MinutesIndexClient from "@/components/MinutesIndexClient";
 import MinutesSourceLink from "@/components/MinutesSourceLink";
+import { MeetingFacts, additionalMeetings } from "@/components/MeetingFacts";
 import { hasCityCapability } from "@/lib/cityCapabilities";
 import { getMunicipality } from "@/lib/municipalities";
 import { getCityTopics } from "@/lib/cityTopics";
@@ -172,6 +173,7 @@ export default async function CityMinutesPage({
   const lastMeeting = latestKnownMeetingDate(items);
   const period = firstYear && lastYear ? firstYear === lastYear ? `${firstYear}年` : `${firstYear}〜${lastYear}年` : "";
   const restrictedNote = municipality.minutes_access_note;
+  const facts = indexFailed || restricted ? [] : additionalMeetings(city, items);
   const breadcrumb = buildBreadcrumbList([
     { name: "地方議会ドットコム", path: "/" },
     { name: `${cityName}議会`, path: `/${city}` },
@@ -214,9 +216,11 @@ export default async function CityMinutesPage({
             {period && `${period} · `}{items.length}会議を{restricted ? "一覧に掲載" : "収録"}。未収録の会議もあります。
           </p>
         )}
-        {lastMeeting && <p className="my-1 text-sm text-[#4A5568]">一覧で確認できる直近の開催日　{lastMeeting}</p>}
-        <MinutesSourceLink source={officialSource} />
+        {lastMeeting && <p className="my-1 text-sm text-[#4A5568]">{facts.length ? "本文を収録した会議の直近の開催日" : "一覧で確認できる直近の開催日"}　{lastMeeting}</p>}
+        {(!facts.length || officialSource) && <MinutesSourceLink source={officialSource} />}
       </section>
+
+      {facts.length > 0 && <MeetingFacts rows={facts} />}
 
       {finder && (
         <section className="mb-4 rounded-xl border border-[#CBD5E0] bg-white px-4 py-3">
