@@ -1,0 +1,189 @@
+{
+  "votes": {
+    "令和8年第4回定例会": {
+      "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/007/104/giketu12.pdf",
+      "sha256": "dbc251bd2d37378001e684220b11aa0ef7b2c0f7ccda643206c0b0dc6f0442c9",
+      "start": "2026-12-01",
+      "end": "2026-12-14",
+      "entries": [
+        {
+          "year": 2026,
+          "kind": "supplement",
+          "number": 5,
+          "bill": 1,
+          "date": "2026-12-08",
+          "page": 1
+        },
+        {
+          "year": 2026,
+          "kind": "supplement",
+          "number": 6,
+          "bill": 36,
+          "date": "2026-12-14",
+          "page": 3
+        }
+      ]
+    },
+    "令和8年第3回定例会": {
+      "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/007/031/r8.3.pdf",
+      "sha256": "2509b9dfef356793d16a5340ab9a583e78324a1c95f544fb3080d1cdbaa12829",
+      "start": "2026-09-17",
+      "end": "2026-10-16",
+      "entries": [
+        {
+          "year": 2025,
+          "kind": "settlement",
+          "number": 0,
+          "bill": 1,
+          "date": "2026-10-16",
+          "page": 1
+        },
+        {
+          "year": 2026,
+          "kind": "supplement",
+          "number": 4,
+          "bill": 1,
+          "date": "2026-09-29",
+          "page": 2
+        }
+      ]
+    },
+    "令和8年第2回定例会": {
+      "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/006/811/niteigiketu.pdf",
+      "sha256": "71f803cfa466c64052b60f8d955d90bbd4e04be8cd5cef82764c380f136d7f2e",
+      "start": "2026-06-01",
+      "end": "2026-06-16",
+      "entries": [
+        {
+          "year": 2026,
+          "kind": "supplement",
+          "number": 2,
+          "bill": 1,
+          "date": "2026-06-08",
+          "page": 1
+        },
+        {
+          "year": 2026,
+          "kind": "supplement",
+          "number": 3,
+          "bill": 23,
+          "date": "2026-06-16",
+          "page": 2
+        }
+      ]
+    },
+    "令和8年第1回定例会": {
+      "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/006/625/giketu.pdf",
+      "sha256": "2f9ea038ba2a98e4aa1f9d6114dc2e4fd19fbb0a97eddc8b190a6e5643b895b7",
+      "start": "2026-03-02",
+      "end": "2026-03-26",
+      "entries": [
+        {
+          "year": 2025,
+          "kind": "supplement",
+          "number": 7,
+          "bill": 1,
+          "date": "2026-03-09",
+          "page": 1
+        },
+        {
+          "year": 2026,
+          "kind": "initial",
+          "number": 0,
+          "bill": 8,
+          "date": "2026-03-26",
+          "page": 2
+        },
+        {
+          "year": 2025,
+          "kind": "supplement",
+          "number": 8,
+          "bill": 34,
+          "date": "2026-03-26",
+          "page": 3
+        },
+        {
+          "year": 2026,
+          "kind": "supplement",
+          "number": 1,
+          "bill": 35,
+          "date": "2026-03-26",
+          "page": 3
+        }
+      ]
+    },
+    "令和7年第4回定例会": {
+      "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/906/2r7_4___________.pdf",
+      "sha256": "e1e39b373be92ca5747548252ded7880e2c1f2ee38c21d546abb2c38addc5652",
+      "start": "2025-12-01",
+      "end": "2025-12-12",
+      "entries": [
+        {
+          "year": 2025,
+          "kind": "supplement",
+          "number": 3,
+          "bill": 1,
+          "date": "2025-12-08",
+          "page": 1
+        },
+        {
+          "year": 2025,
+          "kind": "supplement",
+          "number": 4,
+          "bill": 19,
+          "date": "2025-12-12",
+          "page": 2
+        }
+      ]
+    },
+    "令和7年第3回定例会": {
+      "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/902/3r7_3___________.pdf",
+      "sha256": "8deac59b085114b4035013d968d17e6f0a157246b8718469db0cc0ed54c4b211",
+      "start": "2025-09-18",
+      "end": "2025-10-16",
+      "entries": [
+        {
+          "year": 2025,
+          "kind": "supplement",
+          "number": 2,
+          "bill": 1,
+          "date": "2025-09-29",
+          "page": 2
+        }
+      ]
+    },
+    "令和7年第2回定例会": {
+      "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/005/896/r7_2______.pdf",
+      "sha256": "c9baa86b97a276435291ebe74737c0deb43d5dc0777b71354c6c7f8da67b7095",
+      "start": "2025-06-27",
+      "end": "2025-07-14",
+      "entries": [
+        {
+          "year": 2025,
+          "kind": "supplement",
+          "number": 1,
+          "bill": 1,
+          "date": "2025-07-08",
+          "page": 1
+        }
+      ]
+    },
+    "令和7年第1回定例会": {
+      "url": "https://www.city.chitose.lg.jp/_res/projects/default_project/_page_/001/004/307/r7_1__________.pdf",
+      "sha256": "364dee3afb5b090ed109e9c73797275241a189b64ea0e8d4ab1b3d08b5b117e0",
+      "start": "2025-03-03",
+      "end": "2025-03-26",
+      "entries": [
+        {
+          "year": 2025,
+          "kind": "initial",
+          "number": 0,
+          "bill": 8,
+          "date": "2025-03-26",
+          "page": 2
+        }
+      ]
+    }
+  },
+  "automatic": []
+}

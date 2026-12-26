@@ -31,7 +31,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     title: `${cityName}の予算書`,
     description: getBudgetProjects(city)
-      ? `${cityName}の主な事業の当初予算、前年度からの増減、関連する議会の質問と答弁を探せます。予算書の原本も検索できます。`
+      ? `${cityName}の主な事業について、当初予算、補正による増減、決算額、前年度比や議会の質問と答弁を確認できます。予算書の原本も検索できます。`
       : `${cityName}の予算書をページ単位で検索・閲覧できます。`,
     path: `/${city}/budgets`,
   });
@@ -59,7 +59,7 @@ export default async function BudgetsPage({
     <div className={collection ? "mx-auto max-w-5xl" : "mx-auto max-w-3xl"}>
       <JsonLd data={breadcrumb} />
       <MaterialHeading municipality={municipality} title={`${cityName}の予算書`}>
-        {collection ? "主な事業の当初予算、前年度からの増減、議会での質問や答弁を調べられます。" : "年度を選ぶと、予算書の中を検索し、原本画像を読めます。"}
+        {collection ? "事業ごとに当初予算・補正予算・決算を年度別にたどれます。前年度比や、関連する議会の質問・答弁も確認できます。" : "年度を選ぶと、予算書の中を検索し、原本画像を読めます。"}
       </MaterialHeading>
       {collection && (
         <>

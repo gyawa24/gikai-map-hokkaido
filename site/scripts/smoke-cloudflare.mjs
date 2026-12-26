@@ -198,7 +198,9 @@ const smokeCases = [
       const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
       for (const label of ['id="projects"', 'id="project-2026-school-center"', "事業から探す",
         "給食センター費", "10億6,059万3,000円", "6,417万円増", "1食分の食材費", "予算書の原本を読む",
-        "地方議会ドットコム（冬）", "2026-03.pdf#page=21"]) {
+        "地方議会ドットコム（冬）", "2026-03.pdf#page=21", "当初予算から決算まで",
+        "同じ年度で3段階", "一般会計の補正予算の議決結果", "3,021万円増", "10億1,133万2,326円",
+        "10億2,663万3,000円", "r7_____.pdf#page=356", "r8.3.pdf#page=1"]) {
         assert(html.includes(label), "千歳市の予算表示を確認できません " + label);
       }
       assert(/href="\/chitose\/minutes\/\d+\/records\/\d+#minute-\d+-\d+"/u.test(html), "関連発言へのリンクがありません");
@@ -210,7 +212,7 @@ const smokeCases = [
     path: "/eniwa/budgets",
     status: 200,
     bodyIncludes: ["恵庭市の予算書", "/eniwa/budgets/2026"],
-    bodyExcludes: ['id="projects"', "project-2026-school-center"],
+    bodyExcludes: ['id="projects"', "project-2026-school-center", "当初予算から決算まで"],
   },
   {
     label: "budget page with remote images",

@@ -2,26 +2,16 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import type { BudgetCollection, BudgetDiscussion, BudgetProject } from "@/lib/budget-projects";
 import MinutesSourceLink from "./MinutesSourceLink";
+import BudgetProjectsTracking, { coverage, yen } from "./BudgetProjectsTracking";
 import { useToast } from "./Toast";
 
 const link = "inline-flex min-h-11 items-center text-sm font-semibold text-[#2A5298] underline underline-offset-4 hover:text-[#1B3A6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5298]";
-
-function yen(thousands: number) {
-  const oku = Math.floor(thousands / 100_000);
-  const man = Math.floor(thousands / 10) % 10_000;
-  const remainder = (thousands % 10) * 1_000;
-  return [
-    oku ? oku.toLocaleString("ja-JP") + "億" : "",
-    man ? man.toLocaleString("ja-JP") + "万" : "",
-    remainder || !thousands ? remainder.toLocaleString("ja-JP") : "",
-  ].join("") + "円";
-}
 
 function change(amount: number, previous: number | null) {
   if (previous === null) return "前年度額は未掲載";
   const diff = amount - previous;
   if (!diff) return "前年度と同額";
-  const value = yen(Math.abs(diff)) + (diff > 0 ? "増" : "減");
+  const value = yen(Math.abs(diff) * 1_000) + (diff > 0 ? "増" : "減");
   if (!previous) return value;
   const percent = Math.abs(diff) / previous * 100;
   return value + "（" + (percent < 0.05 ? "0.1%未満" : percent.toFixed(1) + "%") + "）";
@@ -96,12 +86,16 @@ type Props = {
   item: BudgetProject;
   discussion?: BudgetDiscussion;
   fees?: BudgetCollection["fees"];
+  tracking?: BudgetCollection["tracking"];
 };
 
-export default function BudgetProjectsItem({ city, year, item, discussion, fees }: Props) {
+export default function BudgetProjectsItem({ city, year, item, discussion, fees, tracking }: Props) {
   const toast = useToast();
   const id = `project-${year}-${item.id}`;
   const changeLabel = change(item.amount, item.previous);
+  const rows = tracking?.projects[item.id];
+  const { amended, settled, complete } = coverage(rows);
+  const coverageLabel = complete ? "同じ年度で3段階" : amended && settled ? "補正額・決算額あり" : amended ? "補正額あり" : "決算額あり";
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.origin + window.location.pathname + "#" + id);
@@ -120,32 +114,43 @@ export default function BudgetProjectsItem({ city, year, item, discussion, fees 
             <span className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#4A5568]">
               <span className="rounded border border-[#CBD5E0] bg-[#F4F6F9] px-2 py-0.5 text-xs font-medium">{item.category}</span>
               {item.scope === "目" ? "予算科目の合計" : item.scope}
+              {(amended || settled) && (
+                <span className="font-semibold text-[#2A5298]">{coverageLabel}</span>
+              )}
               {fees && <span className="font-semibold text-[#2A5298]">学年別の負担額あり</span>}
               {!!discussion?.items.length && <span className="text-[#2A5298]">関連発言あり</span>}
             </span>
             <span className="block text-lg font-bold leading-snug text-[#1A202C]">{item.name}</span>
           </span>
           <span className="sm:text-right">
-            <span className="block text-lg font-bold leading-snug text-[#1B3A6B]">{yen(item.amount)}</span>
+            <span className="block text-lg font-bold leading-snug text-[#1B3A6B]">
+              {tracking && <span className="mr-2 inline-block text-sm font-medium">{year}年度当初</span>}
+              {yen(item.amount * 1_000)}
+            </span>
             <span className="block text-sm text-[#4A5568]">{changeLabel}</span>
           </span>
         </span>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-5 w-5 shrink-0 text-[#2A5298] group-open:rotate-180"><path d="M4 7l6 6 6-6"/></svg>
       </summary>
       <div className="grid gap-4 p-4 [overflow-wrap:anywhere] sm:grid-cols-2 sm:gap-6 sm:p-5">
+        <p className="leading-relaxed sm:col-span-2">{item.description}</p>
+        {tracking && rows?.length ? <BudgetProjectsTracking years={tracking.years} rows={rows} /> : null}
         <div className="min-w-0">
-          <h3 className="mb-2 font-bold text-[#1B3A6B]">予算の内容</h3>
-          <p className="leading-relaxed">{item.description}</p>
-          <dl className="my-3 rounded-lg bg-[#F4F6F9] px-3 py-2 text-sm">
-            <div className="flex flex-wrap justify-between gap-x-2 py-1"><dt>{year}年度当初</dt><dd className="font-semibold">{yen(item.amount)}</dd></div>
-            <div className="flex flex-wrap justify-between gap-x-2 py-1"><dt>{year - 1}年度当初</dt><dd>{item.previous === null ? "未掲載" : yen(item.previous)}</dd></div>
-            {item.previous !== null && <div className="flex flex-wrap justify-between gap-x-2 border-t border-[#CBD5E0] py-1"><dt>前年度比</dt><dd>{changeLabel}</dd></div>}
-          </dl>
-          {item.reason && <><h3 className="mb-1 font-bold text-[#1B3A6B]">増減の理由</h3><p className="leading-relaxed">{item.reason}</p></>}
+          <h3 className="mb-2 font-bold text-[#1B3A6B]">当初予算の前年度比</h3>
+          {rows?.length ? (
+            <p>{changeLabel}</p>
+          ) : (
+            <dl className="my-3 rounded-lg bg-[#F4F6F9] px-3 py-2 text-sm">
+              <div className="flex flex-wrap justify-between gap-x-2 py-1"><dt>{year}年度当初</dt><dd className="font-semibold">{yen(item.amount * 1_000)}</dd></div>
+              <div className="flex flex-wrap justify-between gap-x-2 py-1"><dt>{year - 1}年度当初</dt><dd>{item.previous === null ? "未掲載" : yen(item.previous * 1_000)}</dd></div>
+              {item.previous !== null && <div className="flex flex-wrap justify-between gap-x-2 border-t border-[#CBD5E0] py-1"><dt>前年度比</dt><dd>{changeLabel}</dd></div>}
+            </dl>
+          )}
+          {item.reason && <p className="leading-relaxed">{item.reason}</p>}
           {!item.reason && item.previous !== null && item.previous !== item.amount && (
             <p className="text-sm text-[#4A5568]">この項目の増減理由は未掲載です。</p>
           )}
-          <h3 className="mt-3 font-bold text-[#1B3A6B]">公式資料で確認</h3>
+          <h3 className="mt-3 font-bold text-[#1B3A6B]">当初予算の公式資料</h3>
           <ul>{item.sources.map(source => <li key={source.url + source.label}><MinutesSourceLink source={source} /></li>)}</ul>
           {fees && <Fees fees={fees} />}
         </div>
