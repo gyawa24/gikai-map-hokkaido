@@ -58,7 +58,6 @@ export default function CityHeader({ allCityNavs }: { allCityNavs: Record<string
           <LogoIcon decorative className="size-8" />
           <span>{SITE_DISPLAY_NAME}</span>
         </Link>
-        <span className="mast-status">非公式</span>
         <nav className="mast-links" aria-label="グローバルナビゲーション">{navigation.map(navLink)}</nav>
         <details ref={menu} className="mast-mobile" onBlur={event => {
           if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
