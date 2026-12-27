@@ -53,7 +53,6 @@ main {overflow-wrap:anywhere}
 .mast-inner,.council-nav nav,.foot-inner,.foot-bottom {max-width:72rem;padding-inline:1rem;margin:auto;display:flex;align-items:center}
 .mast-inner {min-height:70px;gap:10px}
 .mast-logo {display:flex;align-items:center;gap:8px;font-size:1.27rem;line-height:1.25;font-weight:800;letter-spacing:.015em;white-space:nowrap}
-.mast-status {font-size:12px;padding:2px 6px;color:#4a5568;background:#eef2f7;border-radius:4px;white-space:nowrap}
 .mast-links,.mast-mobile {margin-left:auto}
 .mast-links,.council-nav nav {display:flex;gap:clamp(1rem,2.6vw,2rem);font-size:15px;font-weight:600}
 .masthead nav a,.mast-mobile summary {min-height:44px;display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap;gap:6px}
@@ -93,7 +92,6 @@ main {overflow-wrap:anywhere}
   .site-foot {margin-top:1rem}
 }
 @media (max-width:425px) {
-  .mast-status {display:none}
   .mast-logo {font-size:clamp(14px,4.3vw,16px)}
 }
 @media (max-width:350px) {
