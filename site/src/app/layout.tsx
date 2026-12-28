@@ -113,8 +113,8 @@ export default function RootLayout({
                 ))}
               </div>
               <div className="foot-bottom">
-                <Link href="/terms">利用規約・訂正依頼</Link>
-                <Link href="/privacy">プライバシーポリシー</Link>
+                <Link href="/terms" prefetch={false}>利用規約・訂正依頼</Link>
+                <Link href="/privacy" prefetch={false}>プライバシーポリシー</Link>
                 <a href="mailto:ogawayohei.hkd@gmail.com">お問い合わせ</a>
                 <a href={SITE_X_URL} target="_blank" rel="noopener noreferrer">公式X</a>
                 <a href="https://github.com/gyawa24/gikai-map-hokkaido" target="_blank" rel="noopener noreferrer">GitHub</a>
