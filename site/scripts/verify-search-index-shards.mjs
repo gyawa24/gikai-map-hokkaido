@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import { createHash } from "node:crypto";
 import {
+  assertGeneratedAssetBudgets,
   buildMinuteEvidenceBySchedule,
   classifyRawScheduleFallback,
   excludedRawMinuteHasSubstantiveText,
@@ -46,7 +47,6 @@ const CITY_BIGRAM_DIR = path.join(GENERATED_DIR, "search-bigram-cities");
 const MEMBER_ACTIVITY_DIR = path.join(GENERATED_DIR, "member-activity");
 const MAX_STATIC_ASSET_BYTES = 24 * 1024 * 1024;
 const MAX_GENERATED_ASSET_FILES = 16_500;
-const MAX_GENERATED_ASSET_BYTES = 750 * 1024 * 1024;
 const MAX_TYPICAL_QUERY_RAW_BYTES = 64 * 1024 * 1024;
 const MAX_TYPICAL_QUERY_GZIP_BYTES = 16 * 1024 * 1024;
 const MAX_DECODED_GZIP_ASSET_BYTES = 64 * 1024 * 1024;
@@ -1654,10 +1654,11 @@ invariant(
   generatedAssets.length <= MAX_GENERATED_ASSET_FILES,
   `generated asset count limit exceeded: ${generatedAssets.length}`
 );
-invariant(
-  generatedAssetBytes <= MAX_GENERATED_ASSET_BYTES,
-  `generated asset byte limit exceeded: ${generatedAssetBytes}`
-);
+const recordPagePrefix = path.join(GENERATED_DIR, "record-pages") + path.sep;
+const recordPageBytes = generatedAssets
+  .filter(asset => asset.filePath.startsWith(recordPagePrefix))
+  .reduce((sum, asset) => sum + asset.bytes, 0);
+assertGeneratedAssetBudgets(generatedAssetBytes, recordPageBytes);
 let maxDecodedGzipAsset = { filePath: "", bytes: 0, gzipBytes: 0 };
 for (const asset of generatedAssets.filter((entry) => entry.filePath.endsWith(".json.gz"))) {
   const decodedBytes = zlib.gunzipSync(fs.readFileSync(asset.filePath)).length;
