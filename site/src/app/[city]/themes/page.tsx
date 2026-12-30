@@ -118,7 +118,7 @@ export default async function CityThemesPage({
         <div className="flex flex-wrap gap-x-5 font-semibold text-[#2A5298] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline">
           <Link href="/methodology">算出方法と中立性</Link>
           <Link href="/terms#correction-request">訂正の依頼</Link>
-          <Link href={`/search?city=${city}&cityName=${encodeURIComponent(municipality.name)}`}>この議会で検索</Link>
+          <Link rel="nofollow" prefetch={false} href={`/search?city=${city}&cityName=${encodeURIComponent(municipality.name)}`}>この議会で検索</Link>
         </div>
       </aside>
     </div>

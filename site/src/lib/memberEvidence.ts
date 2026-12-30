@@ -6,8 +6,17 @@ import { safeMinutesSourceUrl } from "./minutesSource";
 import { fetchCloudflareStaticAsset } from "./staticAssetFetch";
 import type { Member } from "@/types/member";
 
+type FirstAnswer = {
+  kind: "一般質問" | "代表質問";
+  speaker: string;
+  term?: string;
+  text: string;
+  recordPath: string;
+};
+
 type Speech = {
   date: string; title: string; text: string; source: string; url: string; recordPath?: string;
+  answer?: FirstAnswer;
 };
 const compact = (s: string) => s.replace(/\s/g, "");
 
@@ -26,11 +35,21 @@ export function questions(city: string, member: Member) {
     compact(row.name) === compact(member.name))?.records ?? [];
 }
 
+const record = /^\/([a-z0-9_-]+)\/minutes\/(\d+)\/records\/\d+#minute-(\d+)-(\d+)$/u;
+
 function validSpeech(item: Speech, city: string) {
-  return item && [item.title, item.date, item.text, item.source].every(v => typeof v === "string" && v.length) &&
-    safeMinutesSourceUrl(item.url) && (!item.recordPath ||
-    (item.recordPath.startsWith("/" + city + "/minutes/") &&
-      /^\/[a-z0-9_-]+\/minutes\/\d+\/records\/\d+#minute-\d+-\d+$/.test(item.recordPath)));
+  if (!item || ![item.title, item.date, item.text, item.source].every(v => typeof v === "string" && v.length) ||
+      !safeMinutesSourceUrl(item.url)) return false;
+  const question = record.exec(item.recordPath ?? "");
+  if (item.recordPath && question?.[1] !== city) return false;
+  const { answer } = item;
+  if (!answer) return true;
+  const reply = record.exec(answer.recordPath);
+  return question && reply && reply[1] === city && reply[2] === question[2] && reply[3] === question[3] &&
+    Number(reply[4]) > Number(question[4]) && ["一般質問", "代表質問"].includes(answer.kind) &&
+    [answer.speaker, answer.text].every(v => typeof v === "string" && v.trim()) &&
+    (answer.term === undefined || (typeof answer.term === "string" && answer.term.length &&
+      item.text.includes(answer.term) && answer.text.includes(answer.term)));
 }
 
 export async function speeches(city: string, member: Member): Promise<Speech[]> {

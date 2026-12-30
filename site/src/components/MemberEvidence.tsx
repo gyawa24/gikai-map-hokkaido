@@ -1,3 +1,4 @@
+import { getCityTopics } from "@/lib/cityTopics";
 import { directory, questions, speeches } from "@/lib/memberEvidence";
 import { getMinutesCatalogSource, getMinutesStatusSource, safeMinutesSourceUrl } from "@/lib/minutesSource";
 import type { Municipality } from "@/lib/municipalities";
@@ -26,6 +27,8 @@ export default async function MemberEvidence({ municipality, member, classified 
   const restricted = municipality.minutes_access === "restricted";
   const curated = restricted ? [] : questions(city, member);
   const quotes = restricted || municipality.minutes_status === "unavailable" ? [] : await speeches(city, member);
+  const hasAnswers = quotes.some(q => q.answer);
+  const topics = hasAnswers ? getCityTopics(city) : [];
   const { links } = directory(city);
   const catalog = getMinutesCatalogSource(municipality) ?? getMinutesStatusSource(municipality);
   const sources = catalog && !links.some(l => l.url === catalog.url) ? [...links, catalog] : links;
@@ -40,18 +43,34 @@ export default async function MemberEvidence({ municipality, member, classified 
         <a className={link} href={q.url} target="_blank" rel="noopener noreferrer">{q.source} ↗</a>
       </article>)}
     </section>}
-    {quotes.length > 0 && <details open={!classified && !curated.length}
+    {quotes.length > 0 && <details open={hasAnswers || (!classified && !curated.length)}
       className="mb-4 rounded-xl border border-[#CBD5E0] bg-white px-4 sm:px-6">
-      <summary className="min-h-11 cursor-pointer py-3 font-bold text-[#1B3A6B]">会議録から発言を読む（{quotes.length}日分）</summary>
+      <summary className="min-h-11 cursor-pointer py-3 font-bold text-[#1B3A6B]">
+        会議録から{hasAnswers ? "発言と答弁" : "発言"}を読む（{quotes.length}日分）
+      </summary>
       <p className={caption}>氏名を照合できた日から、1日1件、直近3日分まで自動で抜粋しました。質問以外の発言も含みます。</p>
-      {quotes.map(q => <article key={q.date} className="mt-3 border-t border-[#E2E8F0] pt-3">
-        <h4 className="mb-2 text-sm font-bold text-[#1B3A6B]">{q.date}　{q.title}</h4>
-        <blockquote className="border-l-2 border-[#CBD5E0] pl-3 leading-7 text-[#1A202C]">{q.text}</blockquote>
-        <div className="flex flex-wrap gap-x-6">
-          {q.recordPath && <a className={link} href={q.recordPath}>前後の発言を読む →</a>}
-          <a className={link} href={q.url} target="_blank" rel="noopener noreferrer">{q.source} ↗</a>
-        </div>
-      </article>)}
+      {hasAnswers && <p className={caption}>一般質問・代表質問では、同じ質疑で最初に答弁した人の発言を確認できた場合に併記します。複数の質問があり、抜粋同士が直接対応しない場合があります。</p>}
+      {quotes.map(q => {
+        const { answer } = q;
+        const term = answer?.term;
+        const topic = term && topics.find(t => t.forms.includes(term));
+        return <article key={q.date} className="mt-3 border-t border-[#E2E8F0] pt-3">
+          <h4 className="mb-2 text-sm font-bold text-[#1B3A6B]"><time dateTime={q.date}>{q.date}</time>　{q.title}</h4>
+          {term && <p className="mb-2 font-bold text-[#1A202C]">共通する語句「{term}」</p>}
+          {answer && <p className="mb-1 text-sm font-bold text-[#1B3A6B]">{answer.kind}　{member.name}議員</p>}
+          <blockquote cite={q.recordPath ?? q.url} className="border-l-2 border-[#CBD5E0] pl-3 leading-7 text-[#1A202C]">{q.text}</blockquote>
+          {answer && <div className="mt-3 rounded-lg bg-[#F7FAFC] p-3">
+            <p className="mb-1 text-sm font-bold text-[#1B3A6B]">同じ質疑での最初の答弁　{answer.speaker}</p>
+            <blockquote cite={answer.recordPath} className="leading-7 text-[#1A202C]">{answer.text}</blockquote>
+          </div>}
+          <div className="flex flex-wrap gap-x-6">
+            {q.recordPath && <a className={link} href={q.recordPath}>{answer ? "質問と前後の発言" : "前後の発言を読む"} →</a>}
+            {answer && <a className={link} href={answer.recordPath}>答弁と前後の発言 →</a>}
+            {topic && <a className={link} href={"/" + city + "/minutes/topics/" + topic.key}>「{topic.term}」の発言一覧 →</a>}
+            <a className={link} href={q.url} target="_blank" rel="noopener noreferrer">{q.source} ↗</a>
+          </div>
+        </article>;
+      })}
     </details>}
     {!classified && <div className="mb-4 rounded-lg border border-[#CBD5E0] bg-white px-4 py-3">
       <p className={caption}>{restricted ? "この議会の会議録本文は掲載条件を確認中です。"

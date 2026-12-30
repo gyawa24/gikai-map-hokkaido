@@ -1,3 +1,5 @@
+import { comparisonTopics } from "@/lib/comparisonTopics";
+import { hasQuestionNotices } from "@/lib/questionNotices";
 import { speakerDirectory } from "@/lib/speakerDirectory";
 import fs from "node:fs";
 import path from "node:path";
@@ -50,6 +52,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     toEntry("/", "daily", 1.0),
     toEntry("/search", "weekly", 0.9),
     toEntry("/about", "monthly", 0.8),
+    toEntry("/compare", "weekly", 0.8),
+    ...comparisonTopics.map(t => toEntry("/compare/" + t.key, "weekly", 0.7)),
     toEntry("/topics", "weekly", 0.8),
     toEntry("/decisions", "weekly", 0.7),
     toEntry("/newsletter", "weekly", 0.7),
@@ -83,6 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }
 
+    if (hasQuestionNotices(city)) entries.push(toEntry(`/${city}/notices`, "weekly", 0.7));
     if (capabilities.minutes) {
       entries.push(toEntry(`/${city}/minutes`, "weekly", 0.8));
       if (municipality.minutes_access !== "restricted") {

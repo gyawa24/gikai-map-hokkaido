@@ -84,3 +84,88 @@ test("本文のみの公開証跡からは議員の発言を自動生成しな�
   const only = { ...row, body_source: {format:"council-record.v2"} };
   assert.deepEqual(collectEvidence(town,[member],[only],()=>assert.fail("本文を使用")),[]);
 });
+
+const block = {
+  source_type:"official_minutes", source_status:"official", question_kind:"general_question",
+  session:row.name, year:row.year, council_id:22, date:"2025-09-05", schedule_id:5, schedule_name:"09月05日－01号",
+  href:"/test/minutes/22#minute-5-4", marker_minute_id:2, evidence_minute_ids:[4], end_minute_id:8,
+};
+const chair = { minute_id:5, minute_type:"○議長", title:"議長（山本一郎）", text:"○議長（山本一郎）　答弁を求めます。佐藤町長。" };
+const reply = { minute_id:6, minute_type:"◎答弁", title:"町長（佐藤一郎）",
+  text:"◎町長（佐藤一郎）　山田議員の一般質問にお答えいたします。公共交通の利用者数は調査中です。" };
+function exchange(minutes, overrides={}, person={}) {
+  const sessions = [{ ...block, ...overrides }];
+  const activities = { 山田太郎:{name:member.name, classification_status:"classified", sessions, ...person} };
+  const [result] = collectEvidence(town, [member], [row], () => ({...row, schedules:[
+    { name:block.schedule_name, schedule_id:5, minutes },
+  ]}), activities);
+  return result.records[0];
+}
+
+test("同じ一般質問で最初の答弁だけを採用し、改ページ後でも両方の発言に直接リンクする", () => {
+  const q = question();
+  q.text += "本文".repeat(11000);
+  const a = { ...reply, text:reply.text + "本文".repeat(1000) };
+  const other = { ...reply, minute_id:7, title:"教育長", text:"◎教育長　続いて、別の質問については私からお答えいたします。" };
+  const result = exchange([{ ...question(), minute_id:1 }, q, chair, a, other]);
+  assert.equal(result.recordPath,"/test/minutes/22/records/1#minute-5-4");
+  assert.equal(result.answer.recordPath,"/test/minutes/22/records/2#minute-5-6");
+  assert.equal(result.answer.kind,"一般質問");
+  assert.equal(result.answer.speaker,"町長（佐藤一郎）");
+  assert.equal(result.answer.term,"公共交通");
+  assert.ok(result.answer.text.includes("公共交通の利用者数は調査中です。"));
+  assert.ok(result.text.length < 150 && result.answer.text.length < 150);
+  assert.ok(!result.answer.text.includes("教育長"));
+});
+
+test("休憩後は議員名への明示的な答弁がある場合に限り、同一日程の質問と結び付ける", () => {
+  const pause = {...chair,text:"○議長（山本一郎）　１０分間休憩いたします。"};
+  const resume = {...chair,minute_id:6,text:"○議長（山本一郎）　再開いたします。"};
+  const after = {...reply,minute_id:7};
+  const items = [question(),pause,resume];
+  assert.equal(exchange([...items,after]).answer.speaker,reply.title);
+  assert.equal(exchange([...items,{...after,text:after.text.replace("山田議員の","")}]).answer,undefined);
+  assert.equal(exchange([...items,{...after,text:after.text.replace("山田議員","田中議員")}]).answer,undefined);
+});
+
+test("公式の代表質問で共通語句がない場合は語句を補わない", () => {
+  const a = {...reply,text:reply.text.replace("一般質問","代表質問").replace("公共交通","路線ごと")};
+  const result = exchange([question(),chair,a],{question_kind:"representative_question"});
+  assert.equal(result.answer.kind,"代表質問");
+  assert.equal(result.answer.term,undefined);
+});
+
+test("会議・日付・冒頭発言・質問枠・分類・氏名が不一致、または重複の場合は答弁を表示しない", () => {
+  const items = [question(),chair,reply];
+  for (const overrides of [
+    {source_status:"preliminary"}, {source_type:"video"}, {question_kind:"committee_question"},
+    {council_id:21}, {year:"2024"}, {session:"別の定例会"}, {schedule_name:"09月06日－02号"},
+    {date:"2025-09-06"}, {schedule_id:6}, {href:"/test/minutes/22#minute-5-7"},
+    {evidence_minute_ids:[3,4]}, {end_minute_id:5}, {marker_minute_id:7},
+  ]) {
+    const result = exchange(items,overrides);
+    assert.equal(result.answer,undefined,JSON.stringify(overrides));
+    assert.equal(result.text,text);
+  }
+  assert.equal(exchange(items,{},{name:"山田太一"}).answer,undefined);
+  assert.equal(exchange(items,{},{classification_status:"pending"}).answer,undefined);
+  assert.equal(exchange(items,{},{sessions:[block,block]}).answer,undefined);
+});
+
+test("議題の切替・別の質問・指名の不一致・発言番号の欠落と重複を飛び越えない", () => {
+  for (const items of [
+    [{...chair,minute_type:"△議題"},reply], [{...question(),minute_id:5},reply],
+    [{...chair,text:"○議長（山本一郎）　質問を終結します。佐藤町長。"},reply],
+    [{...chair,text:chair.text.replace("佐藤","田中")},reply],
+    [chair,{...reply,title:"副町長"}], [chair,{...reply,text:reply.text.replace("山田","田中")}],
+    [chair,{...reply,minute_id:7}], [chair,reply,reply], [chair],
+  ]) assert.equal(exchange([question(),...items]).answer,undefined);
+});
+
+test("議長発言を挟まない場合は本人への呼びかけ、または共通語句と明示的な応答を要する", () => {
+  const a = { ...reply, minute_id:5, text:"◎町長（佐藤一郎）　公共交通の状況についてのお尋ねです。調査して改めてお知らせいたします。" };
+  assert.equal(exchange([question("（山田太郎議員）"),a]).answer.speaker,reply.title);
+  assert.equal(exchange([question("議員（山田太郎）"),a]).answer.term,"公共交通");
+  assert.equal(exchange([question(),{...a,text:a.text.replace("公共交通","待機児童")}]).answer,undefined);
+  assert.equal(exchange([question(),{...a,text:a.text.replace("お尋ね","ご報告")}]).answer,undefined);
+});

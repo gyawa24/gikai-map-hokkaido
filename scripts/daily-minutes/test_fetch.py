@@ -169,6 +169,24 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(self.http.call_count, 2)
         self.assertTrue(any(c.args[0] >= 3.5 for c in self.delay.call_args_list))
 
+    def test_unavailable_retry_once(self):
+        unavailable = response({})
+        unavailable.status_code = 503
+        self.http.side_effect = [unavailable, response(catalog(self.index))]
+        row, = self.scan()
+        self.assertEqual(row["status"], "checked")
+        self.assertEqual(self.http.call_count, 2)
+        self.assertTrue(any(c.args[0] >= 3.5 for c in self.delay.call_args_list))
+
+    def test_unavailable_respects_retry_after(self):
+        unavailable = response({})
+        unavailable.status_code = 503
+        unavailable.headers["Retry-After"] = "600"
+        self.http.side_effect = [unavailable]
+        row, = self.scan()
+        self.assertEqual(row["status"], "failed")
+        self.assertEqual(self.http.call_count, 1)
+
     def test_prevent_retry_after_budget_and_clear_cookies(self):
         with requests.Session() as session:
             network = fetch.Network(session)

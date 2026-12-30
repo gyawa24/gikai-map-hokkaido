@@ -1,3 +1,4 @@
+import NoticeLinks from "@/components/NoticeLinks";
 import { speakerDirectory } from "@/lib/speakerDirectory";
 import fs from "fs";
 import path from "path";
@@ -220,6 +221,7 @@ export default async function CityMinutesPage({
         {(!facts.length || officialSource) && <MinutesSourceLink source={officialSource} />}
       </section>
 
+      <NoticeLinks city={city} />
       {facts.length > 0 && <MeetingFacts rows={facts} />}
 
       {finder && (

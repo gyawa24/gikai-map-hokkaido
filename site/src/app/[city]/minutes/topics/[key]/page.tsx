@@ -1,3 +1,4 @@
+import NoticeLinks from "@/components/NoticeLinks";
 import { PolicyProgress } from "@/components/PolicyProgress";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -75,10 +76,12 @@ export default async function CityTopicPage(props: Props) {
       </p>
       <div className="flex flex-wrap gap-x-5">
         <MinutesSourceLink source={getMinutesCatalogSource(m)} />
-        {source && <a href={base + "/speakers?" + new URLSearchParams({q:topic.forms.join(" "), op:"or"})} className={link}>発言者名で絞り込む</a>}
-        <a href={search} className={link}>この議会の議事録を検索</a>
+        {source && <a rel="nofollow" href={base + "/speakers?" + new URLSearchParams({q:topic.forms.join(" "), op:"or"})} className={link}>発言者名で絞り込む</a>}
+        {otherCities.length > 0 && <a href={"/compare/" + topic.key} className={link}>他の議会の発言と比較する →</a>}
+        <a rel="nofollow" href={search} className={link}>この議会の議事録を検索</a>
       </div>
     </header>
+    {page === 1 && <NoticeLinks city={m.slug} terms={topic.forms} />}
     {page===1 && <PolicyProgress today={today} city={m.slug} topicKey={topic.key} rows={rows} />}
     {total > 1 && <p className="mb-2 text-right text-sm text-[#4A5568]">{page} / {total} ページ</p>}
     <div id="speeches" className="scroll-mt-24 space-y-5">
@@ -106,7 +109,7 @@ export default async function CityTopicPage(props: Props) {
             <div className="mt-1 text-right">
               {source && r.sourceUrl ? (
                 <div className="flex flex-wrap justify-end gap-x-5">
-                  <a className={link} href={base + "/speakers?" + new URLSearchParams({speaker:r.speaker})}>同じ発言者名で探す</a>
+                  <a rel="nofollow" className={link} href={base + "/speakers?" + new URLSearchParams({speaker:r.speaker})}>同じ発言者名で探す</a>
                   <MinutesSourceLink source={{url:r.sourceUrl,label:source.label}} />
                 </div>
               ) : <a href={href} className={link} aria-label={displayDate(r.date) + " " + r.speaker + "の発言を原文で読む"}>この発言を原文で読む <span aria-hidden="true">　→</span></a>}

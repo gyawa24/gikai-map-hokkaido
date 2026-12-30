@@ -3,7 +3,7 @@ import path from "node:path";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getMunicipality } from "./municipalities";
-import { getCityTopics } from "./cityTopics";
+import { getCityTopics, type CityTopic } from "./cityTopics";
 import { fetchCloudflareStaticAsset } from "./staticAssetFetch";
 import { SITE_URL } from "./metadata";
 import { speakerDirectory } from "./speakerDirectory";
@@ -39,9 +39,15 @@ export const loadCityTopic = cache(async (city: string, key: string, rawPage?: s
   const pagination = topicPage(rawPage, topic.count);
   if (!pagination) notFound();
   const {page, total, chunk, start, length} = pagination;
-  const asset = "/generated/city-topics/" + municipality.slug + "/" + topic.key + "-" + chunk + ".json";
+  const {rows, source} = await readTopicRows(city, topic, chunk, start, length);
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  return { municipality, topic, page, total, rows, today, source, url:topicHref(city, key, page) };
+});
+
+async function readTopicRows(city: string, topic: CityTopic, chunk: number, start: number, length: number) {
+  const asset = "/generated/city-topics/" + city + "/" + topic.key + "-" + chunk + ".json";
   const data = await readChunk(asset);
-  if (data?.city !== city || data.key !== key || data.chunk !== chunk || data.count !== topic.count ||
+  if (data?.city !== city || data.key !== topic.key || data.chunk !== chunk || data.count !== topic.count ||
       !Array.isArray(data.rows) || data.rows.length !== Math.min(CHUNK_SIZE, topic.count - chunk * CHUNK_SIZE)) {
     throw new Error("語句別の発言と公開台帳が一致しません");
   }
@@ -68,6 +74,17 @@ export const loadCityTopic = cache(async (city: string, key: string, rawPage?: s
           row.sourceUrl || !["質問","答弁"].includes(row.kind)) throw Error("発言と原文の対応を確認できません");
     }
   }
-  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
-  return { municipality, topic, page, total, rows, today, source:finder?.source, url:topicHref(city, key, page) };
-});
+  return {rows, source:finder?.source};
+}
+
+// 比較ページを静的生成する場合も都市別ページと同じ原文・出典の照合を通す。
+export async function readComparisonRows(city: string, key: string) {
+  const topic = getCityTopics(city).find(t => t.key === key);
+  if (!topic) notFound();
+  const all: QuotedRecord[] = [];
+  for (let chunk = 0; chunk * CHUNK_SIZE < topic.count; chunk++) {
+    const {rows} = await readTopicRows(city, topic, chunk, 0, CHUNK_SIZE);
+    all.push(...rows);
+  }
+  return all;
+}

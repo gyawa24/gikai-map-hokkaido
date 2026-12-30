@@ -37,7 +37,12 @@ function withPreviewNoindex(request: NextRequest, response: NextResponse) {
   response.headers.set("Content-Security-Policy", CONTENT_SECURITY_POLICY);
   if (!isIndexableRequestHost(request.headers)) {
     response.headers.set("X-Robots-Tag", PREVIEW_NOINDEX_HEADER);
-  } else if (request.nextUrl.pathname === SEARCH_PATH && request.nextUrl.search) {
+  } else if (request.nextUrl.search && (
+    request.nextUrl.pathname === SEARCH_PATH ||
+    (/^\/[a-z0-9_-]+\/notices$/u.test(request.nextUrl.pathname) && request.nextUrl.searchParams.has('q')) ||
+    (/^\/[a-z0-9_-]+\/minutes\/[1-9]\d*$/u.test(request.nextUrl.pathname) &&
+      ["q", "schedule"].some(key => request.nextUrl.searchParams.has(key)))
+  )) {
     response.headers.set("X-Robots-Tag", SEARCH_RESULTS_NOINDEX_HEADER);
   }
   return response;

@@ -3,6 +3,7 @@ import path from "node:path";
 import { recordPages } from "../src/lib/recordPages.mjs";
 import { speakerSource } from "../src/lib/speakerConfig.mjs";
 import { speakerDays } from "./speaker-index.mjs";
+import { firstReply, questionBlocks } from "./member-exchanges.mjs";
 import { excerpt } from "./city-topics.mjs";
 
 const compact = s => s.replace(/\s/gu, "");
@@ -70,7 +71,7 @@ export function* pdfTurns(city, session) {
   }
 }
 
-function* sessionTurns(city, session) {
+function* sessionTurns(city, session, blocks) {
   if (city.system === "dnp" && city.tenant_id) {
     // 日高町などは自治体slugと会議録システムのテナント名が異なる。
     const url = city.minutes_official_url ?? "https://ssp.kaigiroku.net/tenant/" + city.slug + "/MinuteBrowse.html";
@@ -87,20 +88,26 @@ function* sessionTurns(city, session) {
         if (call && call[1] === heading[1] && (call[2] === full || call[2] === heading[2])) agendaNames.set(item,full);
       }
     }
-    for (const [part, {schedule, items}] of recordPages(session).entries()) {
+    const pages = recordPages(session);
+    const parts = new Map();
+    const base = "/" + city.slug + "/minutes/" + session.council_id;
+    for (const [i,page] of pages.entries()) for (const item of page.items) parts.set(item,i+1);
+    for (const [part, {schedule, items}] of pages.entries()) {
       const dateName = digits(schedule.name).match(/^(\d{1,2})月(\d{1,2})日/u);
       if (!dateName) continue;
       const date = dayOf(session.year, dateName[1], dateName[2]);
       for (const item of items) {
         if (item.minute_type !== "◆質問" || !item.text.startsWith("◆" + item.title)) continue;
-        const match = compact(item.title).match(/^(?:[０-９0-9]+番(?:議員)?（([\p{L}々]+?)(?:議員|君)?）|(?:[０-９0-9]+番)?([\p{L}々]+)(?:議員|君))$/u);
+        const match = compact(item.title).match(/^(?:(?:[０-９0-9]+番(?:議員)?|議員)?（([\p{L}々]+?)(?:議員|君)?）|(?:[０-９0-9]+番)?([\p{L}々]+)(?:議員|君))$/u);
         if (!match || !Number.isSafeInteger(item.minute_id) || !Number.isSafeInteger(schedule.schedule_id)) continue;
         const content = item.text.slice(1 + item.title.length);
         if (!/^[\s：:（〔－]/u.test(content)) continue;
         const body = content.trim().replace(/^－登壇－\s*/u,"");
-        const recordPath = "/" + city.slug + "/minutes/" + session.council_id + "/records/" +
-          (part+1) + "#minute-" + schedule.schedule_id + "-" + item.minute_id;
-        yield { name:agendaNames.get(item) ?? match[1] ?? match[2], date, body, source:"公式会議録の一覧・検索", recordPath, url };
+        const name = agendaNames.get(item) ?? match[1] ?? match[2];
+        const anchor = "#minute-" + schedule.schedule_id + "-" + item.minute_id;
+        const recordPath = base + "/records/" + (part+1) + anchor;
+        const pair = firstReply(blocks.get(base + anchor), { name, date, session, schedule, item, body, parts, base });
+        yield { name, date, body, source:"公式会議録の一覧・検索", recordPath, url, ...pair };
       }
     }
   } else if (city.system === "html_inhouse" && speakerSource(city)) {
@@ -117,12 +124,13 @@ function* sessionTurns(city, session) {
   }
 }
 
-export function collectEvidence(city, roster, index, load) {
+export function collectEvidence(city, roster, index, load, activities = {}) {
   if (!city.active || city.minutes_access === "restricted" || city.minutes_status === "unavailable" ||
       !/^[a-z][a-z0-9_]*$/u.test(city.slug) || !isoDay(city.council_term_end)) return [];
   const end = city.council_term_end;
   const start = String(Number(end.slice(0,4)) - 4) + end.slice(4);
   const people = new Map();
+  const blocks = questionBlocks(activities);
   for (const m of roster) {
     const name = compact(m.name ?? "");
     if (!name || !Number.isSafeInteger(m.seat_number) || m.seat_number < 1 ||
@@ -137,12 +145,15 @@ export function collectEvidence(city, roster, index, load) {
     const session = load(row.file);
     if (session.name !== row.name || session.council_id !== row.council_id ||
         session.year !== row.year || (row.schedule_count != null && session.schedules.length !== row.schedule_count)) throw Error("会議台帳との不一致 " + city.slug + "/" + row.file);
-    for (const {name, body, date, ...link} of sessionTurns(city, session)) {
+    for (const {name, body, date, text:pairedText, ...link} of sessionTurns(city, session, blocks)) {
       const person = people.get(name);
       if (!person || !isoDay(date) || date < row.start_date || date > row.end_date || date <= start || date > end ||
-          body.length < 25 || person.records.some(r => r.date === date)) continue;
-      const text = excerpt(body, 0, 50);
+          body.length < 25) continue;
+      const previous = person.records.findIndex(r => r.date === date);
+      if (previous >= 0 && (!link.answer || person.records[previous].answer)) continue;
+      const text = pairedText ?? excerpt(body, 0, 50);
       if (/[�◆◎●]/u.test(text)) continue;
+      if (previous >= 0) person.records.splice(previous,1);
       person.records.push({date, type:"発言", title:row.name, text, ...link});
       person.records.sort((a,b) => b.date.localeCompare(a.date));
       person.records.length = Math.min(person.records.length, 3);
@@ -161,7 +172,8 @@ export function buildMemberEvidence(site) {
         !["dnp","pdf_inhouse","html_inhouse"].includes(m.system) || !/^[a-z][a-z0-9_]*$/u.test(m.slug)) continue;
     const dir = path.join(data,m.slug);
     shards.push(...collectEvidence(m,read(path.join(dir,paths.members)), read(path.join(dir,paths.minutes)),
-      file => read(path.join(dir,"minutes",file))));
+      file => read(path.join(dir,"minutes",file)),
+      m.system === "dnp" && paths.themes === "members_activity.json" ? read(path.join(dir,paths.themes)) : {}));
   }
   fs.rmSync(out, {recursive:true, force:true});
   for (const shard of shards) {

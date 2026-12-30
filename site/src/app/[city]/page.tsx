@@ -1,3 +1,4 @@
+import NoticeLinks from "@/components/NoticeLinks";
 import { directory } from "@/lib/memberEvidence";
 import { DirectoryNotice } from "@/components/MemberEvidence";
 import { ProgressLinks } from "@/components/PolicyProgress";
@@ -116,6 +117,7 @@ export default async function CityMembersPage({ params }: Props) {
         <CitySummaryCards municipality={municipality} memberCount={members.length} />
         <CityDataStatus municipality={municipality} />
       </section>
+      <NoticeLinks city={city} />
       <ProgressLinks city={city} />
       <section id="members" aria-labelledby="roster-title" className="mt-6 scroll-mt-24">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4">

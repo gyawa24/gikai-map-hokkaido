@@ -40,9 +40,9 @@ jobs:
             exit 0
           fi
           echo 'run=yes' >> "$GITHUB_OUTPUT"
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && (( now >= 202612290000 && now < 202701040800 )); then
+          if (( now >= 202612290000 && now < 202701040800 )); then
             echo 'hold=yes' >> "$GITHUB_OUTPUT"
-            echo '会議録の新着照合は公式メンテナンスのため保留。掲載済み本文を維持し、1月4日8時以降に再開。議決・予算等は通常どおり点検。' >> "$GITHUB_STEP_SUMMARY"
+            echo 'DNPの会議録の新着照合は公式メンテナンスのため保留。掲載済み本文を維持し、1月4日8時以降に再開。江別・岩見沢の会議録や千歳の通告書等は通常どおり点検。' >> "$GITHUB_STEP_SUMMARY"
           fi
 
   update:
@@ -80,7 +80,8 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check requests==2.33.1
           python -B -m unittest discover -s scripts/daily-minutes -p 'test_*.py'
-          node --test scripts/council-updates/*.test.mjs site/scripts/{motion-links,build-member-evidence}.test.mjs
+          python -B scripts/daily-minutes/question_notices.py --check
+          node --test scripts/council-updates/*.test.mjs site/scripts/{motion-links,build-member-evidence,notice-search}.test.mjs
           node scripts/council-updates/sync.mjs --check
           node --test scripts/daily-minutes/*.test.mjs scripts/tests/dnp-question-blocks.test.mjs
           node site/scripts/build-city-capabilities.mjs
@@ -273,11 +274,57 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: python -B scripts/daily-minutes/shimizu_facts.py
+      - name: 千歳市の一般質問通告書を照合
+        id: notices
+        if: env.MODE == 'auto' || env.MODE == 'check' || env.MODE == 'rebuild'
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          python -B scripts/daily-minutes/question_notices.py --write
+          python -B scripts/daily-minutes/question_notices.py --check
+      - name: 検証した通告だけを追加
+        id: notices_publish
+        if: steps.notices.outcome == 'success' || steps.notices.outcome == 'failure'
+        env:
+          NOTICES: ${{ steps.notices.outcome }}
+        run: |
+          files=(data/chitose/question-notices.json site/data/chitose/question-notices.json)
+          if [[ "$NOTICES" != success ]]; then
+            git restore --worktree -- "${files[@]}"
+            echo '::warning::一般質問通告書の更新を保留。掲載済みの通告を維持します。'
+            echo '千歳市の一般質問通告書は照合が完了せず保留。' >> "$GITHUB_STEP_SUMMARY"
+          elif ! git diff --quiet -- "${files[@]}"; then
+            git add -- "${files[@]}"
+            echo 'changed=yes' >> "$GITHUB_OUTPUT"
+            echo '千歳市の通告書に照合済みの会議を追加。' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '千歳市の通告書は照合済み。追加なし。' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: 江別市と岩見沢市の本会議の一覧と新着本文を二重照合
+        id: documents_fetch
+        if: env.MODE == 'auto' || env.MODE == 'check' || env.MODE == 'rebuild'
+        timeout-minutes: 12
+        continue-on-error: true
+        run: python -B scripts/daily-minutes/document_cities.py --output "$RUNNER_TEMP/document-cities"
+      - name: 江別市と岩見沢市の検証済み会議だけを反映
+        id: documents
+        if: steps.documents_fetch.outcome == 'success'
+        run: |
+          node scripts/daily-minutes/document-cities.mjs --input "$RUNNER_TEMP/document-cities"
+          git add -- data/{ebetsu,iwamizawa}/{minutes,segments} site/data/{ebetsu,iwamizawa}/minutes site/scripts/iwamizawa-sources.json
+      - name: 江別市と岩見沢市の取得に失敗した場合は掲載版を維持
+        if: steps.documents_fetch.outcome == 'failure'
+        run: |
+          echo '::warning::江別市・岩見沢市の会議録の取得を保留。'
+          echo '江別市・岩見沢市の会議録の取得が完了せず保留。' >> "$GITHUB_STEP_SUMMARY"
       - name: 本番接続に問題があれば切り替えを禁止
         if: env.MODE != 'check' && steps.auth.outcome != 'success'
         run: exit 1
       - name: 検証済みの更新を候補ブランチに保存
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success' || steps.notices_publish.outputs.changed == 'yes' || steps.documents.outputs.changed == 'yes' || (env.MODE == 'rebuild' && needs.calendar.outputs.hold == 'yes'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -293,16 +340,16 @@ jobs:
           fi
           echo "GIKAI_REPO_BRANCH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: 検索・全会議録・ローカル版の検証と公開予行
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success' || steps.notices_publish.outputs.changed == 'yes' || steps.documents.outputs.changed == 'yes' || (env.MODE == 'rebuild' && needs.calendar.outputs.hold == 'yes'))
         run: |
           npm ci --prefix site --no-fund --no-audit
           node site/scripts/build-city-capabilities.mjs
           node site/scripts/build-record-catalog.mjs
-          node --test scripts/tests/search-{query-limits,excerpts,excerpts-ui,transfer-budget,bigram-candidates}.test.mjs site/scripts/{records,minutes-reader,city-topics,ebetsu-speakers,iwamizawa-speakers,speaker-index}.test.mjs
+          node --test scripts/tests/search-{query-limits,excerpts,excerpts-ui,transfer-budget,bigram-candidates}.test.mjs site/scripts/{records,minutes-reader,city-topics,comparison,ebetsu-speakers,iwamizawa-speakers,speaker-index}.test.mjs
           npm --prefix site run cf:preflight
           git diff --exit-code --stat
       - name: 固定プレビューの検査と本番の切り替え
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success' || steps.notices_publish.outputs.changed == 'yes' || steps.documents.outputs.changed == 'yes' || (env.MODE == 'rebuild' && needs.calendar.outputs.hold == 'yes'))
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

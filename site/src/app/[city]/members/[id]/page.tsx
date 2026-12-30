@@ -1,3 +1,4 @@
+import NoticeLinks from "@/components/NoticeLinks";
 import MemberEvidence, { DirectoryNotice } from "@/components/MemberEvidence";
 import { needsReview } from "@/lib/memberEvidence";
 import fs from "fs";
@@ -230,7 +231,7 @@ export default async function CityMemberDetailPage({ params }: Props) {
         )}
         {!pending && source && <a className={textLink} href={source} target="_blank" rel="noopener noreferrer">名簿の出典 ↗</a>}
         <div id="share" className="mt-4 flex scroll-mt-24 flex-wrap items-center justify-between gap-x-2 border-t border-[#E2E8F0] pt-2">
-          <Link className={textLink} href={`/search?${memberSearch}`} prefetch={false}>議員名で検索</Link>
+          <Link className={textLink} href={`/search?${memberSearch}`} prefetch={false} rel="nofollow">議員名で検索</Link>
           <MemberShareButtons
             memberName={member.name}
             cityName={cityName}
@@ -242,6 +243,7 @@ export default async function CityMemberDetailPage({ params }: Props) {
       </section>
       <section id="activity" aria-labelledby="record-title" className="mt-6 scroll-mt-24">
         <h2 id="record-title" className="mb-3 text-xl font-bold text-[#1B3A6B]">質問・発言の記録</h2>
+        {!pending && <NoticeLinks city={city} member={member.name} />}
         <MemberEvidence municipality={municipality} member={member} classified={!!activity} />
         {activity && (
           <MemberHistory

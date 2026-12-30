@@ -10,6 +10,7 @@ import type {
   SearchIndexScope,
   SearchResponse,
 } from "@/app/api/search/route";
+import RelatedSearchLinks from "./RelatedSearchLinks";
 import SearchControls, { type SearchCity, type SearchOptions } from "./SearchControls";
 import { getMunicipality } from "@/lib/municipalities";
 import { speakerSource } from "@/lib/speakerConfig.mjs";
@@ -2219,7 +2220,7 @@ function RecordResult({ result, tokens, onNavigate }: { result: SessionHit; toke
   ].filter(Boolean).join("　");
 
   const summary = (
-    <Link href={result.href} prefetch={false} onNavigate={onNavigate} className={resultStyle}>
+    <Link href={result.href} rel={result.href.includes("?") ? "nofollow" : undefined} prefetch={false} onNavigate={onNavigate} className={resultStyle}>
       <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#4A5568]">
         <span className="font-bold text-[#1B3A6B]">{result.cityName}</span>
         <span className={result.sourceType === "session"
@@ -2458,6 +2459,7 @@ export default function SearchClient({ cities }: { cities: SearchCity[] }) {
         </div>
       )}
 
+      <RelatedSearchLinks options={options} cities={cities} />
       {recordsTab && city?.hasMinutes && (sourceFilter === "all" || sourceFilter === "minutes")
         && speakerSource(getMunicipality(city.slug)) && (
         <Link href={`/${city.slug}/minutes/speakers`} prefetch={false}

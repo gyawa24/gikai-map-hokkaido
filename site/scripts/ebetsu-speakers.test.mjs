@@ -40,7 +40,10 @@ test("江別市の各日程で発言者見出しを全件照合し、本文に�
       const {text, source_url} = minutes[0];
       assert.equal(new URL(source_url).origin, "https://www.city.ebetsu.hokkaido.jp", id);
       const start = text.indexOf("議事次第");
-      const end = text.indexOf("このページに関するお問い合わせ先");
+      const footer = text.indexOf("このページに関するお問い合わせ先");
+      // 追加分では議会録以外のウェブ案内を保存せず、散会・閉会の時刻で終える。
+      if (footer < 0) assert.match(text, /午[前後]\s*[０-９0-9]+時[０-９0-9]+分\s*(?:閉会|散会)$/u, id);
+      const end = footer < 0 ? text.length : footer;
       assert.ok(start > 0 && end > start, id);
       const rows = ebetsuSpeakers(text);
       assert.ok(rows.length, id);

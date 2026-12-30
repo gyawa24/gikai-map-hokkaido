@@ -31,6 +31,13 @@ test("議場からの声・署名・役割の異なる同名の話者を混ぜ�
   for (const r of rows) assert.equal(text.slice(r.start, r.end), r.text);
 });
 
+test("本文中の取消箇所の伏字を維持し、改行後の罫線・閉会時刻は除く", () => {
+  const text = "◆議員（田中一郎君）　この箇所、─────という文言。\n　　　──────────\n　閉　会　午後５時";
+  const [row] = iwamizawaSpeakers(text);
+  assert.equal(row.text, "この箇所、─────という文言。");
+  assert.equal(text.slice(row.start, row.end), row.text);
+});
+
 test("役職だけの名簿・不完全な見出し・登壇の注記だけの行を発言として扱わない", () => {
   assert.deepEqual(iwamizawaSpeakers("議員（田中一郎君）\n　○議長（佐藤二郎君）　目次"), []);
   assert.deepEqual(iwamizawaSpeakers("◆議員（田中一郎君）　〔登壇〕\n　（何事か発言する者あり）"), []);
@@ -67,7 +74,8 @@ test("岩見沢市の全日程で見出しを順番に照合し、発言の間�
         assert.equal(row.chair, /^(?:○議長|○副議長|◎委員長)（/u.test(row.title), label);
         assert.ok(row.start < row.end && row.start > h.index, label);
         assert.equal(raw.slice(row.start, row.end), row.text, label);
-        assert.doesNotMatch(row.text, /[〔［]|─{2}|（[^）\n]*(?:者|声)あり）|ここに署名する|^[　 ]*[○◎◆]/mu, label);
+        // 取消発言の原文に含まれる「、─────という」は伏字のまま残す。行を区切る罫線は混ぜない。
+        assert.doesNotMatch(row.text, /[〔［]|(?:^|\s)─{2}|─{2}(?:\s|$)|（[^）\n]*(?:者|声)あり）|ここに署名する|^[　 ]*[○◎◆]/mu, label);
         const gap = raw.slice(row.end, headings[i+1]?.index).trim();
         if (i+1 === rows.length) {
           assert.match(gap, /^─+\s*(?:閉|散)　会/u, label);

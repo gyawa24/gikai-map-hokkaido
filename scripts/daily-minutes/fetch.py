@@ -77,6 +77,10 @@ def published(root):
         yield slug, tenant
 
 
+class TemporaryResponse(CheckError):
+    """一度だけ再試行する上流サーバーの一時エラー。"""
+
+
 class Network:
     def __init__(self, session):
         self.session = session
@@ -103,7 +107,7 @@ class Network:
                 return self.request(endpoint, payload)
             except requests.exceptions.SSLError:
                 raise
-            except (requests.Timeout, requests.ConnectionError):
+            except (requests.Timeout, requests.ConnectionError, TemporaryResponse):
                 if attempt:
                     raise
             finally:
@@ -117,6 +121,8 @@ class Network:
             headers={**dnp.HEADERS, "Cache-Control": "no-cache, no-store"},
             timeout=(6, 20), stream=True, allow_redirects=False,
         ) as response:
+            if response.status_code in {502, 503, 504} and "Retry-After" not in response.headers:
+                raise TemporaryResponse(f"公式サイト応答 {response.status_code}")
             if response.status_code != 200:
                 raise CheckError(f"公式サイト応答 {response.status_code}")
             data = bytearray()

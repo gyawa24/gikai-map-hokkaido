@@ -25,13 +25,17 @@ const toggle = `min-h-11 cursor-pointer py-3 text-sm font-semibold text-[#2A5298
 function TopicLinks({ topics, scope }: { topics: string[]; scope: SearchScope }) {
   const { city, cityName, memberName } = scope;
   return (
-    <div className="flex flex-wrap items-center gap-x-4 text-sm text-[#4A5568]">
+    <form action="/search" method="get" className="flex flex-wrap items-center gap-x-4 text-sm text-[#4A5568]">
       <span>原文の語句で検索</span>
-      {[...new Set(topics)].map(topic => {
-        const params = new URLSearchParams({ q: `${memberName.replace(/\s/g, "")} ${topic}`, city, cityName });
-        return <Link key={topic} href={`/search?${params}`} prefetch={false} className={textLink}>{topic}</Link>;
-      })}
-    </div>
+      <input type="hidden" name="city" value={city} />
+      <input type="hidden" name="cityName" value={cityName} />
+      {[...new Set(topics)].map(topic => (
+        <button key={topic} type="submit" name="q"
+          value={memberName.replace(/\s/g, "") + " " + topic} className={textLink + " cursor-pointer text-left"}>
+          {topic}
+        </button>
+      ))}
+    </form>
   );
 }
 

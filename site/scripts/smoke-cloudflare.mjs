@@ -53,6 +53,31 @@ const previewNoindexHeaders = isIndexableBaseHost
     };
 
 const smokeCases = [
+  ...[
+    ["/chitose/notices", ["一般質問通告書", "notice-2026-12-11-3", "多文化共生の推進について", "r8tuukoku.pdf#page=15"]],
+    ["/chitose/members/3", ["同じ質疑での最初の答弁", "答弁と前後の発言", "#minute-", "/chitose/notices#"]],
+    ["/compare", ["議会の発言を比較", "/compare/multiculturalism", "/compare/school-lunch"]],
+    ["/compare/multiculturalism", ["多文化共生", "千歳市議会", "恵庭市議会", "<blockquote", "#minute-", "/chitose/minutes/topics/multiculturalism"]],
+  ].map(([path, parts]) => ({
+    label: "attributed council material " + path,
+    path, status: 200,
+    bodyCheck(body) {
+      const html = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gu, "");
+      for (const token of parts) assert(html.includes(token), "Missing council material " + token);
+    },
+  })),
+  {
+    label: "old city member list points to the roster",
+    path: "/memuro/members",
+    status: 308,
+    redirectLocationIncludes: "/memuro#members",
+  },
+  {
+    label: "filtered minutes still open without indexing duplicate results",
+    path: "/chitose/minutes/578?schedule=4&q=%E5%A4%9A%E6%96%87%E5%8C%96",
+    status: 200,
+    headersInclude: {"x-robots-tag":"noindex"},
+  },
   {
     label: "top page",
     path: "/",
@@ -320,6 +345,8 @@ const smokeCases = [
     bodyIncludes: [
       "<urlset",
       "https://chihougikai.com/search",
+      "https://chihougikai.com/chitose/notices",
+      "https://chihougikai.com/compare/multiculturalism",
       "https://chihougikai.com/hakodate",
       "https://chihougikai.com/chitose/budgets/2026",
       "https://chihougikai.com/topics/u-e8b2a1e694bfe383bbe4ba88e7ae97",

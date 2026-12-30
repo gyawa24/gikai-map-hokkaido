@@ -75,7 +75,7 @@ function Discussion({ city, year, discussion }: { city: string; year: number; di
       ) : (
         <p className="text-sm text-[#4A5568]">{year}年の収録分から発言を特定できませんでした。別の年も含めて検索できます。</p>
       )}
-      <Link className={link} href={search} prefetch={false}>「{query}」を議事録で検索 →</Link>
+      <Link className={link} href={search} rel="nofollow" prefetch={false}>「{query}」を議事録で検索 →</Link>
     </div>
   );
 }

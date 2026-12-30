@@ -30,7 +30,7 @@ export default function MatchedRecords({ href }: { href: string }) {
     if (!speechDays[city]?.includes(id + "/" + schedule)) return null;
     const scoped = new URLSearchParams({meeting:id, schedule, q, op});
     return <div className="-mt-3 px-4 pb-3 sm:px-6">
-      <a href={`/${city}/minutes/speakers?${scoped}`} className={action}>この日の発言者と抜粋を探す</a>
+      <a rel="nofollow" href={`/${city}/minutes/speakers?${scoped}`} className={action}>この日の発言者と抜粋を探す</a>
     </div>;
   }
   const query = new URLSearchParams({ city, id, schedule, q, op }).toString();

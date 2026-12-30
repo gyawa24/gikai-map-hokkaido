@@ -48,7 +48,7 @@ export default function HomePage() {
           <div>
             <h2>資料から探す</h2>
             <nav aria-label="資料から探す">
-              {[["議決結果","/decisions"],["予算書","/sources?type=budgets"],["議会だより","/newsletter"],["行事予定","/schedule"]].map(([label,href]) => (
+              {[["議会の発言を比較","/compare"],["議決結果","/decisions"],["予算書","/sources?type=budgets"],["議会だより","/newsletter"],["行事予定","/schedule"]].map(([label,href]) => (
                 <Link key={href} href={href} prefetch={false}>{label}<span aria-hidden="true">→</span></Link>
               ))}
             </nav>
