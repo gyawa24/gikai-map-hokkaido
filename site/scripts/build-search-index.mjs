@@ -5,7 +5,7 @@
 // 2/3文字と専用exact postingは候補時点で確定し、その他はgzip memberを
 // Range取得して原文を再確認する。候補過多は取得前にfail-closedにする。
 // 表示用文書・posting・原文ブロックは分離し、1 asset 24MiB、
-// generated全体16,500 files / 750MiBのgate内に収める。
+// generated全体16,500 files、検索等750MiB、発言表示192MiBの範囲に収める。
 // 1文字検索は取得前に拒否し、非Cloudflare server modeはdataの索引を直接読む。
 //
 // 実行: `npm run build-search-index` または `npm run build` の prebuild で自動実行
@@ -103,8 +103,29 @@ function assertStaticAssetSize(filePath) {
   return bytes;
 }
 
+// 検索等の既存データの枠は引き上げず、表示専用の圧縮ページを別に制限する。
+// 全ファイルの件数・単体サイズと、キャッシュ込みの配信上限は両方を含めて検査する。
+const RECORD_PAGE_MAX_BYTES = 192 * 1024 * 1024;
+export function assertGeneratedAssetBudgets(total, recordBytes) {
+  const other = total - recordBytes;
+  if (![total, recordBytes, other].every(n => Number.isSafeInteger(n) && n >= 0)) {
+    throw new Error("invalid generated asset byte counts");
+  }
+  if (other > GENERATED_ASSET_MAX_BYTES) {
+    throw new Error(
+      `generated static asset bytes exceed ${formatMiB(GENERATED_ASSET_MAX_BYTES)}: ${formatMiB(other)}`
+    );
+  }
+  if (recordBytes > RECORD_PAGE_MAX_BYTES) {
+    throw new Error(
+      `record page bytes exceed ${formatMiB(RECORD_PAGE_MAX_BYTES)}: ${formatMiB(recordBytes)}`
+    );
+  }
+}
+
 function staticAssetTreeStats(rootDir) {
-  const stats = { files: 0, bytes: 0 };
+  const stats = { files: 0, bytes: 0, recordBytes: 0 };
+  const recordPrefix = path.join(rootDir, "record-pages") + path.sep;
   if (!fs.existsSync(rootDir)) return stats;
   const stack = [rootDir];
   while (stack.length > 0) {
@@ -114,7 +135,9 @@ function staticAssetTreeStats(rootDir) {
       if (entry.isDirectory()) stack.push(entryPath);
       else if (entry.isFile()) {
         stats.files += 1;
-        stats.bytes += assertStaticAssetSize(entryPath);
+        const bytes = assertStaticAssetSize(entryPath);
+        stats.bytes += bytes;
+        if (entryPath.startsWith(recordPrefix)) stats.recordBytes += bytes;
       }
     }
   }
@@ -128,11 +151,7 @@ function assertStaticAssetTree(rootDir) {
       `generated static asset count exceeds ${GENERATED_ASSET_MAX_FILES.toLocaleString()}: ${stats.files.toLocaleString()}`
     );
   }
-  if (stats.bytes > GENERATED_ASSET_MAX_BYTES) {
-    throw new Error(
-      `generated static asset bytes exceed ${formatMiB(GENERATED_ASSET_MAX_BYTES)}: ${formatMiB(stats.bytes)}`
-    );
-  }
+  assertGeneratedAssetBudgets(stats.bytes, stats.recordBytes);
   return stats;
 }
 
@@ -2616,7 +2635,7 @@ function buildIndex(
   console.log(`posting spool peak: ${formatMiB(statewidePostingSpool.bytesWritten)}`);
   console.log(`posting spool open handles peak: ${statewidePostingSpool.peakOpenHandles}`);
   console.log(
-    `generated static assets: ${generatedAssetStats.files.toLocaleString()} files, ${formatMiB(generatedAssetStats.bytes)}`
+    `generated static assets: ${generatedAssetStats.files.toLocaleString()} files, ${formatMiB(generatedAssetStats.bytes)} (record pages: ${formatMiB(generatedAssetStats.recordBytes)})`
   );
   console.log(`member activity sharded: ${memberActivityManifest.count} municipalities`);
   console.log(
