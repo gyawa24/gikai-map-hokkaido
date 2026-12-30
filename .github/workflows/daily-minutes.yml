@@ -100,7 +100,11 @@ jobs:
           base=$(jq -er '.source | select(test("^[0-9a-f]{40}$"))' scripts/daily-minutes/production.json)
           git merge-base --is-ancestor "$base" HEAD
           git diff --exit-code --stat HEAD --
-          test -z "$(git ls-files --others -- data site/data)"
+          # 直前の build-city-capabilities.mjs で必ず生成する索引だけを除く。
+          test -z "$(git ls-files --others -- data site/data ':(exclude)site/data/_city-capabilities.json')" || {
+            echo '::error::未追跡の議会データがあるため公開を停止します。'
+            exit 1
+          }
           git diff --exit-code --stat "$base" HEAD -- data site/data ':(exclude)site/data/news.json'
           git show "$base:site/data/news.json" > "$RUNNER_TEMP/news-live.json"
           jq -se --slurpfile live "$RUNNER_TEMP/news-live.json" '
