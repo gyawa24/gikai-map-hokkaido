@@ -7,24 +7,64 @@ import { minuteAnchor } from "@/components/MinutesNavigation";
 import { getCityTopics } from "@/lib/cityTopics";
 import { getMunicipality } from "@/lib/municipalities";
 import { buildPageMetadata } from "@/lib/metadata";
-import { getMinutesCatalogSource, getMinutesSource } from "@/lib/minutesSource";
+import { getMinutesCatalogSource, getMinutesSource, safeMinutesSourceUrl } from "@/lib/minutesSource";
 import { buildBreadcrumbList } from "@/lib/structuredData";
 import { getRecordCatalog } from "@/lib/recordCatalog";
 import { loadRecords } from "@/lib/loadRecords";
+import { fetchCloudflareStaticAsset } from "@/lib/staticAssetFetch";
+import { SITE_URL } from "@/lib/metadata";
+import { isMinutesSession } from "@/lib/minutesSessionValidation";
 
 export const dynamic = "force-dynamic";
 type Route = {city:string; id:string; part:string};
 type Props = {params:Promise<Route>};
 const link = "inline-flex min-h-11 items-center text-sm font-semibold text-[#2A5298] underline underline-offset-4";
 
+// ASSETSはこのデプロイと同じ公開台帳から作られたものだけを読む。
+// 以前のビルド、開発環境、破損したファイルでは従来の会議単位の読込に戻す。
+async function readPart(city:string, id:string, part:number, count:number) {
+  try {
+    const chunk = Math.floor((part - 1) / 4);
+    const slot = (part - 1) % 4;
+    const url = new URL(`/generated/record-pages/${city}/${id}-${chunk}.bin`, SITE_URL);
+    const response = await fetchCloudflareStaticAsset(url);
+    if (!response?.ok) return null;
+    const bytes = await response.arrayBuffer();
+    const header = new DataView(bytes, 0, 16);
+    const from = slot === 0 ? 16 : header.getUint32(slot * 4 - 4, true);
+    const to = header.getUint32(slot * 4, true);
+    if (from < 16 || to <= from || to > bytes.byteLength) return null;
+    const compressed = new Response(bytes.slice(from, to));
+    const stream = compressed.body!.pipeThrough(new DecompressionStream("gzip"));
+    const data: {city:string; part:number; count:number; session:unknown; sources:unknown[]} =
+      await new Response(stream).json();
+    const session = data.session;
+    if (data.city !== city || data.part !== part || data.count !== count ||
+        !Array.isArray(data.sources) || !isMinutesSession(session, id) ||
+        session.schedules.length !== 1) return null;
+    const schedule = session.schedules[0];
+    if (!schedule.minutes.length) return null;
+    const sources = [...new Set(data.sources.map(safeMinutesSourceUrl).filter((url): url is string => url !== null))];
+    if (!safeMinutesSourceUrl(schedule.source_url) && !safeMinutesSourceUrl(session.source_url) &&
+        sources.length === 1) schedule.source_url = sources[0];
+    return {session, schedule, items:schedule.minutes};
+  } catch {
+    return null;
+  }
+}
+
 const getPage = cache(async (city:string, id:string, part:string) => {
   const m = getMunicipality(city);
   const catalog = getRecordCatalog(city, id);
   if (!m || !catalog || !/^[1-9]\d{0,5}$/.test(part) || Number(part) > catalog.count) notFound();
-  const data = await loadRecords(city, id);
-  if (!data) notFound();
-  if (data === "unavailable") return null;
-  const {schedule,items} = data.pages[Number(part) - 1];
+  let data = await readPart(city, id, Number(part), catalog.count);
+  if (!data) {
+    const full = await loadRecords(city, id);
+    if (!full) notFound();
+    if (full === "unavailable") return null;
+    data = {session:full.session, ...full.pages[Number(part) - 1]};
+  }
+  const {schedule,items} = data;
   const base = `/${city}/minutes/${id}`;
   const path = base + "/records/" + part;
   const day = schedule.name.replace(/^0?(\d+)月0?(\d+)日[－-]0?(\d+)号$/, "$1月$2日（第$3号）");
