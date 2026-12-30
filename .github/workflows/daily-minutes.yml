@@ -3,12 +3,13 @@ name: 議事録の照合と本番公開
 on:
   schedule:
     - cron: '17 19 * * *' # 04:17 JST
+    - cron: '17 0 4 1 *' # 2027年1月4日 09:17 JST の再開確認（年は calendar で限定）
   workflow_dispatch:
     inputs:
       mode:
-        description: auto は検証済み新着を公開、check は照合のみ、rebuild は新着なしでも再構築、shimizu は清水町開催情報の初回公開のみ、budget は千歳市の補正予算・決算の初回公開のみ
+        description: auto は検証済み新着を公開、check は照合のみ、rebuild は新着なしでも再構築、site は本番の議会データを維持してサイトだけを再構築、shimizu は清水町開催情報の初回公開のみ、budget は千歳市の補正予算・決算の初回公開のみ
         type: choice
-        options: [auto, check, rebuild, shimizu, budget]
+        options: [auto, check, rebuild, site, shimizu, budget]
         default: auto
         required: true
 
@@ -18,8 +19,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
+  calendar:
     if: github.repository == 'gyawa24/gikai-map-hokkaido' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.time.outputs.run }}
+      hold: ${{ steps.time.outputs.hold }}
+    steps:
+      - id: time
+        shell: bash
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          # ssp.kaigiroku.net 年末年始の計画停止。日時は実際の起動時刻（日本時間）。
+          # https://www.city.asahikawa.hokkaido.jp/council/tyuumoku/kaigirokuku.html
+          now=$(TZ=Asia/Tokyo date +%Y%m%d%H%M)
+          if [[ "$CRON" == '17 0 4 1 *' && "$now" != 20270104* ]]; then
+            echo '再開用の臨時実行は2027年1月4日限定です。' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo 'run=yes' >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && (( now >= 202612290000 && now < 202701040800 )); then
+            echo 'hold=yes' >> "$GITHUB_OUTPUT"
+            echo '会議録の新着照合は公式メンテナンスのため保留。掲載済み本文を維持し、1月4日8時以降に再開。議決・予算等は通常どおり点検。' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  update:
+    needs: calendar
+    if: needs.calendar.outputs.run == 'yes' && github.repository == 'gyawa24/gikai-map-hokkaido' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 115
     environment: minutes-production
@@ -40,7 +68,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          fetch-depth: ${{ (inputs.mode == 'shimizu' || inputs.mode == 'budget') && 2 || 1 }}
+          fetch-depth: ${{ inputs.mode == 'site' && 8 || (inputs.mode == 'shimizu' || inputs.mode == 'budget') && 2 || 1 }}
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.14.0'
@@ -64,6 +92,22 @@ jobs:
           for part in 2026 2026-fees 2026-minutes 2026-tracking; do
             cmp "data/chitose/budget-projects/$part.json" "site/data/chitose/budget-projects/$part.json"
           done
+      - name: 掲載済みの議会データを維持してサイトだけを再構築
+        id: site
+        if: env.MODE == 'site'
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          base=$(jq -er '.source | select(test("^[0-9a-f]{40}$"))' scripts/daily-minutes/production.json)
+          git merge-base --is-ancestor "$base" HEAD
+          git diff --exit-code --stat HEAD --
+          test -z "$(git ls-files --others -- data site/data)"
+          git diff --exit-code --stat "$base" HEAD -- data site/data ':(exclude)site/data/news.json'
+          git show "$base:site/data/news.json" > "$RUNNER_TEMP/news-live.json"
+          jq -se --slurpfile live "$RUNNER_TEMP/news-live.json" '
+            length == 1 and ($live | length == 1) and
+            (.[0] | type == "array" and ($live[0] | type == "array" and length > 0)
+              and .[-($live[0] | length):] == $live[0])' site/data/news.json >/dev/null
+          echo '本番の議会データと一致。更新情報は先頭への追加だけを許可。新着取得は行いません。' >> "$GITHUB_STEP_SUMMARY"
       - name: 千歳市の事業別の補正予算・決算に初回公開の対象を限定
         id: budget
         if: env.MODE == 'budget'
@@ -150,7 +194,7 @@ jobs:
           python -B scripts/budget-projects/watch.py --strict
       - name: 公式一覧・新着の二重取得と照合
         id: fetch
-        if: env.MODE != 'shimizu' && env.MODE != 'budget'
+        if: needs.calendar.outputs.hold != 'yes' && env.MODE != 'site' && env.MODE != 'shimizu' && env.MODE != 'budget'
         run: |
           python -B scripts/daily-minutes/fetch.py --output "$RUNNER_TEMP/minutes"
           node scripts/daily-minutes/ingest.mjs --input "$RUNNER_TEMP/minutes"
@@ -172,7 +216,7 @@ jobs:
             echo "publish=yes" >> "$GITHUB_OUTPUT"
           fi
       - name: 会議録・発言・議員別活動の照合と更新範囲の検査
-        if: env.MODE != 'shimizu' && env.MODE != 'budget' && steps.plan.outputs.count != '0'
+        if: steps.plan.outputs.count != '' && steps.plan.outputs.count != '0'
         run: node scripts/daily-minutes/prepare.mjs --input "$RUNNER_TEMP/minutes"
       - name: 千歳市の新着を予算事業の質問・答弁に反映
         if: steps.plan.outputs.count != '' && steps.plan.outputs.count != '0'
@@ -187,7 +231,7 @@ jobs:
           fi
       - name: 名簿・収録の空白・政策の続報を点検し、公式の議決結果表を同期
         id: councils
-        if: env.MODE != 'shimizu' && env.MODE != 'budget'
+        if: env.MODE != 'site' && env.MODE != 'shimizu' && env.MODE != 'budget'
         run: |
           node scripts/council-updates/roster.mjs
           node scripts/council-updates/coverage.mjs
@@ -229,7 +273,7 @@ jobs:
         if: env.MODE != 'check' && steps.auth.outcome != 'success'
         run: exit 1
       - name: 検証済みの更新を候補ブランチに保存
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -245,7 +289,7 @@ jobs:
           fi
           echo "GIKAI_REPO_BRANCH=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: 検索・全会議録・ローカル版の検証と公開予行
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success')
         run: |
           npm ci --prefix site --no-fund --no-audit
           node site/scripts/build-city-capabilities.mjs
@@ -254,7 +298,7 @@ jobs:
           npm --prefix site run cf:preflight
           git diff --exit-code --stat
       - name: 固定プレビューの検査と本番の切り替え
-        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success')
+        if: env.MODE != 'check' && (steps.plan.outputs.publish == 'yes' || steps.councils.outputs.changed == 'yes' || steps.track_publish.outputs.changed == 'yes' || steps.shimizu.outcome == 'success' || steps.budget.outcome == 'success' || steps.site.outcome == 'success')
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
